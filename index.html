@@ -8,51 +8,79 @@
 <link rel="icon" type="image/png" href="icon45.png"><link rel="apple-touch-icon" sizes="180x180" href="icon180.png">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f1ff;--card:#fff;--ink:#1f1545;--mute:#756c9e;--main:#5b34d6;--soft:#ece7ff;--fire:#ff6a2b;--sun:#ffd23f;--line:#e4defa;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#100b24;--card:#1b1439;--ink:#f1edff;--mute:#a99fd0;--soft:#2a2055;--line:#31275e;color-scheme:dark}}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;height:100dvh;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
-h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;margin:.2rem 0}
-input,select,button{font:inherit;border:1px solid var(--line);border-radius:14px;padding:.65rem .9rem;background:var(--card);color:var(--ink);min-width:0}
-button{background:var(--main);color:#fff;border:0;cursor:pointer;font-weight:700}
-.ghost{background:var(--soft);color:var(--ink)}
-:focus-visible{outline:3px solid var(--fire)}
-.row{display:flex;gap:.45rem;padding:.55rem;align-items:center}.row>input,.row>select{flex:1}
-#auth{min-height:100%;display:grid;place-items:center;padding:1rem;background:linear-gradient(160deg,#7b4dff,#2c1677)}
-.box{background:var(--card);width:min(23rem,100%);border-radius:30px;padding:1.6rem;display:grid;gap:.7rem;text-align:center}
-.box img{width:90px;margin:auto}.box h1{font-size:2.6rem;color:var(--main)}
-.link{background:none;color:var(--main)}
-#app{display:flex;height:100%;max-width:70rem;margin:auto}
-aside{width:22rem;background:var(--card);border-inline-end:1px solid var(--line);display:flex;flex-direction:column}
-.view,.scroll{flex:1;overflow:auto;padding:.7rem}
-nav{display:flex;border-top:1px solid var(--line)}
-nav button{flex:1;background:none;color:var(--mute);border-radius:0}
-nav button.on{color:var(--main);background:var(--soft)}
-.item{display:flex;gap:.7rem;align-items:center;width:100%;text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:.65rem;margin-bottom:.5rem}
-.av{width:2.8rem;height:2.8rem;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--main);color:#fff;font-size:1.3rem}
-.grow{flex:1;min-width:0}.grow small{display:block;color:var(--mute);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fire{color:var(--fire);font:1.5rem Lalezar,sans-serif;white-space:nowrap}
-.hero{background:linear-gradient(135deg,#ff9a2b,#ff3d6e);color:#fff;border-radius:24px;padding:1rem;text-align:center;margin-bottom:.7rem}
-.hero b{font:4rem/1.2 Lalezar,sans-serif;display:block}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center;margin:.7rem 0}
-.stats div{background:var(--soft);border-radius:16px;padding:.6rem}.stats b{display:block;font-size:1.6rem}
-section{flex:1;display:flex;flex-direction:column;min-width:0}
-header{background:var(--main);color:#fff}header b{flex:1}
-.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.45rem .8rem;margin:.35rem 0;width:fit-content;max-width:80%;overflow-wrap:anywhere}
-.mine{background:var(--main);color:#fff;margin-inline-start:auto}
-.msg small{display:block;opacity:.7;font-size:.75rem}.msg img{max-width:100%;border-radius:12px;display:block}audio{max-width:100%}
-.pay{background:var(--sun);color:#2c2000;border-radius:14px;padding:.6rem;margin:.4rem 0;font-weight:700}
-.empty{text-align:center;color:var(--mute);padding:2rem 1rem}
-#toast{position:fixed;inset:1rem 1rem auto;margin:auto;max-width:22rem;background:var(--fire);color:#fff;border-radius:16px;padding:.8rem;text-align:center;font-weight:700;z-index:9}
-dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;min-width:16rem}
-#back{display:none}
-@media (max-width:700px){aside{width:100%}section{display:none}.open aside{display:none}.open section{display:flex}#back{display:block}}
+:root{--bg:#f5f6fb;--surface:#fff;--ink:#171b2e;--muted:#7b8298;--primary:#6254df;--primary2:#887cf4;--soft:#efedff;--line:#e8eaf2;--cyan:#27b8c7;--orange:#ff925c;--green:#27a879;--shadow:0 14px 40px rgba(34,38,74,.07);color-scheme:light}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
+h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;margin:.15rem 0}
+button,input,select{font:inherit;border:1px solid var(--line);border-radius:13px;padding:.7rem .9rem;background:var(--surface);color:var(--ink);min-width:0}
+button{cursor:pointer;font-weight:700;transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(.98)}
+:focus-visible{outline:3px solid #aaa2ff;outline-offset:2px}
+#auth{min-height:100dvh;display:grid;place-items:center;padding:1rem;background:radial-gradient(circle at 15% 15%,#a59cff 0,transparent 28%),linear-gradient(135deg,#211a55,#5544c9 55%,#1f9ba9)}
+.box{background:#fff;width:min(26rem,100%);border-radius:28px;padding:2rem;display:grid;gap:.8rem;text-align:center;box-shadow:0 25px 70px #17113e55}
+.box img{width:82px;margin:auto}.box h1{font-size:2.8rem;color:#5b4bd5}.box p{color:#858ba0;margin:0 0 .4rem}
+#go{background:linear-gradient(120deg,var(--primary),var(--primary2));color:white;border:0}.link{background:none;color:var(--primary);border:0}
+#app{display:grid;grid-template-columns:265px minmax(0,1fr);min-height:100dvh;max-width:1600px;margin:auto;padding:16px;gap:16px}
+aside{background:var(--surface);border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;min-height:calc(100dvh - 32px);gap:15px}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 6px 15px;border-bottom:1px solid var(--line)}
+.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#6556e8,#31b8c3);display:grid;place-items:center;color:#fff;font-size:22px;font-weight:bold}
+.brand h1{font-size:1.65rem;color:var(--ink);line-height:1}.brand small{display:block;color:var(--muted);font: .7rem Cairo}
+.profile-mini{display:flex;align-items:center;gap:10px;background:#f7f7ff;padding:11px;border-radius:17px}
+.av{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#6c5ce7,#29b6c5);color:#fff;font-weight:bold;font-size:1.1rem}
+.grow{flex:1;min-width:0}.grow small{display:block;color:var(--muted);font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-label{font-size:.7rem;color:#a0a5b5;font-weight:bold;padding:2px 10px}
+.main-nav{display:grid;gap:5px}
+.main-nav button{background:transparent;color:#697087;border:0;text-align:right;display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px}
+.main-nav button.active,.main-nav button:hover{background:var(--soft);color:var(--primary)}
+.nav-icon{width:22px;height:22px;display:inline-grid;place-items:center;font-size:18px;color:currentColor}
+.side-bottom{margin-top:auto;background:linear-gradient(145deg,#f1efff,#eaf9fa);border-radius:18px;padding:13px}
+.side-bottom b{display:block}.side-bottom small{color:var(--muted)}
+#chats{overflow:auto;max-height:34vh}.item{display:flex;gap:.65rem;align-items:center;width:100%;text-align:start;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:15px;padding:.6rem;margin:.35rem 0}
+.item .av{width:38px;height:38px;border-radius:13px}.fire{color:#ed7c35;font-size:.78rem;font-weight:bold;white-space:nowrap}
+.workspace{min-width:0;display:flex;flex-direction:column;gap:15px}
+.topbar{background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.topbar h2{font-size:1.35rem}.topbar .sub{color:var(--muted);font-size:.75rem}.top-spacer{flex:1}
+.pill{background:var(--soft);color:var(--primary);border:0;padding:.55rem .9rem}
+.content-panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);min-height:calc(100dvh - 120px);overflow:auto}
+.welcome{background:linear-gradient(115deg,#5145c8,#8175f2 60%,#31b5c0);color:#fff;border-radius:22px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden;position:relative}
+.welcome:after{content:"";position:absolute;width:210px;height:210px;border:35px solid #ffffff18;border-radius:50%;left:5%;top:-90px}
+.welcome h2{font-size:2rem}.welcome p{margin:.25rem 0;color:#eeedff}.welcome button{background:#fff;color:#574bd0;border:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}.section-head h3{font-size:1.3rem}
+.muted{color:var(--muted);font-size:.82rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat-card{border:1px solid var(--line);border-radius:18px;padding:15px;background:var(--surface);display:flex;gap:12px;align-items:center}
+.stat-icon{width:43px;height:43px;border-radius:14px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-size:19px}
+.stat-card b{display:block;font-size:1.35rem}.stat-card small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feature-card{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(150deg,#fff,#fafaff);min-height:130px}
+.feature-card .stat-icon{margin-bottom:10px}.feature-card p{color:var(--muted);font-size:.8rem;margin:.2rem 0}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quick-grid button{background:#fafaff;color:var(--ink);border:1px solid var(--line);padding:13px;text-align:right}
+.quick-grid button span{display:block;color:var(--primary);font-size:1.2rem;margin-bottom:5px}
+.list-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero{background:linear-gradient(120deg,#ff9a5b,#ef6689);color:#fff;border-radius:20px;padding:1.2rem;text-align:center;margin-bottom:.8rem}
+.hero b{font:3.5rem/1.2 Lalezar,sans-serif;display:block}
+.view,.scroll{overflow:auto;padding:.3rem}.row{display:flex;gap:.5rem;padding:.45rem;align-items:center}.row>input,.row>select{flex:1}
+section{display:flex;flex-direction:column;min-width:0;flex:1}
+.chat-layout{display:flex;flex-direction:column;min-height:65vh}.chat-header{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 0 12px}
+#msgs{flex:1;min-height:250px;max-height:55vh;overflow:auto;padding:12px;background:#fafaff;border-radius:16px;margin:12px 0}
+.msg{background:#fff;border:1px solid var(--line);border-radius:17px;padding:.55rem .8rem;margin:.4rem 0;width:fit-content;max-width:82%;overflow-wrap:anywhere;box-shadow:0 3px 12px #24244b08}
+.mine{background:#6254df;color:#fff;margin-inline-start:auto;border-color:#6254df}
+.msg small{display:block;opacity:.7;font-size:.72rem}.msg img{max-width:100%;border-radius:12px;display:block}audio{max-width:100%}
+.pay{background:#fff3d9;color:#725000;border-radius:14px;padding:.7rem;margin:.4rem 0;font-weight:700;border:1px solid #ffe3a6}
+.empty{text-align:center;color:var(--muted);padding:1.5rem 1rem;background:#fafaff;border:1px dashed var(--line);border-radius:16px}
+#toast{position:fixed;inset:1rem 1rem auto;margin:auto;max-width:22rem;background:#28234e;color:#fff;border-radius:16px;padding:.8rem;text-align:center;font-weight:700;z-index:9;box-shadow:var(--shadow)}
+dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;min-width:min(20rem,90vw);box-shadow:var(--shadow)}
+dialog::backdrop{background:#17152d88}
+#back{display:none}.toolbar-btn{background:var(--soft);color:var(--primary);border:0}
+@media(max-width:1000px){#app{grid-template-columns:230px minmax(0,1fr);padding:10px;gap:10px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){#app{display:flex;flex-direction:column;padding:8px;min-height:100dvh}aside{min-height:auto;padding:12px;gap:10px}.brand{padding-bottom:8px}.profile-mini,.side-bottom,.menu-label,#chats{display:none}.main-nav{display:flex;overflow:auto;gap:4px}.main-nav button{white-space:nowrap;padding:9px 10px;font-size:.78rem}.workspace{min-height:70vh}.content-panel{padding:13px;min-height:70vh}.welcome{padding:17px}.welcome h2{font-size:1.55rem}.cards,.list-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}#back{display:block}.chat-layout{min-height:60vh}#msgs{max-height:48vh}}
 </style>
 </head>
 <body>
 <div id="auth">
   <div class="box">
     <img src="icon180.png" alt="خروجتنا"><h1>خروجتنا</h1>
+    <p>مساحتك اللي بتجمعك بصحابك وتظبط خروجاتكم</p>
     <h3 id="authTitle">أهلًا بيك تاني</h3>
     <input id="user" placeholder="الاسم" maxlength="15" autocomplete="username">
     <input id="pass" type="password" placeholder="الباسورد (6 على الأقل)">
@@ -63,40 +91,85 @@ dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;min-w
 </div>
 <div id="app" hidden>
   <aside>
-    <div class="view" id="vChats">
-      <h2>المحادثات</h2>
-      <div class="row"><button id="add">+ صاحب</button><button id="group" class="ghost">+ جروب</button></div>
-      <div id="chats"></div>
-    </div>
-    <div class="view" id="vStreak" hidden><div class="hero"><b id="best">0 🔥</b>أعلى ستريك شغال</div><div id="streaks"></div></div>
-    <div class="view" id="vMe" hidden>
-      <h2 id="me"></h2>
-      <div class="stats"><div><b id="nF">0</b>صاحب</div><div><b id="nG">0</b>جروب</div><div><b id="nT">0</b>ستريك</div></div>
-      <p>الستريك بيزيد يوم لما اتنين على الأقل في نفس المحادثة يبعتوا صورة في اليوم. لو يوم فات من غير كده، يرجع من الأول.</p>
-      <button id="out" class="ghost">تسجيل الخروج</button>
-    </div>
-    <nav><button data-v="vChats" class="on">💬 المحادثات</button><button data-v="vStreak">🔥 الستريك</button><button data-v="vMe">👤 حسابي</button></nav>
+    <div class="brand"><div class="brand-mark">خ</div><div><h1>خروجتنا</h1><small>مساحتكم لكل خروجة</small></div></div>
+    <div class="profile-mini"><div class="av" id="sideAvatar">خ</div><div class="grow"><b id="sideName">حسابك</b><small>أهلاً بيك في خروجتنا</small></div></div>
+    <div class="menu-label">القائمة الرئيسية</div>
+    <nav class="main-nav">
+      <button data-page="dashboard" class="active"><span class="nav-icon">⌂</span> الرئيسية</button>
+      <button data-page="chats"><span class="nav-icon">▤</span> المحادثات</button>
+      <button data-page="streak"><span class="nav-icon">◈</span> الستريك</button>
+      <button data-page="expenses"><span class="nav-icon">▦</span> تقسيم المصاريف</button>
+      <button data-page="me"><span class="nav-icon">◉</span> حسابي</button>
+    </nav>
+    <div class="menu-label">أصحابك ومحادثاتك</div>
+    <div class="row"><button id="add" class="pill">+ صاحب</button><button id="group" class="toolbar-btn">+ جروب</button></div>
+    <div id="chats"></div>
+    <div class="side-bottom"><b>كل خروجة ليها حكاية</b><small>اتكلموا، شاركوا الصور، واحسبوا المصاريف بسهولة.</small></div>
   </aside>
-  <section>
-    <header class="row"><button id="back">رجوع</button><b id="title">اختار محادثة</b><button id="invite" hidden>+ عضو</button><button id="tab" hidden>الحساب</button></header>
-    <div class="scroll" id="msgs"></div>
-    <div class="scroll" id="money" hidden>
-      <div class="row"><select id="trips"></select><button id="newTrip">خروجة جديدة</button></div>
-      <div id="expForm">
-        <div class="row"><input id="what" placeholder="على إيه؟" maxlength="30"><input id="amount" type="number" placeholder="المبلغ"></div>
-        <div class="row">مين دفع؟<select id="payer"></select></div>
-        <div>مين مشترك؟</div><div class="row" id="share" style="flex-wrap:wrap"></div>
-        <button id="addExp">سجّل</button>
-      </div>
-      <div id="result"></div>
+  <div class="workspace">
+    <div class="topbar">
+      <div><h2 id="pageTitle">الرئيسية</h2><div class="sub" id="pageSub">ملخص نشاطك وكل جديد من أصحابك</div></div>
+      <div class="top-spacer"></div>
+      <button id="topAdd" class="pill">+ ابدأ محادثة</button>
     </div>
-    <div class="row" id="bar" hidden><input id="text" placeholder="اكتب رسالة" maxlength="1000"><button id="cam" class="ghost" aria-label="صوّر">📷</button><button id="send">إرسال</button><button id="mic">🎤</button></div>
-  </section>
+    <main class="content-panel" id="dashboard">
+      <div class="welcome"><div><h2>أهلاً بيك في خروجتنا</h2><p>كل أصحابك وخروجاتك ومصاريفك في مكان واحد.</p><button id="welcomeChat">ابدأ محادثة جديدة</button></div><div class="brand-mark" style="width:76px;height:76px;font-size:36px;border-radius:24px;background:#ffffff26">خ</div></div>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-icon">♧</div><div><b id="dashFriends">0</b><small>الأصحاب</small></div></div>
+        <div class="stat-card"><div class="stat-icon">▣</div><div><b id="dashGroups">0</b><small>الجروبات</small></div></div>
+        <div class="stat-card"><div class="stat-icon">◈</div><div><b id="dashStreaks">0</b><small>ستريكات نشطة</small></div></div>
+        <div class="stat-card"><div class="stat-icon">▦</div><div><b id="dashChats">0</b><small>المحادثات</small></div></div>
+      </div>
+      <div class="section-head"><h3>اختصارات سريعة</h3><span class="muted">كل اللي تحتاجه على بُعد ضغطة</span></div>
+      <div class="quick-grid">
+        <button id="quickFriend"><span>＋</span>إضافة صاحب</button>
+        <button id="quickGroup"><span>▣</span>إنشاء جروب</button>
+        <button id="quickStreak"><span>◈</span>متابعة الستريك</button>
+        <button id="quickExpenses"><span>▦</span>تقسيم المصاريف</button>
+      </div>
+      <div class="section-head"><h3>مساحتك في خروجتنا</h3><span class="muted">ابدأ من هنا</span></div>
+      <div class="cards">
+        <div class="feature-card"><div class="stat-icon">▤</div><b>محادثاتك</b><p>رسائل وصور وتسجيلات صوتية مع أصحابك وفي الجروبات.</p></div>
+        <div class="feature-card"><div class="stat-icon">◈</div><b>الستريك</b><p>حافظ على تواصلكم اليومي بالصور وشوف أطول ستريك.</p></div>
+        <div class="feature-card"><div class="stat-icon">▦</div><b>مصاريف الخروجة</b><p>سجل اللي اتدفع واعرف كل واحد عليه كام ولمين.</p></div>
+      </div>
+      <div class="section-head"><h3>أحدث المحادثات</h3><button id="seeChats" class="toolbar-btn">عرض الكل</button></div>
+      <div id="recentChats" class="list-grid"><div class="empty">محادثاتك الجديدة هتظهر هنا.</div></div>
+    </main>
+    <main class="content-panel" id="streakPage" hidden>
+      <div class="welcome"><div><h2>مركز الستريك</h2><p>تابع أيام التواصل مع أصحابك وحافظ على الاستمرارية.</p></div></div>
+      <div class="hero"><b id="best">0</b>أعلى ستريك شغال عندك</div>
+      <div class="section-head"><h3>الستريكات الحالية</h3><span class="muted">التحديث حسب الصور المتبادلة</span></div>
+      <div id="streaks"></div>
+    </main>
+    <main class="content-panel" id="profilePage" hidden>
+      <div class="welcome"><div><h2 id="me"></h2><p>دي مساحتك الشخصية على خروجتنا.</p></div><div class="brand-mark">◉</div></div>
+      <div class="stats"><div class="stat-card"><div><b id="nF">0</b><small>صاحب</small></div></div><div class="stat-card"><div><b id="nG">0</b><small>جروب</small></div></div><div class="stat-card"><div><b id="nT">0</b><small>ستريك نشط</small></div></div></div>
+      <p class="muted">الستريك بيزيد يوم لما اتنين على الأقل في نفس المحادثة يبعتوا صورة في اليوم. لو يوم فات من غير كده، يرجع من الأول.</p>
+      <button id="out" class="toolbar-btn">تسجيل الخروج</button>
+    </main>
+    <section id="chatWorkspace" hidden>
+      <div class="content-panel chat-layout">
+        <div class="chat-header"><button id="back" class="toolbar-btn">رجوع</button><div class="av" id="chatAvatar">م</div><div class="grow"><b id="title">اختار محادثة</b><small class="muted">محادثة خاصة وآمنة بينكم</small></div><button id="invite" class="toolbar-btn" hidden>+ عضو</button><button id="tab" class="toolbar-btn" hidden>المصاريف</button></div>
+        <div class="scroll" id="msgs"></div>
+        <div class="scroll" id="money" hidden>
+          <div class="row"><select id="trips"></select><button id="newTrip">خروجة جديدة</button></div>
+          <div id="expForm">
+            <div class="row"><input id="what" placeholder="على إيه؟" maxlength="30"><input id="amount" type="number" placeholder="المبلغ"></div>
+            <div class="row">مين دفع؟<select id="payer"></select></div>
+            <div>مين مشترك؟</div><div class="row" id="share" style="flex-wrap:wrap"></div>
+            <button id="addExp">سجّل المصروف</button>
+          </div>
+          <div id="result"></div>
+        </div>
+        <div class="row" id="bar" hidden><input id="text" placeholder="اكتب رسالة" maxlength="1000"><button id="cam" class="toolbar-btn" aria-label="إضافة صورة">▧</button><button id="send">إرسال</button><button id="mic" class="toolbar-btn" aria-label="تسجيل صوت">◖</button></div>
+      </div>
+    </section>
+  </div>
 </div>
 <input id="photo" type="file" accept="image/*" capture="environment" hidden>
 <div id="toast" role="status" hidden></div>
 <dialog id="pick"><form method="dialog"><h3>اختار الأعضاء</h3><div id="friends"></div><button value="ok">تمام</button> <button value="">إلغاء</button></form></dialog>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -144,7 +217,7 @@ auth.onAuthStateChanged(async u => {
   $('me').textContent = myName;
   db.ref('names/' + key).set(uid).catch(fail);
   listen('contacts/' + uid, v => { friends = v; drawList(); });
-  drawList();
+  drawList(); page('dashboard');
   const seen = new Set();
   listen('userChats/' + uid, v => Object.keys(v).forEach(id => {
     if(seen.has(id)) return; seen.add(id);
@@ -207,24 +280,50 @@ function streak(c){
 function item(name, sub, n, click){
   const b = el('button', '', 'item'), mid = el('div', '', 'grow');
   mid.append(el('b', name), el('small', sub));
-  b.append(el('span', name[0], 'av'), mid, el('span', n ? n + ' 🔥' : '', 'fire')); b.onclick = click; return b;
+  b.append(el('span', name[0], 'av'), mid, el('span', n ? n + ' يوم' : '', 'fire')); b.onclick = click; return b;
 }
-const preview = m => !m ? 'ابدأ الكلام' : m.img ? '📷 صورة' : m.audio ? '🎤 رسالة صوتية' : m.text;
+const preview = m => !m ? 'ابدأ الكلام' : m.img ? 'صورة' : m.audio ? 'رسالة صوتية' : m.text;
 function drawList(){
   const all = Object.entries(chats).map(([id, c]) => ({id, c, s:streak(c), last:Object.values(c.msgs || {}).pop()}))
     .sort((a, b) => (b.last?.at || 0) - (a.last?.at || 0));
   const none = () => el('div', 'لسه مفيش محادثات. دوس «+ صاحب» واكتب اسمه.', 'empty');
   $('chats').replaceChildren(...(all.length ? all.map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id))) : [none()]));
   $('streaks').replaceChildren(...(all.length ? [...all].sort((a, b) => b.s.n - a.s.n).map(x => item(title(x.c),
-    x.s.done ? 'ستريك النهاردة اتعمل ✅' : x.s.mine ? 'صوّرت، مستني الرد ⏳' : 'صوّر النهاردة 📷', x.s.n, () => { show(x.id); $('cam').click(); })) : [none()]));
-  $('best').textContent = Math.max(0, ...all.map(x => x.s.n)) + ' 🔥';
+    x.s.done ? 'ستريك اليوم اكتمل' : x.s.mine ? 'تم إرسال صورة، في انتظار الرد' : 'أرسل صورة اليوم', x.s.n, () => { show(x.id); $('cam').click(); })) : [none()]));
+  $('best').textContent = Math.max(0, ...all.map(x => x.s.n));
   $('nF').textContent = Object.keys(friends).length;
+  $('dashFriends').textContent = Object.keys(friends).length;
+  $('dashGroups').textContent = all.filter(x => x.id[0] === 'g').length;
+  $('dashStreaks').textContent = all.filter(x => x.s.n).length;
+  $('dashChats').textContent = all.length;
+  $('sideName').textContent = myName || 'حسابك';
+  $('sideAvatar').textContent = (myName || 'خ').slice(0,1);
+  $('recentChats').replaceChildren(...(all.length ? all.slice(0,4).map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id))) : [el('div','لسه مفيش محادثات. أضف صاحب أو أنشئ جروب وابدأوا الكلام.','empty')]));
   $('nG').textContent = all.filter(x => x.id[0] === 'g').length;
   $('nT').textContent = all.filter(x => x.s.n).length;
 }
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('nav button').forEach(x => { x.classList.toggle('on', x === b); $(x.dataset.v).hidden = x !== b; });
-});
+function page(name){
+  const pages = {dashboard:'dashboard',streak:'streakPage',me:'profilePage'};
+  $('dashboard').hidden = name !== 'dashboard';
+  $('streakPage').hidden = name !== 'streak';
+  $('profilePage').hidden = name !== 'me';
+  $('chatWorkspace').hidden = true;
+  const labels = {dashboard:['الرئيسية','ملخص نشاطك وكل جديد من أصحابك'],chats:['المحادثات','كل محادثاتك الخاصة والجماعية'],streak:['الستريك','تابع تواصلك اليومي مع أصحابك'],expenses:['تقسيم المصاريف','اختار محادثة وسجل مصاريف الخروجة'],me:['حسابي','بياناتك ونشاطك على خروجتنا']};
+  $('pageTitle').textContent = labels[name][0]; $('pageSub').textContent = labels[name][1];
+  document.querySelectorAll('.main-nav button').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+  if(name === 'chats'){ $('dashboard').hidden = false; $('pageTitle').textContent='المحادثات'; $('pageSub').textContent='اختار محادثة من القائمة أو ابدأ واحدة جديدة'; }
+  if(name === 'expenses'){
+    const first = Object.keys(chats)[0];
+    if(first){ show(first); $('tab').click(); }
+    else toast('أضف صاحب أو أنشئ جروب الأول علشان تسجل المصاريف.');
+  }
+}
+document.querySelectorAll('.main-nav button').forEach(b => b.onclick = () => page(b.dataset.page));
+$('topAdd').onclick = $('welcomeChat').onclick = $('quickFriend').onclick = $('add').onclick;
+$('quickGroup').onclick = $('group').onclick;
+$('quickStreak').onclick = () => page('streak');
+$('quickExpenses').onclick = () => page('expenses');
+$('seeChats').onclick = () => page('chats');
 
 /* صور الستريك: بنصغّر الصورة قبل ما تترفع */
 function toast(t){ $('toast').textContent = t; $('toast').hidden = false; setTimeout(() => $('toast').hidden = true, 3500); }
@@ -239,12 +338,12 @@ $('photo').onchange = async () => {
     cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
     await db.ref(`chats/${id}/msgs`).push({img:cv.toDataURL('image/jpeg', .65), from:uid, at:Date.now()});
     const s = streak(chats[id]);
-    toast(s.done ? `🔥 عملت ستريك النهاردة مع ${title(chats[id])}: ${s.n} يوم` : `📷 صورتك وصلت، مستني ${title(chats[id])} يصوّر`);
+    toast(s.done ? `تم تحديث الستريك مع ${title(chats[id])}: ${s.n} يوم` : `الصورة وصلت، في انتظار صورة من ${title(chats[id])}`);
   }catch(e){ fail(e); }
 };
 
-function show(id){ open = id; trip = ''; $('app').className = 'open'; $('bar').hidden = false; $('tab').hidden = false; $('msgs').hidden = false; $('money').hidden = true; $('tab').textContent = 'الحساب'; draw(); }
-$('back').onclick = () => $('app').className = '';
+function show(id){ open = id; trip = ''; $('dashboard').hidden = true; $('streakPage').hidden = true; $('profilePage').hidden = true; $('chatWorkspace').hidden = false; $('bar').hidden = false; $('tab').hidden = false; $('msgs').hidden = false; $('money').hidden = true; $('tab').textContent = 'المصاريف'; $('pageTitle').textContent = 'المحادثة'; $('pageSub').textContent = 'رسائلك وصورك وتسجيلاتك الصوتية'; document.querySelectorAll('.main-nav button').forEach(x => x.classList.toggle('active', x.dataset.page === 'chats')); draw(); }
+$('back').onclick = () => page('chats');
 $('tab').onclick = () => {
   const m = $('money').hidden; $('money').hidden = !m; $('msgs').hidden = m; $('bar').hidden = m; $('tab').textContent = m ? 'الرسائل' : 'الحساب';
 };
@@ -283,9 +382,9 @@ $('mic').onclick = async () => {
     rec.onstop = () => {
       clearTimeout(timer); stream.getTracks().forEach(t => t.stop());
       const f = new FileReader(); f.onload = () => post(id, {audio:f.result});
-      f.readAsDataURL(new Blob(parts, {type:rec.mimeType})); rec = null; $('mic').textContent = '🎤';
+      f.readAsDataURL(new Blob(parts, {type:rec.mimeType})); rec = null; $('mic').textContent = '◖';
     };
-    rec.start(); $('mic').textContent = '⏹';
+    rec.start(); $('mic').textContent = '■';
   }catch(e){ alert('اسمح للموقع يستخدم المايك.'); }
 };
 
