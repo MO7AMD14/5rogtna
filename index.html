@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خروجتنا | شات وتقسيم مصاريف الخروجات بين الصحاب</title>
+<meta name="description" content="خروجتنا: كلّم صحابك خاص أو في جروب، وسجّل مصاريف الخروجة واعرف مين يحوّل لمين.">
+<link rel="icon" type="image/png" href="icon45.png"><link rel="apple-touch-icon" sizes="180x180" href="icon180.png">
+<style>
+:root{--bg:#f3f0ff;--card:#fff;--ink:#211646;--main:#5b34d6;--pink:#ff5d8f;--sun:#ffd23f;--line:#ddd5f7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#140e2b;--card:#201842;--ink:#f1edff;--line:#382c68;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
+input,select,button{font:inherit;border:1px solid var(--line);border-radius:14px;padding:.55rem .8rem;background:var(--card);color:var(--ink);min-width:0}
+button{background:var(--main);color:#fff;border:0;cursor:pointer;font-weight:700}
+.row{display:flex;gap:.4rem;padding:.5rem;align-items:center}.row>input,.row>select{flex:1}
+#auth{max-width:22rem;margin:auto;padding:2rem 1rem;display:grid;gap:.7rem;text-align:center}
+#auth img{width:90px;margin:auto}
+#app{display:flex;height:100%;max-width:60rem;margin:auto}
+aside{width:19rem;background:var(--card);border-inline-end:1px solid var(--line);display:flex;flex-direction:column}
+#chats{overflow:auto;flex:1}
+.chat{display:block;width:100%;text-align:start;background:none;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0}
+section{flex:1;display:flex;flex-direction:column;min-width:0}
+header{background:var(--main);color:#fff}header b{flex:1}
+.scroll{flex:1;overflow:auto;padding:.7rem}
+.msg{background:var(--card);border-radius:18px;padding:.4rem .8rem;margin:.3rem 0;width:fit-content;max-width:85%;overflow-wrap:anywhere}
+.mine{background:var(--main);color:#fff;margin-inline-start:auto}
+.msg small{display:block;opacity:.7}audio{max-width:100%}
+.pay{background:var(--sun);color:#2c2000;border-radius:14px;padding:.6rem;margin:.4rem 0;font-weight:700}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;min-width:16rem}
+#back{display:none}
+@media (max-width:650px){aside{width:100%}section{display:none}.open aside{display:none}.open section{display:flex}#back{display:block}}
+</style>
+</head>
+<body>
+<div id="auth">
+  <img src="icon180.png" alt="خروجتنا"><h1>خروجتنا</h1>
+  <input id="user" placeholder="الاسم" maxlength="15">
+  <input id="pass" type="password" placeholder="الباسورد (6 على الأقل)">
+  <button id="login">دخول</button><button id="signup">حساب جديد</button>
+</div>
+<div id="app" hidden>
+  <aside>
+    <header class="row"><b id="me"></b><button id="out">خروج</button></header>
+    <div class="row"><button id="add">+ صاحب</button><button id="group">+ جروب</button></div>
+    <div id="chats"></div>
+  </aside>
+  <section>
+    <header class="row"><button id="back">رجوع</button><b id="title">اختار محادثة</b><button id="invite" hidden>+ عضو</button><button id="tab" hidden>الحساب</button></header>
+    <div class="scroll" id="msgs"></div>
+    <div class="scroll" id="money" hidden>
+      <div class="row"><select id="trips"></select><button id="newTrip">خروجة جديدة</button></div>
+      <div id="expForm">
+        <div class="row"><input id="what" placeholder="على إيه؟" maxlength="30"><input id="amount" type="number" placeholder="المبلغ"></div>
+        <div class="row">مين دفع؟<select id="payer"></select></div>
+        <div>مين مشترك؟</div><div class="row" id="share" style="flex-wrap:wrap"></div>
+        <button id="addExp">سجّل</button>
+      </div>
+      <div id="result"></div>
+    </div>
+    <div class="row" id="bar" hidden><input id="text" placeholder="اكتب رسالة" maxlength="1000"><button id="send">إرسال</button><button id="mic">🎤</button></div>
+  </section>
+</div>
+<dialog id="pick"><form method="dialog"><h3>اختار الأعضاء</h3><div id="friends"></div><button value="ok">تمام</button> <button value="">إلغاء</button></form></dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* 1) Firebase */
+firebase.initializeApp({apiKey:"AIzaSyAm4bWwUZ7VPF_h3behyXqT3UKEd2r4aOs",authDomain:"rogtna.firebaseapp.com",projectId:"rogtna",appId:"1:226661881860:web:babbacdaa5e75705b7bd51",
+  databaseURL:"https://rogtna-default-rtdb.firebaseio.com"});
+const auth = firebase.auth(), db = firebase.database();
+const $ = id => document.getElementById(id);
+const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); n.textContent = text; n.className = cls; return n; };
+const fail = e => alert('حصلت مشكلة: ' + (e.code || e.message));
+
+/* 2) الاسم بيتحول لإيميل داخلي */
+const DOMAIN = '@khorogetna.app';
+const hex = s => [...new TextEncoder().encode(s.trim().toLowerCase())].map(b => b.toString(16).padStart(2,'0')).join('');
+const unhex = h => new TextDecoder().decode(Uint8Array.from(h.match(/../g), x => parseInt(x, 16)));
+let uid, myName, open = null, chats = {}, friends = {}, refs = [], trip = '';
+
+async function sign(isNew){
+  const key = hex($('user').value), pass = $('pass').value;
+  if(!key || key.length > 60 || pass.length < 6) return alert('اكتب اسم قصير وباسورد 6 على الأقل.');
+  try{ await auth[isNew ? 'createUserWithEmailAndPassword' : 'signInWithEmailAndPassword'](key + DOMAIN, pass); }
+  catch(e){
+    if(e.code === 'auth/email-already-in-use') alert('الاسم ده متاخد.');
+    else if(/credential|password|not-found/.test(e.code)) alert('الاسم أو الباسورد غلط.');
+    else fail(e);
+  }
+}
+$('login').onclick = () => sign(false);
+$('signup').onclick = () => sign(true);
+$('out').onclick = async () => { await auth.signOut(); location.reload(); };
+
+/* 3) تحميل البيانات لحظة بلحظة */
+function listen(path, fn){ const r = db.ref(path); r.on('value', s => fn(s.val() || {}), fail); refs.push(r); }
+auth.onAuthStateChanged(async u => {
+  $('auth').hidden = !!u; $('app').hidden = !u;
+  if(!u) return;
+  uid = u.uid; const key = u.email.split('@')[0]; myName = unhex(key);
+  $('me').textContent = myName;
+  db.ref('names/' + key).set(uid).catch(fail);
+  listen('contacts/' + uid, v => friends = v);
+  const seen = new Set();
+  listen('userChats/' + uid, v => Object.keys(v).forEach(id => {
+    if(seen.has(id)) return; seen.add(id);
+    listen('chats/' + id, c => { chats[id] = c; drawList(); if(open === id) draw(); });
+  }));
+});
+
+/* 4) الأصحاب والجروبات */
+const title = c => c.title || Object.entries(c.members || {}).filter(m => m[0] !== uid).map(m => m[1])[0] || 'محادثة';
+async function addMembers(id, members){
+  await db.ref(`chats/${id}/members`).update(members);
+  await Promise.all(Object.keys(members).map(m => db.ref(`userChats/${m}/${id}`).set(true)));
+}
+$('add').onclick = async () => {
+  const name = (prompt('اسم صاحبك زي ما سجّل بيه') || '').trim().toLowerCase();
+  if(!name) return;
+  try{
+    const other = (await db.ref('names/' + hex(name)).get()).val();
+    if(!other || other === uid) return alert('مفيش حد تاني بالاسم ده.');
+    await db.ref(`contacts/${uid}/${other}`).set(name);
+    const id = 'p~' + [uid, other].sort().join('~');
+    await addMembers(id, {[uid]:myName, [other]:name}); show(id);
+  }catch(e){ fail(e); }
+};
+function choose(done){
+  if(!Object.keys(friends).length) return alert('ضيف صاحب الأول.');
+  $('friends').replaceChildren(...Object.entries(friends).map(([id, n]) => {
+    const l = el('label'), c = el('input'); c.type = 'checkbox'; c.value = id; c.dataset.name = n; l.append(c, n, el('br')); return l;
+  }));
+  $('pick').returnValue = '';
+  $('pick').onclose = () => {
+    const m = Object.fromEntries([...$('friends').querySelectorAll(':checked')].map(c => [c.value, c.dataset.name]));
+    if($('pick').returnValue === 'ok' && Object.keys(m).length) done(m).catch(fail);
+  };
+  $('pick').showModal();
+}
+$('group').onclick = () => {
+  const name = (prompt('اسم الجروب') || '').trim();
+  if(name) choose(async m => {
+    const id = 'g' + db.ref('chats').push().key;
+    await db.ref(`chats/${id}/members`).set({...m, [uid]:myName});
+    await db.ref(`chats/${id}/title`).set(name.slice(0, 40));
+    await Promise.all([uid, ...Object.keys(m)].map(x => db.ref(`userChats/${x}/${id}`).set(true)));
+    show(id);
+  });
+};
+$('invite').onclick = () => { const id = open; choose(m => addMembers(id, m)); };
+
+/* 5) رسم الشات */
+function drawList(){
+  $('chats').replaceChildren(...Object.entries(chats).map(([id, c]) => {
+    const b = el('button', (id[0] === 'g' ? '👥 ' : '👤 ') + title(c), 'chat'); b.onclick = () => show(id); return b;
+  }));
+}
+function show(id){ open = id; trip = ''; $('app').className = 'open'; $('bar').hidden = false; $('tab').hidden = false; $('msgs').hidden = false; $('money').hidden = true; $('tab').textContent = 'الحساب'; draw(); }
+$('back').onclick = () => $('app').className = '';
+$('tab').onclick = () => {
+  const m = $('money').hidden; $('money').hidden = !m; $('msgs').hidden = m; $('bar').hidden = m; $('tab').textContent = m ? 'الرسائل' : 'الحساب';
+};
+let shown = '';
+function draw(){
+  const c = chats[open]; if(!c) return;
+  $('title').textContent = title(c); $('invite').hidden = open[0] !== 'g';
+  const list = Object.entries(c.msgs || {}), stamp = open + list.length;
+  if(stamp !== shown){                      // ما نعيدش رسم الرسائل عشان الصوت ما يقطعش
+    shown = stamp;
+    $('msgs').replaceChildren(...list.map(([, m]) => {
+      const d = el('div', '', 'msg' + (m.from === uid ? ' mine' : ''));
+      d.append(el('small', (c.members || {})[m.from] || ''));
+      if(m.audio && m.audio.startsWith('data:audio/')){ const a = el('audio'); a.controls = true; a.src = m.audio; d.append(a); }
+      else d.append(el('div', m.text || ''));
+      return d;
+    }));
+    $('msgs').scrollTop = $('msgs').scrollHeight;
+  }
+  drawMoney(c);
+}
+const post = (id, data) => db.ref(`chats/${id}/msgs`).push({...data, from:uid, at:Date.now()}).catch(fail);
+$('send').onclick = () => { const t = $('text').value.trim(); if(t){ post(open, {text:t}); $('text').value = ''; } };
+$('text').onkeydown = e => { if(e.key === 'Enter') $('send').click(); };
+
+/* 6) الرسائل الصوتية (30 ثانية) */
+let rec = null;
+$('mic').onclick = async () => {
+  if(rec) return rec.stop();
+  try{
+    const id = open, stream = await navigator.mediaDevices.getUserMedia({audio:true}), parts = [];
+    rec = new MediaRecorder(stream, {audioBitsPerSecond:24000});
+    const timer = setTimeout(() => rec && rec.stop(), 30000);
+    rec.ondataavailable = e => parts.push(e.data);
+    rec.onstop = () => {
+      clearTimeout(timer); stream.getTracks().forEach(t => t.stop());
+      const f = new FileReader(); f.onload = () => post(id, {audio:f.result});
+      f.readAsDataURL(new Blob(parts, {type:rec.mimeType})); rec = null; $('mic').textContent = '🎤';
+    };
+    rec.start(); $('mic').textContent = '⏹';
+  }catch(e){ alert('اسمح للموقع يستخدم المايك.'); }
+};
+
+/* 7) المصاريف */
+const money = c => (c / 100).toLocaleString('en') + ' ر.ق';
+function drawMoney(c){
+  const trips = c.trips || {}, members = c.members || {};
+  if(!trips[trip]) trip = Object.keys(trips).pop() || '';
+  $('trips').replaceChildren(...Object.entries(trips).map(([id, t]) => { const o = el('option', t.title); o.value = id; return o; }));
+  $('trips').value = trip; $('expForm').hidden = !trip;
+  const sig = open + Object.keys(members).join();
+  if($('payer').dataset.sig !== sig){
+    $('payer').dataset.sig = sig;
+    $('payer').replaceChildren(...Object.entries(members).map(([id, n]) => { const o = el('option', n); o.value = id; return o; }));
+    $('share').replaceChildren(...Object.entries(members).map(([id, n]) => { const l = el('label'), x = el('input'); x.type = 'checkbox'; x.value = id; x.checked = true; l.append(x, n); return l; }));
+  }
+  const list = Object.values((trips[trip] || {}).expenses || {}), bal = {};
+  list.forEach(e => {
+    const among = Object.keys(e.among), part = Math.floor(e.cents / among.length); let rest = e.cents - part * among.length;
+    bal[e.payer] = (bal[e.payer] || 0) + e.cents;
+    among.forEach(p => bal[p] = (bal[p] || 0) - part - (rest-- > 0 ? 1 : 0));
+  });
+  const get = Object.entries(bal).filter(x => x[1] > 0), pays = [];
+  Object.entries(bal).filter(x => x[1] < 0).forEach(([who, v]) => {
+    let due = -v;
+    for(const g of get){ const m = Math.min(due, g[1]); if(m > 0){ pays.push(`${members[who]} يحوّل لـ ${members[g[0]]}: ${money(m)}`); due -= m; g[1] -= m; } }
+  });
+  $('result').replaceChildren(...list.map(e => el('p', `${e.what}: ${money(e.cents)} (دفعها ${members[e.payer]})`)), ...pays.map(p => el('div', p, 'pay')));
+}
+$('trips').onchange = e => { trip = e.target.value; drawMoney(chats[open]); };
+$('newTrip').onclick = () => {
+  const t = (prompt('اسم الخروجة') || '').trim(); if(!t) return;
+  const r = db.ref(`chats/${open}/trips`).push(); trip = r.key; r.set({title:t.slice(0, 40)}).catch(fail);
+};
+$('addExp').onclick = () => {
+  const cents = Math.round($('amount').value * 100), ids = [...$('share').querySelectorAll(':checked')].map(x => x.value);
+  if(!(cents > 0) || !ids.length) return alert('اكتب المبلغ واختار المشتركين.');
+  db.ref(`chats/${open}/trips/${trip}/expenses`).push({what:$('what').value.trim() || 'مصروف', cents, payer:$('payer').value, among:Object.fromEntries(ids.map(i => [i, true]))}).catch(fail);
+  $('what').value = $('amount').value = '';
+};
+</script>
+</body>
+</html>
