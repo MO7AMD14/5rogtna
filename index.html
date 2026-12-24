@@ -75,6 +75,11 @@ dialog::backdrop{background:#17152d88}
 #back{display:none}.toolbar-btn{background:var(--soft);color:var(--primary);border:0}
 @media(max-width:1000px){#app{grid-template-columns:230px minmax(0,1fr);padding:10px;gap:10px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){#app{display:flex;flex-direction:column;padding:8px;min-height:100dvh}aside{min-height:auto;padding:12px;gap:10px}.brand{padding-bottom:8px}.profile-mini,.side-bottom,.menu-label,#chats{display:none}.main-nav{display:flex;overflow:auto;gap:4px}.main-nav button{white-space:nowrap;padding:9px 10px;font-size:.78rem}.workspace{min-height:70vh}.content-panel{padding:13px;min-height:70vh}.welcome{padding:17px}.welcome h2{font-size:1.55rem}.cards,.list-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}#back{display:block}.chat-layout{min-height:60vh}#msgs{max-height:48vh}}
+
+/* Social space */
+.social-shell{display:grid;gap:16px}.social-tabs{display:flex;gap:8px;flex-wrap:wrap}.social-tabs button{border-radius:999px;background:#f4f2ff;color:#6554d9;border:1px solid #e5e1ff}.social-tabs button.active{background:#6254df;color:white}.story-rail{display:flex;gap:12px;overflow:auto;padding:8px 2px}.story-bubble{min-width:76px;text-align:center;cursor:pointer;border:0;background:transparent;padding:4px}.story-ring{width:66px;height:66px;border-radius:50%;padding:3px;margin:auto;background:linear-gradient(135deg,#6254df,#ff8e67)}.story-ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid white}.social-card{border:1px solid var(--line);border-radius:20px;padding:15px;background:white;margin:12px 0;box-shadow:0 8px 24px #24244b08}.social-card-head{display:flex;align-items:center;gap:10px}.social-photo{width:100%;max-height:560px;object-fit:contain;background:#f4f4f8;border-radius:16px;margin-top:12px}.social-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.social-actions button{background:#f7f6ff;border:0;color:#6254df}.social-caption{white-space:pre-wrap;overflow-wrap:anywhere}.channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.channel-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer}.composer{display:grid;gap:10px;background:#fafaff;border:1px solid var(--line);border-radius:18px;padding:15px}.composer textarea{font:inherit;border:1px solid var(--line);border-radius:13px;padding:10px;min-height:76px;resize:vertical}.audience-list{display:flex;gap:8px;flex-wrap:wrap;max-height:120px;overflow:auto}.audience-list label{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:.82rem}.music-player{display:flex;align-items:center;gap:10px;background:#f2f0ff;border-radius:14px;padding:10px;margin-top:9px}.music-player audio{width:100%}.social-empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.story-viewer{max-width:520px;margin:auto;text-align:center}.story-viewer img{width:100%;max-height:65vh;object-fit:contain;background:#161626;border-radius:16px}.social-modal{width:min(650px,94vw);max-height:90vh;overflow:auto}.social-modal input[type=text],.social-modal textarea{width:100%;margin:5px 0}.social-modal select{width:100%}
+@media(max-width:700px){.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.social-card{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -101,6 +106,9 @@ dialog::backdrop{background:#17152d88}
       <button data-page="streak"><span class="nav-icon">◈</span> الستريك</button>
       <button data-page="expenses"><span class="nav-icon">▦</span> تقسيم المصاريف</button>
       <button data-page="me"><span class="nav-icon">◉</span> حسابي</button>
+      <button data-page="socialFeed"><span class="nav-icon">▣</span> المنشورات</button>
+      <button data-page="socialStories"><span class="nav-icon">◌</span> القصص</button>
+      <button data-page="socialChannels"><span class="nav-icon">▤</span> القنوات</button>
     </nav>
     <div class="menu-label">أصحابك ومحادثاتك</div>
     <div class="row"><button id="add" class="pill">+ صاحب</button><button id="group" class="toolbar-btn">+ جروب</button></div>
@@ -138,7 +146,27 @@ dialog::backdrop{background:#17152d88}
       <p class="muted">الستريك بيزيد يوم لما اتنين على الأقل في نفس المحادثة يبعتوا صورة في اليوم. لو يوم فات من غير كده، يرجع من الأول.</p>
       <button id="out" class="toolbar-btn">تسجيل الخروج</button>
     </main>
-    <section id="chatWorkspace" hidden>
+    
+    <main class="content-panel social-shell" id="socialHome" hidden>
+      <div class="welcome"><div><h2 id="socialHeading">مساحتكم الاجتماعية</h2><p>صور وقصص وموسيقى بينك وبين أصحابك فقط.</p></div><button id="newSocialPost">＋ مشاركة صورة</button></div>
+      <div class="social-tabs"><button data-social-tab="feed" class="active">لك ولأصحابك</button><button data-social-tab="stories">القصص</button><button data-social-tab="channels">القنوات</button></div>
+      <div id="storyRail" class="story-rail"></div>
+      <div id="socialComposer" class="composer" hidden>
+        <b id="composerTitle">مشاركة صورة</b>
+        <textarea id="socialCaption" placeholder="اكتب وصفًا أو أضف إيموجي ✨" maxlength="500"></textarea>
+        <div class="row"><button id="chooseSocialPhoto" class="toolbar-btn">اختيار / تصوير صورة</button><span id="socialPhotoName" class="muted">لم يتم اختيار صورة</span></div>
+        <div class="row"><button id="chooseMusic" class="toolbar-btn">إضافة أغنية اختيارية</button><span id="socialMusicName" class="muted">بدون موسيقى</span></div>
+        <label>مين يقدر يشوفها؟</label><div id="audienceList" class="audience-list"></div>
+        <div class="row"><button id="publishPost">نشر في المنشورات</button><button id="publishStory" class="toolbar-btn">نشر كقصة 24 ساعة</button><button id="cancelSocial" class="toolbar-btn">إلغاء</button></div>
+      </div>
+      <div id="socialFeedList"></div>
+      <div id="channelArea" hidden></div>
+      <div id="storyArea" hidden></div>
+    </main>
+    <input id="socialImageInput" type="file" accept="image/*" capture="environment" hidden>
+    <input id="socialAudioInput" type="file" accept="audio/*" hidden>
+    <dialog id="storyDialog" class="social-modal"><div class="story-viewer"><div id="storyOwner" class="muted"></div><img id="storyImage" alt="قصة"><p id="storyText" class="social-caption"></p><div id="storyMusic"></div><div class="row"><button id="storyClose" class="toolbar-btn">إغلاق</button></div></div></dialog>
+<section id="chatWorkspace" hidden>
       <div class="content-panel chat-layout">
         <div class="chat-header"><button id="back" class="toolbar-btn">رجوع</button><div class="av" id="chatAvatar">م</div><div class="grow"><b id="title">اختار محادثة</b><small class="muted">محادثة خاصة وآمنة بينكم</small></div><button id="invite" class="toolbar-btn" hidden>+ عضو</button><button id="tab" class="toolbar-btn" hidden>المصاريف</button></div>
         <div class="scroll" id="msgs"></div>
@@ -168,7 +196,7 @@ dialog::backdrop{background:#17152d88}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 /* 1) Firebase */
-firebase.initializeApp({apiKey:"AIzaSyAm4bWwUZ7VPF_h3behyXqT3UKEd2r4aOs",authDomain:"rogtna.firebaseapp.com",projectId:"rogtna",appId:"1:226661881860:web:babbacdaa5e75705b7bd51",
+firebase.initializeApp({apiKey:"AIzaSyAm4bWwUZ7VPF_h3behyXqT3UKEd2r4aOs",authDomain:"rogtna.firebaseapp.com",projectId:"rogtna",storageBucket:"rogtna.appspot.com",appId:"1:226661881860:web:babbacdaa5e75705b7bd51",
   databaseURL:"https://rogtna-default-rtdb.firebaseio.com"});
 const auth = firebase.auth(), db = firebase.database();
 const $ = id => document.getElementById(id);
@@ -450,6 +478,71 @@ $('addExp').onclick = () => {
   db.ref(`chats/${open}/trips/${trip}/expenses`).push({what:$('what').value.trim() || 'مصروف', cents, payer:$('payer').value, among:Object.fromEntries(ids.map(i => [i, true]))}).catch(fail);
   $('what').value = $('amount').value = '';
 };
+</script>
+<script>
+
+/* Social features: private friend feed, 24h stories, photo channels and optional music */
+(function(){
+ const $s=id=>document.getElementById(id); let socialImage=null,socialAudio=null,socialMode='post',socialCache={posts:{},stories:{},channels:{}}; const storage=firebase.storage(); let socialListeners=[];
+ const esc=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const socialRef=(path)=>db.ref(path); const myAudience=()=>Object.keys(friends||{});
+ function socialToast(t){ if(typeof toast==='function') toast(t); else alert(t); }
+ function showSocial(tab='feed'){
+   ['dashboard','streakPage','profilePage','chatWorkspace'].forEach(id=>{if($s(id))$s(id).hidden=true;});
+   $s('socialHome').hidden=false; $s('pageTitle').textContent=tab==='stories'?'القصص':tab==='channels'?'القنوات':'المنشورات'; $s('pageSub').textContent='مساحة خاصة بينك وبين أصحابك';
+   document.querySelectorAll('.main-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='social'+tab[0].toUpperCase()+tab.slice(1)));
+   setSocialTab(tab); loadSocial();
+ }
+ function setSocialTab(tab){
+   document.querySelectorAll('[data-social-tab]').forEach(b=>b.classList.toggle('active',b.dataset.socialTab===tab));
+   $s('storyRail').hidden=tab==='channels'; $s('socialFeedList').hidden=tab!=='feed'; $s('channelArea').hidden=tab!=='channels'; $s('storyArea').hidden=tab!=='stories';
+   $s('socialHeading').textContent=tab==='feed'?'صور أصحابك':tab==='stories'?'قصصكم اليومية':'قنوات أصحابك';
+   if(tab==='channels') renderChannels(); if(tab==='stories') renderStories(); if(tab==='feed') renderFeed();
+ }
+ function loadSocial(){
+   socialListeners.forEach(([r,fn])=>r.off('value',fn)); socialListeners=[];
+   const listen=(path,key)=>{const r=socialRef(path);const fn=s=>{socialCache[key]=s.val()||{}; if(!$s('socialHome').hidden){renderFeed();renderStories();renderChannels();}};r.on('value',fn);socialListeners.push([r,fn]);};
+   listen('socialPosts','posts');listen('socialStories','stories');listen('channels','channels');
+ }
+ function allowed(item){return item && (item.owner===uid || item.audience==='friends' || (item.audienceIds && item.audienceIds[uid]));}
+ function visibleItems(obj){return Object.entries(obj||{}).filter(([,v])=>allowed(v)).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));}
+ function avatarHTML(id,name){const p=profiles[id]||{};return p.photo?`<img class="av" style="object-fit:cover" src="${esc(p.photo)}" alt="">`:`<span class="av">${esc((name||'?').slice(0,1))}</span>`;}
+ function audienceUI(){const host=$s('audienceList');host.replaceChildren(); const ids=myAudience(); if(!ids.length){host.textContent='أضف أصحابك أولاً لمشاركة الصور معهم.';return;} ids.forEach(id=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=id;c.checked=true;l.append(c,document.createTextNode(' '+(friends[id]||'صاحب')));host.append(l);});}
+ function openComposer(mode){socialMode=mode;socialImage=null;socialAudio=null;$s('socialCaption').value='';$s('socialPhotoName').textContent='لم يتم اختيار صورة';$s('socialMusicName').textContent='بدون موسيقى';$s('composerTitle').textContent=mode==='story'?'قصة جديدة':'مشاركة صورة';$s('socialComposer').hidden=false;audienceUI();}
+ $s('newSocialPost').onclick=()=>openComposer('post');$s('chooseSocialPhoto').onclick=()=>$s('socialImageInput').click();$s('chooseMusic').onclick=()=>$s('socialAudioInput').click();
+ $s('socialImageInput').onchange=e=>{socialImage=e.target.files[0]||null;$s('socialPhotoName').textContent=socialImage?.name||'لم يتم اختيار صورة';e.target.value='';};
+ $s('socialAudioInput').onchange=e=>{socialAudio=e.target.files[0]||null;$s('socialMusicName').textContent=socialAudio?.name||'بدون موسيقى';e.target.value='';};
+ $s('cancelSocial').onclick=()=>$s('socialComposer').hidden=true;
+ async function publish(kind){
+   if(!socialImage)return socialToast('اختار صورة أو صوّر صورة الأول.');
+   const audienceIds=Object.fromEntries([...$s('audienceList').querySelectorAll('input:checked')].map(x=>[x.value,true]));
+   if(!Object.keys(audienceIds).length)return socialToast('اختار صاحب واحد على الأقل.');
+   if(socialImage.size>12*1024*1024)return socialToast('حجم الصورة كبير؛ اختار صورة أقل من 12 ميجابايت.');
+   if(socialAudio&&socialAudio.size>15*1024*1024)return socialToast('ملف الأغنية كبير؛ اختار ملفًا أصغر من 15 ميجابايت.');
+   const key=socialRef(kind==='story'?'socialStories':'socialPosts').push().key, base=`social/${uid}/${key}`;
+   try{
+     socialToast('جاري رفع الصورة...');const im=await storage.ref(`${base}/photo_${Date.now()}`).put(socialImage);const imageUrl=await im.ref.getDownloadURL();let musicUrl='';
+     if(socialAudio){const au=await storage.ref(`${base}/audio_${Date.now()}`).put(socialAudio);musicUrl=await au.ref.getDownloadURL();}
+     const item={owner:uid,ownerName:myName,caption:$s('socialCaption').value.trim(),imageUrl,musicUrl,audience:'selected',audienceIds,createdAt:Date.now(),expiresAt:kind==='story'?Date.now()+86400000:null,likes:{}};
+     await socialRef(`${kind==='story'?'socialStories':'socialPosts'}/${key}`).set(item);
+     $s('socialComposer').hidden=true;socialImage=null;socialAudio=null;socialToast(kind==='story'?'قصتك بقت متاحة لأصحابك لمدة 24 ساعة.':'تم نشر الصورة في مساحتك.');setSocialTab(kind==='story'?'stories':'feed');
+   }catch(err){console.error(err);socialToast('حصلت مشكلة أثناء الرفع. راجع اتصال Firebase Storage وقواعده.');}
+ }
+ $s('publishPost').onclick=()=>publish('post');$s('publishStory').onclick=()=>publish('story');
+ function renderFeed(){const host=$s('socialFeedList');if(!host||$s('socialHome').hidden)return;host.replaceChildren();const items=visibleItems(socialCache.posts);if(!items.length){host.append(Object.assign(document.createElement('div'),{className:'social-empty',textContent:'لسه مفيش صور هنا. ابدأ أول مشاركة وخلّي أصحابك يشوفوها.'}));return;}items.forEach(([id,p])=>{const card=document.createElement('article');card.className='social-card';const head=document.createElement('div');head.className='social-card-head';head.innerHTML=avatarHTML(p.owner,p.ownerName)+`<div class="grow"><b>${esc(p.ownerName||'صاحبك')}</b><small class="muted">${new Date(p.createdAt).toLocaleString('ar')}</small></div>`;card.append(head);const img=document.createElement('img');img.className='social-photo';img.src=p.imageUrl;img.alt='صورة منشورة';card.append(img);if(p.caption){const cap=document.createElement('p');cap.className='social-caption';cap.textContent=p.caption;card.append(cap);}if(p.musicUrl){const box=document.createElement('div');box.className='music-player';box.innerHTML='<span>♫</span>';const a=document.createElement('audio');a.controls=true;a.src=p.musicUrl;box.append(a);card.append(box);}const actions=document.createElement('div');actions.className='social-actions';const like=document.createElement('button');like.textContent=(p.likes&&p.likes[uid])?'♥ أعجبني':'♡ إعجاب';like.onclick=()=>socialRef(`socialPosts/${id}/likes/${uid}`).set(!(p.likes&&p.likes[uid])||null);const channel=document.createElement('button');channel.textContent='عرض القناة';channel.onclick=()=>openChannel(p.owner,p.ownerName);actions.append(like,channel);if(p.owner===uid){const del=document.createElement('button');del.textContent='حذف';del.onclick=()=>{if(confirm('تحذف المشاركة؟'))socialRef(`socialPosts/${id}`).remove();};actions.append(del);}card.append(actions);host.append(card);});}
+ function renderStories(){const rail=$s('storyRail'),area=$s('storyArea');if(!rail||$s('socialHome').hidden)return;rail.replaceChildren();const now=Date.now(),items=visibleItems(socialCache.stories).filter(([,v])=>v.expiresAt>now);if(!items.length){rail.append(Object.assign(document.createElement('div'),{className:'muted',textContent:'مفيش قصص جديدة. شارك أول قصة ليومك.'}));}items.forEach(([id,v])=>{const b=document.createElement('button');b.className='story-bubble';b.innerHTML=`<div class="story-ring"><img src="${esc(v.imageUrl)}"></div><small>${esc(v.ownerName||'صاحبك')}</small>`;b.onclick=()=>viewStory(id,v);rail.append(b);});area.replaceChildren();}
+ function viewStory(id,v){$s('storyOwner').textContent=v.ownerName||'قصة';$s('storyImage').src=v.imageUrl;$s('storyText').textContent=v.caption||'';const m=$s('storyMusic');m.replaceChildren();if(v.musicUrl){const a=document.createElement('audio');a.controls=true;a.src=v.musicUrl;a.autoplay=false;m.append(a);} $s('storyDialog').showModal();}
+ $s('storyClose').onclick=()=>$s('storyDialog').close();
+ function renderChannels(){const host=$s('channelArea');if(!host||$s('socialHome').hidden)return;host.replaceChildren();const ids=[uid,...myAudience()];ids.forEach(id=>{const name=id===uid?myName:friends[id];const posts=visibleItems(socialCache.posts).filter(([,p])=>p.owner===id);const box=document.createElement('section');box.className='social-card';const head=document.createElement('div');head.className='social-card-head';head.innerHTML=avatarHTML(id,name)+`<div class="grow"><b>${esc(name||'قناة')}</b><small class="muted">قناة الصور · ${posts.length} صورة</small></div>`;const open=document.createElement('button');open.className='toolbar-btn';open.textContent='فتح القناة';open.onclick=()=>openChannel(id,name);head.append(open);box.append(head);const grid=document.createElement('div');grid.className='channel-grid';posts.forEach(([pid,p])=>{const im=document.createElement('img');im.src=p.imageUrl;im.alt='صورة في القناة';im.onclick=()=>{setSocialTab('feed');};grid.append(im);});if(!posts.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='القناة لسه مستنية أول صورة.';box.append(empty);}else box.append(grid);host.append(box);});}
+ function openChannel(id,name){setSocialTab('channels');$s('channelArea').replaceChildren();const head=document.createElement('div');head.className='section-head';head.innerHTML=`<h3>${esc(name||'القناة')}</h3><span class="muted">صور ${esc(name||'صاحبك')}</span>`;$s('channelArea').append(head);if(id===uid){const b=document.createElement('button');b.textContent='＋ أضف صورة للقناة';b.onclick=()=>openComposer('post');$s('channelArea').append(b);}const grid=document.createElement('div');grid.className='channel-grid';visibleItems(socialCache.posts).filter(([,p])=>p.owner===id).forEach(([pid,p])=>{const img=document.createElement('img');img.src=p.imageUrl;img.onclick=()=>viewStory(pid,p);grid.append(img);});$s('channelArea').append(grid);}
+ document.querySelectorAll('[data-social-tab]').forEach(b=>b.onclick=()=>setSocialTab(b.dataset.socialTab));
+ // intercept social navigation and top action
+ document.querySelectorAll('.main-nav button[data-page^="social"]').forEach(b=>b.addEventListener('click',e=>{e.stopImmediatePropagation();showSocial(b.dataset.page==='socialStories'?'stories':b.dataset.page==='socialChannels'?'channels':'feed');},true));
+ $s('topAdd').onclick=()=>{showSocial('feed');openComposer('post');};
+ // Ensure friend profiles are available when contact list updates
+ const oldDraw=window.drawList; if(typeof oldDraw==='function')setInterval(()=>{if(!$s('socialHome').hidden){renderFeed();renderStories();renderChannels();}},5000);
+})();
+
 </script>
 </body>
 </html>
