@@ -22,7 +22,7 @@ button{cursor:pointer;font-weight:700;transition:.2s}button:hover{transform:tran
 #app{display:grid;grid-template-columns:265px minmax(0,1fr);min-height:100dvh;max-width:1600px;margin:auto;padding:16px;gap:16px}
 aside{background:var(--surface);border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;min-height:calc(100dvh - 32px);gap:15px}
 .brand{display:flex;align-items:center;gap:11px;padding:5px 6px 15px;border-bottom:1px solid var(--line)}
-.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#6556e8,#31b8c3);display:grid;place-items:center;color:#fff;font-size:22px;font-weight:bold}
+.brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#6556e8,#31b8c3);display:grid;place-items:center;color:#fff;font-size:22px;font-weight:bold}.logo-mark{overflow:hidden;padding:5px}.logo-mark img{width:100%;height:100%;object-fit:contain;border-radius:10px}
 .brand h1{font-size:1.65rem;color:var(--ink);line-height:1}.brand small{display:block;color:var(--muted);font: .7rem Cairo}
 .profile-mini{display:flex;align-items:center;gap:10px;background:#f7f7ff;padding:11px;border-radius:17px}
 .av{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#6c5ce7,#29b6c5);color:#fff;font-weight:bold;font-size:1.1rem}
@@ -41,7 +41,7 @@ aside{background:var(--surface);border:1px solid var(--line);border-radius:25px;
 .topbar h2{font-size:1.35rem}.topbar .sub{color:var(--muted);font-size:.75rem}.top-spacer{flex:1}
 .pill{background:var(--soft);color:var(--primary);border:0;padding:.55rem .9rem}
 .content-panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);min-height:calc(100dvh - 120px);overflow:auto}
-.welcome{background:linear-gradient(115deg,#5145c8,#8175f2 60%,#31b5c0);color:#fff;border-radius:22px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden;position:relative}
+.welcome{background:linear-gradient(115deg,#5145c8,#8175f2 60%,#31b5c0);color:#fff;border-radius:22px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden;position:relative}
 .welcome:after{content:"";position:absolute;width:210px;height:210px;border:35px solid #ffffff18;border-radius:50%;left:5%;top:-90px}
 .welcome h2{font-size:2rem}.welcome p{margin:.25rem 0;color:#eeedff}.welcome button{background:#fff;color:#574bd0;border:0}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}.section-head h3{font-size:1.3rem}
@@ -57,6 +57,7 @@ aside{background:var(--surface);border:1px solid var(--line);border-radius:25px;
 .quick-grid button{background:#fafaff;color:var(--ink);border:1px solid var(--line);padding:13px;text-align:right}
 .quick-grid button span{display:block;color:var(--primary);font-size:1.2rem;margin-bottom:5px}
 .list-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dashboard-note{display:flex;align-items:center;gap:13px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fafaff;margin:18px 0}.dashboard-note .note-mark{width:42px;height:42px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--primary);font-size:20px;flex:none}.dashboard-note p{margin:2px 0;color:var(--muted);font-size:.82rem}.profile-photo{width:88px;height:88px;border-radius:25px;object-fit:cover;border:3px solid #fff;box-shadow:var(--shadow)}.avatar-img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.avatar-placeholder{display:grid;place-items:center;width:100%;height:100%}.profile-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:18px}.profile-tools .av{width:88px;height:88px;border-radius:25px;overflow:hidden}.dialog-copy{color:var(--muted);font-size:.85rem;margin:.2rem 0 1rem}.dialog-actions{display:flex;gap:8px;margin-top:12px}.dialog-actions>*{flex:1}
 .hero{background:linear-gradient(120deg,#ff9a5b,#ef6689);color:#fff;border-radius:20px;padding:1.2rem;text-align:center;margin-bottom:.8rem}
 .hero b{font:3.5rem/1.2 Lalezar,sans-serif;display:block}
 .view,.scroll{overflow:auto;padding:.3rem}.row{display:flex;gap:.5rem;padding:.45rem;align-items:center}.row>input,.row>select{flex:1}
@@ -91,7 +92,7 @@ dialog::backdrop{background:#17152d88}
 </div>
 <div id="app" hidden>
   <aside>
-    <div class="brand"><div class="brand-mark">خ</div><div><h1>خروجتنا</h1><small>مساحتكم لكل خروجة</small></div></div>
+    <div class="brand"><div class="brand-mark logo-mark"><img src="icon180.png" alt="شعار خروجتنا"></div><div><h1>خروجتنا</h1><small>مساحتكم لكل خروجة</small></div></div>
     <div class="profile-mini"><div class="av" id="sideAvatar">خ</div><div class="grow"><b id="sideName">حسابك</b><small>أهلاً بيك في خروجتنا</small></div></div>
     <div class="menu-label">القائمة الرئيسية</div>
     <nav class="main-nav">
@@ -113,28 +114,16 @@ dialog::backdrop{background:#17152d88}
       <button id="topAdd" class="pill">+ ابدأ محادثة</button>
     </div>
     <main class="content-panel" id="dashboard">
-      <div class="welcome"><div><h2>أهلاً بيك في خروجتنا</h2><p>كل أصحابك وخروجاتك ومصاريفك في مكان واحد.</p><button id="welcomeChat">ابدأ محادثة جديدة</button></div><div class="brand-mark" style="width:76px;height:76px;font-size:36px;border-radius:24px;background:#ffffff26">خ</div></div>
+      <div class="welcome"><div><h2>أهلاً بيك في خروجتنا</h2><p>مكان واحد يجمعك بصحابك وينظم خروجاتكم.</p></div><img src="icon180.png" alt="شعار خروجتنا" style="width:66px;height:66px;object-fit:contain;border-radius:18px;background:#ffffff20;padding:7px"></div>
       <div class="stats">
         <div class="stat-card"><div class="stat-icon">♧</div><div><b id="dashFriends">0</b><small>الأصحاب</small></div></div>
         <div class="stat-card"><div class="stat-icon">▣</div><div><b id="dashGroups">0</b><small>الجروبات</small></div></div>
         <div class="stat-card"><div class="stat-icon">◈</div><div><b id="dashStreaks">0</b><small>ستريكات نشطة</small></div></div>
         <div class="stat-card"><div class="stat-icon">▦</div><div><b id="dashChats">0</b><small>المحادثات</small></div></div>
       </div>
-      <div class="section-head"><h3>اختصارات سريعة</h3><span class="muted">كل اللي تحتاجه على بُعد ضغطة</span></div>
-      <div class="quick-grid">
-        <button id="quickFriend"><span>＋</span>إضافة صاحب</button>
-        <button id="quickGroup"><span>▣</span>إنشاء جروب</button>
-        <button id="quickStreak"><span>◈</span>متابعة الستريك</button>
-        <button id="quickExpenses"><span>▦</span>تقسيم المصاريف</button>
-      </div>
-      <div class="section-head"><h3>مساحتك في خروجتنا</h3><span class="muted">ابدأ من هنا</span></div>
-      <div class="cards">
-        <div class="feature-card"><div class="stat-icon">▤</div><b>محادثاتك</b><p>رسائل وصور وتسجيلات صوتية مع أصحابك وفي الجروبات.</p></div>
-        <div class="feature-card"><div class="stat-icon">◈</div><b>الستريك</b><p>حافظ على تواصلكم اليومي بالصور وشوف أطول ستريك.</p></div>
-        <div class="feature-card"><div class="stat-icon">▦</div><b>مصاريف الخروجة</b><p>سجل اللي اتدفع واعرف كل واحد عليه كام ولمين.</p></div>
-      </div>
+      <div class="dashboard-note"><div class="note-mark">▤</div><div><b>ابدأ من أصحابك</b><p>أضف صاحب أو افتح جروب، وهتظهر محادثاتكم هنا تلقائيًا.</p></div></div>
       <div class="section-head"><h3>أحدث المحادثات</h3><button id="seeChats" class="toolbar-btn">عرض الكل</button></div>
-      <div id="recentChats" class="list-grid"><div class="empty">محادثاتك الجديدة هتظهر هنا.</div></div>
+      <div id="recentChats" class="list-grid"><div class="empty">لسه مفيش محادثات. أول ما تضيف أصحابك هتظهر هنا.</div></div>
     </main>
     <main class="content-panel" id="streakPage" hidden>
       <div class="welcome"><div><h2>مركز الستريك</h2><p>تابع أيام التواصل مع أصحابك وحافظ على الاستمرارية.</p></div></div>
@@ -143,7 +132,8 @@ dialog::backdrop{background:#17152d88}
       <div id="streaks"></div>
     </main>
     <main class="content-panel" id="profilePage" hidden>
-      <div class="welcome"><div><h2 id="me"></h2><p>دي مساحتك الشخصية على خروجتنا.</p></div><div class="brand-mark">◉</div></div>
+      <div class="welcome"><div><h2 id="me"></h2><p>دي مساحتك الشخصية على خروجتنا.</p></div><img id="profileHeroPhoto" class="profile-photo" src="icon180.png" alt="صورة حسابك"></div>
+      <div class="profile-tools"><div class="av" id="profileAvatar">م</div><div class="grow"><b>صورة حسابك</b><div class="muted">اختار صورة تظهر لأصحابك في المحادثات والقوائم.</div></div><button id="chooseAvatar" class="toolbar-btn">اختيار صورة</button><button id="removeAvatar" class="toolbar-btn">إزالة الصورة</button></div>
       <div class="stats"><div class="stat-card"><div><b id="nF">0</b><small>صاحب</small></div></div><div class="stat-card"><div><b id="nG">0</b><small>جروب</small></div></div><div class="stat-card"><div><b id="nT">0</b><small>ستريك نشط</small></div></div></div>
       <p class="muted">الستريك بيزيد يوم لما اتنين على الأقل في نفس المحادثة يبعتوا صورة في اليوم. لو يوم فات من غير كده، يرجع من الأول.</p>
       <button id="out" class="toolbar-btn">تسجيل الخروج</button>
@@ -168,8 +158,11 @@ dialog::backdrop{background:#17152d88}
   </div>
 </div>
 <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+<input id="avatarFile" type="file" accept="image/*" hidden>
 <div id="toast" role="status" hidden></div>
 <dialog id="pick"><form method="dialog"><h3>اختار الأعضاء</h3><div id="friends"></div><button value="ok">تمام</button> <button value="">إلغاء</button></form></dialog>
+<dialog id="friendDialog"><form id="friendForm" method="dialog"><h3>إضافة صاحب جديد</h3><p class="dialog-copy">اكتب اسم صاحبك زي ما هو مسجل في خروجتنا، وهنبدأ محادثة بينكم.</p><input id="friendName" placeholder="اسم الصاحب" maxlength="15" autocomplete="off" required><div class="dialog-actions"><button id="confirmFriend" value="add">إضافة وفتح المحادثة</button><button class="toolbar-btn" value="cancel">إلغاء</button></div></form></dialog>
+<dialog id="groupDialog"><form id="groupForm" method="dialog"><h3>إنشاء جروب جديد</h3><p class="dialog-copy">اختار اسم بسيط للجروب، وبعدها حدد أصحابك.</p><input id="groupName" placeholder="اسم الجروب" maxlength="40" required><div class="dialog-actions"><button value="create">متابعة</button><button class="toolbar-btn" value="cancel">إلغاء</button></div></form></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -180,13 +173,16 @@ firebase.initializeApp({apiKey:"AIzaSyAm4bWwUZ7VPF_h3behyXqT3UKEd2r4aOs",authDom
 const auth = firebase.auth(), db = firebase.database();
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); n.textContent = text; n.className = cls; return n; };
-const fail = e => alert('حصلت مشكلة: ' + (e.code || e.message));
+const fail = e => toast('تعذر إكمال العملية. تأكد من الاتصال وحاول مرة تانية.');
 
 /* 2) الاسم بيتحول لإيميل داخلي */
 const DOMAIN = '@khorogetna.app';
 const hex = s => [...new TextEncoder().encode(s.trim().toLowerCase())].map(b => b.toString(16).padStart(2,'0')).join('');
 const unhex = h => new TextDecoder().decode(Uint8Array.from(h.match(/../g), x => parseInt(x, 16)));
 let uid, myName, open = null, chats = {}, friends = {}, refs = [], trip = '';
+const profiles = {}, profileListeners = new Set();
+function ensureProfile(id){ if(!id || profileListeners.has(id)) return; profileListeners.add(id); const r=db.ref('profiles/'+id); r.on('value', snap=>{ profiles[id]=snap.val()||{}; drawList(); if(open) drawChatAvatar(); }, ()=>{}); refs.push(r); }
+function paintAvatar(node, profile, fallback){ if(!node) return; node.replaceChildren(); if(profile && profile.photo){ const img=el('img'); img.src=profile.photo; img.alt='صورة الحساب'; img.className='avatar-img'; node.append(img); } else node.append(el('span', (fallback||'?').slice(0,1), 'avatar-placeholder')); }
 
 async function sign(isNew){
   const key = hex($('user').value), pass = $('pass').value;
@@ -216,6 +212,8 @@ auth.onAuthStateChanged(async u => {
   uid = u.uid; const key = u.email.split('@')[0]; myName = unhex(key);
   $('me').textContent = myName;
   db.ref('names/' + key).set(uid).catch(fail);
+  ensureProfile(uid);
+  db.ref('profiles/' + uid).update({name:myName}).catch(fail);
   listen('contacts/' + uid, v => { friends = v; drawList(); });
   drawList(); page('dashboard');
   const seen = new Set();
@@ -231,17 +229,21 @@ async function addMembers(id, members){
   await db.ref(`chats/${id}/members`).update(members);
   await Promise.all(Object.keys(members).map(m => db.ref(`userChats/${m}/${id}`).set(true)));
 }
-$('add').onclick = async () => {
-  const name = (prompt('اسم صاحبك زي ما سجّل بيه') || '').trim().toLowerCase();
-  if(!name) return;
+async function addFriendByName(){
+  const name = $('friendName').value.trim().toLowerCase();
+  if(!name) return toast('اكتب اسم صاحبك الأول.');
   try{
     const other = (await db.ref('names/' + hex(name)).get()).val();
-    if(!other || other === uid) return alert('مفيش حد تاني بالاسم ده.');
+    if(!other || other === uid){ toast('مش لاقيين حساب بالاسم ده. راجع الاسم وحاول تاني.'); return; }
     await db.ref(`contacts/${uid}/${other}`).set(name);
+    ensureProfile(other);
     const id = 'p~' + [uid, other].sort().join('~');
-    await addMembers(id, {[uid]:myName, [other]:name}); show(id);
+    await addMembers(id, {[uid]:myName, [other]:name});
+    $('friendDialog').close(); $('friendName').value=''; show(id);
   }catch(e){ fail(e); }
-};
+}
+$('add').onclick = () => { $('friendName').value=''; $('friendDialog').showModal(); $('friendName').focus(); };
+$('friendForm').addEventListener('submit', e=>{ if(e.submitter && e.submitter.value==='add'){ e.preventDefault(); addFriendByName(); } });
 function choose(done){
   if(!Object.keys(friends).length) return alert('ضيف صاحب الأول.');
   $('friends').replaceChildren(...Object.entries(friends).map(([id, n]) => {
@@ -254,16 +256,21 @@ function choose(done){
   };
   $('pick').showModal();
 }
-$('group').onclick = () => {
-  const name = (prompt('اسم الجروب') || '').trim();
-  if(name) choose(async m => {
-    const id = 'g' + db.ref('chats').push().key;
-    await db.ref(`chats/${id}/members`).set({...m, [uid]:myName});
-    await db.ref(`chats/${id}/title`).set(name.slice(0, 40));
-    await Promise.all([uid, ...Object.keys(m)].map(x => db.ref(`userChats/${x}/${id}`).set(true)));
-    show(id);
-  });
-};
+async function createGroup(name, members){
+  const id = 'g' + db.ref('chats').push().key;
+  await db.ref(`chats/${id}/members`).set({...members, [uid]:myName});
+  await db.ref(`chats/${id}/title`).set(name.slice(0, 40));
+  await Promise.all([uid, ...Object.keys(members)].map(x => db.ref(`userChats/${x}/${id}`).set(true)));
+  show(id);
+}
+$('group').onclick = () => { $('groupName').value=''; $('groupDialog').showModal(); $('groupName').focus(); };
+$('groupForm').addEventListener('submit', e=>{
+  if(e.submitter && e.submitter.value==='create'){
+    e.preventDefault(); const name=$('groupName').value.trim();
+    if(!name) return toast('اكتب اسم الجروب الأول.');
+    $('groupDialog').close(); choose(m=>createGroup(name,m));
+  }
+});
 $('invite').onclick = () => { const id = open; choose(m => addMembers(id, m)); };
 
 /* 5) رسم الشات */
@@ -277,17 +284,19 @@ function streak(c){
   let n = 0; while(full(d)){ n++; d.setDate(d.getDate() - 1); }
   return {n, mine, done};
 }
-function item(name, sub, n, click){
-  const b = el('button', '', 'item'), mid = el('div', '', 'grow');
+function item(name, sub, n, click, profileId){
+  const b = el('button', '', 'item'), mid = el('div', '', 'grow'), avatar=el('span','','av');
+  if(profileId) ensureProfile(profileId);
+  paintAvatar(avatar, profiles[profileId], name);
   mid.append(el('b', name), el('small', sub));
-  b.append(el('span', name[0], 'av'), mid, el('span', n ? n + ' يوم' : '', 'fire')); b.onclick = click; return b;
+  b.append(avatar, mid, el('span', n ? n + ' يوم' : '', 'fire')); b.onclick = click; return b;
 }
 const preview = m => !m ? 'ابدأ الكلام' : m.img ? 'صورة' : m.audio ? 'رسالة صوتية' : m.text;
 function drawList(){
   const all = Object.entries(chats).map(([id, c]) => ({id, c, s:streak(c), last:Object.values(c.msgs || {}).pop()}))
     .sort((a, b) => (b.last?.at || 0) - (a.last?.at || 0));
   const none = () => el('div', 'لسه مفيش محادثات. دوس «+ صاحب» واكتب اسمه.', 'empty');
-  $('chats').replaceChildren(...(all.length ? all.map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id))) : [none()]));
+  $('chats').replaceChildren(...(all.length ? all.map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id), Object.keys(x.c.members||{}).find(id=>id!==uid))) : [none()]));
   $('streaks').replaceChildren(...(all.length ? [...all].sort((a, b) => b.s.n - a.s.n).map(x => item(title(x.c),
     x.s.done ? 'ستريك اليوم اكتمل' : x.s.mine ? 'تم إرسال صورة، في انتظار الرد' : 'أرسل صورة اليوم', x.s.n, () => { show(x.id); $('cam').click(); })) : [none()]));
   $('best').textContent = Math.max(0, ...all.map(x => x.s.n));
@@ -297,8 +306,10 @@ function drawList(){
   $('dashStreaks').textContent = all.filter(x => x.s.n).length;
   $('dashChats').textContent = all.length;
   $('sideName').textContent = myName || 'حسابك';
-  $('sideAvatar').textContent = (myName || 'خ').slice(0,1);
-  $('recentChats').replaceChildren(...(all.length ? all.slice(0,4).map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id))) : [el('div','لسه مفيش محادثات. أضف صاحب أو أنشئ جروب وابدأوا الكلام.','empty')]));
+  paintAvatar($('sideAvatar'), profiles[uid], myName || 'ح');
+  paintAvatar($('profileAvatar'), profiles[uid], myName || 'ح');
+  $('profileHeroPhoto').src = (profiles[uid] && profiles[uid].photo) || 'icon180.png';
+  $('recentChats').replaceChildren(...(all.length ? all.slice(0,4).map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id), Object.keys(x.c.members||{}).find(id=>id!==uid))) : [el('div','لسه مفيش محادثات. أضف صاحب أو أنشئ جروب وابدأوا الكلام.','empty')]));
   $('nG').textContent = all.filter(x => x.id[0] === 'g').length;
   $('nT').textContent = all.filter(x => x.s.n).length;
 }
@@ -319,11 +330,23 @@ function page(name){
   }
 }
 document.querySelectorAll('.main-nav button').forEach(b => b.onclick = () => page(b.dataset.page));
-$('topAdd').onclick = $('welcomeChat').onclick = $('quickFriend').onclick = $('add').onclick;
-$('quickGroup').onclick = $('group').onclick;
-$('quickStreak').onclick = () => page('streak');
-$('quickExpenses').onclick = () => page('expenses');
+$('topAdd').onclick = $('add').onclick;
 $('seeChats').onclick = () => page('chats');
+
+/* صورة الحساب: تتزامن مع حسابك وتظهر عند أصحابك */
+$('chooseAvatar').onclick = () => $('avatarFile').click();
+$('avatarFile').onchange = async () => {
+  const file=$('avatarFile').files[0]; $('avatarFile').value=''; if(!file) return;
+  try{
+    const img=await createImageBitmap(file), scale=Math.min(1,360/Math.max(img.width,img.height));
+    const cv=el('canvas'); cv.width=Math.round(img.width*scale); cv.height=Math.round(img.height*scale);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    const photo=cv.toDataURL('image/jpeg',.78);
+    await db.ref('profiles/'+uid).update({name:myName,photo});
+    toast('تم تحديث صورة حسابك. هتظهر عند أصحابك.');
+  }catch(e){ fail(e); }
+};
+$('removeAvatar').onclick = async () => { try{ await db.ref('profiles/'+uid+'/photo').remove(); toast('تمت إزالة صورة الحساب.'); }catch(e){ fail(e); } };
 
 /* صور الستريك: بنصغّر الصورة قبل ما تترفع */
 function toast(t){ $('toast').textContent = t; $('toast').hidden = false; setTimeout(() => $('toast').hidden = true, 3500); }
@@ -345,11 +368,13 @@ $('photo').onchange = async () => {
 function show(id){ open = id; trip = ''; $('dashboard').hidden = true; $('streakPage').hidden = true; $('profilePage').hidden = true; $('chatWorkspace').hidden = false; $('bar').hidden = false; $('tab').hidden = false; $('msgs').hidden = false; $('money').hidden = true; $('tab').textContent = 'المصاريف'; $('pageTitle').textContent = 'المحادثة'; $('pageSub').textContent = 'رسائلك وصورك وتسجيلاتك الصوتية'; document.querySelectorAll('.main-nav button').forEach(x => x.classList.toggle('active', x.dataset.page === 'chats')); draw(); }
 $('back').onclick = () => page('chats');
 $('tab').onclick = () => {
-  const m = $('money').hidden; $('money').hidden = !m; $('msgs').hidden = m; $('bar').hidden = m; $('tab').textContent = m ? 'الرسائل' : 'الحساب';
+  const m = $('money').hidden; $('money').hidden = !m; $('msgs').hidden = m; $('bar').hidden = m; $('tab').textContent = m ? 'الرسائل' : 'المصاريف';
 };
 let shown = '';
+function drawChatAvatar(){ const c=chats[open]; if(!c) return; const other=Object.keys(c.members||{}).find(id=>id!==uid) || uid; ensureProfile(other); paintAvatar($('chatAvatar'), profiles[other], (c.members||{})[other] || title(c)); }
 function draw(){
   const c = chats[open]; if(!c) return;
+  drawChatAvatar();
   $('title').textContent = title(c); $('invite').hidden = open[0] !== 'g';
   const list = Object.entries(c.msgs || {}), stamp = open + list.length;
   if(stamp !== shown){                      // ما نعيدش رسم الرسائل عشان الصوت ما يقطعش
