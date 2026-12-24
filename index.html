@@ -80,6 +80,9 @@ dialog::backdrop{background:#17152d88}
 .social-shell{display:grid;gap:16px}.social-tabs{display:flex;gap:8px;flex-wrap:wrap}.social-tabs button{border-radius:999px;background:#f4f2ff;color:#6554d9;border:1px solid #e5e1ff}.social-tabs button.active{background:#6254df;color:white}.story-rail{display:flex;gap:12px;overflow:auto;padding:8px 2px}.story-bubble{min-width:76px;text-align:center;cursor:pointer;border:0;background:transparent;padding:4px}.story-ring{width:66px;height:66px;border-radius:50%;padding:3px;margin:auto;background:linear-gradient(135deg,#6254df,#ff8e67)}.story-ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid white}.social-card{border:1px solid var(--line);border-radius:20px;padding:15px;background:white;margin:12px 0;box-shadow:0 8px 24px #24244b08}.social-card-head{display:flex;align-items:center;gap:10px}.social-photo{width:100%;max-height:560px;object-fit:contain;background:#f4f4f8;border-radius:16px;margin-top:12px}.social-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.social-actions button{background:#f7f6ff;border:0;color:#6254df}.social-caption{white-space:pre-wrap;overflow-wrap:anywhere}.channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.channel-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer}.composer{display:grid;gap:10px;background:#fafaff;border:1px solid var(--line);border-radius:18px;padding:15px}.composer textarea{font:inherit;border:1px solid var(--line);border-radius:13px;padding:10px;min-height:76px;resize:vertical}.audience-list{display:flex;gap:8px;flex-wrap:wrap;max-height:120px;overflow:auto}.audience-list label{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:.82rem}.music-player{display:flex;align-items:center;gap:10px;background:#f2f0ff;border-radius:14px;padding:10px;margin-top:9px}.music-player audio{width:100%}.social-empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.story-viewer{max-width:520px;margin:auto;text-align:center}.story-viewer img{width:100%;max-height:65vh;object-fit:contain;background:#161626;border-radius:16px}.social-modal{width:min(650px,94vw);max-height:90vh;overflow:auto}.social-modal input[type=text],.social-modal textarea{width:100%;margin:5px 0}.social-modal select{width:100%}
 @media(max-width:700px){.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.social-card{padding:12px}}
 
+.floating-camera{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;border:0;background:var(--primary);color:#fff;font-size:32px;box-shadow:0 8px 28px #332b8a55;z-index:50;cursor:pointer}.floating-camera:hover{filter:brightness(1.08)}
+#dashboard{min-height:65vh}#recentChats .item{width:100%;margin:0 0 9px}
+@media(max-width:700px){.floating-camera{bottom:18px;width:56px;height:56px}}
 </style>
 </head>
 <body>
@@ -99,27 +102,22 @@ dialog::backdrop{background:#17152d88}
   <aside>
     <div class="brand"><div class="brand-mark logo-mark"><img src="icon180.png" alt="شعار خروجتنا"></div><div><h1>خروجتنا</h1><small>مساحتكم لكل خروجة</small></div></div>
     <div class="profile-mini"><div class="av" id="sideAvatar">خ</div><div class="grow"><b id="sideName">حسابك</b><small>أهلاً بيك في خروجتنا</small></div></div>
-    <div class="menu-label">القائمة الرئيسية</div>
+    <div class="menu-label">مساحتك</div>
     <nav class="main-nav">
-      <button data-page="dashboard" class="active"><span class="nav-icon">⌂</span> الرئيسية</button>
-      <button data-page="chats"><span class="nav-icon">▤</span> المحادثات</button>
-      <button data-page="streak"><span class="nav-icon">◈</span> الستريك</button>
-      <button data-page="expenses"><span class="nav-icon">▦</span> تقسيم المصاريف</button>
-      <button data-page="me"><span class="nav-icon">◉</span> حسابي</button>
+      <button data-page="chats" class="active"><span class="nav-icon">▤</span> المحادثات</button>
       <button data-page="socialFeed"><span class="nav-icon">▣</span> المنشورات</button>
-      <button data-page="socialStories"><span class="nav-icon">◌</span> القصص</button>
-      <button data-page="socialChannels"><span class="nav-icon">▤</span> القنوات</button>
+      <button data-page="settings"><span class="nav-icon">⚙</span> الإعدادات</button>
     </nav>
-    <div class="menu-label">أصحابك ومحادثاتك</div>
+    <div class="menu-label">الأصدقاء</div>
     <div class="row"><button id="add" class="pill">+ صاحب</button><button id="group" class="toolbar-btn">+ جروب</button></div>
     <div id="chats"></div>
     <div class="side-bottom"><b>كل خروجة ليها حكاية</b><small>اتكلموا، شاركوا الصور، واحسبوا المصاريف بسهولة.</small></div>
   </aside>
   <div class="workspace">
     <div class="topbar">
-      <div><h2 id="pageTitle">الرئيسية</h2><div class="sub" id="pageSub">ملخص نشاطك وكل جديد من أصحابك</div></div>
+      <div><h2 id="pageTitle">المحادثات</h2><div class="sub" id="pageSub">كل محادثاتك مع أصحابك</div></div>
       <div class="top-spacer"></div>
-      <button id="topAdd" class="pill">+ ابدأ محادثة</button>
+      <button id="topAdd" class="pill">+ صاحب</button>
     </div>
     <main class="content-panel" id="dashboard">
       <div class="welcome"><div><h2>أهلاً بيك في خروجتنا</h2><p>مكان واحد يجمعك بصحابك وينظم خروجاتكم.</p></div><img src="icon180.png" alt="شعار خروجتنا" style="width:66px;height:66px;object-fit:contain;border-radius:18px;background:#ffffff20;padding:7px"></div>
@@ -133,23 +131,24 @@ dialog::backdrop{background:#17152d88}
       <div class="section-head"><h3>أحدث المحادثات</h3><button id="seeChats" class="toolbar-btn">عرض الكل</button></div>
       <div id="recentChats" class="list-grid"><div class="empty">لسه مفيش محادثات. أول ما تضيف أصحابك هتظهر هنا.</div></div>
     </main>
-    <main class="content-panel" id="streakPage" hidden>
-      <div class="welcome"><div><h2>مركز الستريك</h2><p>تابع أيام التواصل مع أصحابك وحافظ على الاستمرارية.</p></div></div>
-      <div class="hero"><b id="best">0</b>أعلى ستريك شغال عندك</div>
-      <div class="section-head"><h3>الستريكات الحالية</h3><span class="muted">التحديث حسب الصور المتبادلة</span></div>
-      <div id="streaks"></div>
-    </main>
-    <main class="content-panel" id="profilePage" hidden>
+    <main class="content-panel" id="settingsPage" hidden>
+      <div class="welcome"><div><h2>الإعدادات والحساب</h2><p>إدارة حسابك وصورتك والستريك.</p></div></div>
+      <section id="settingsAccount">
       <div class="welcome"><div><h2 id="me"></h2><p>دي مساحتك الشخصية على خروجتنا.</p></div><img id="profileHeroPhoto" class="profile-photo" src="icon180.png" alt="صورة حسابك"></div>
       <div class="profile-tools"><div class="av" id="profileAvatar">م</div><div class="grow"><b>صورة حسابك</b><div class="muted">اختار صورة تظهر لأصحابك في المحادثات والقوائم.</div></div><button id="chooseAvatar" class="toolbar-btn">اختيار صورة</button><button id="removeAvatar" class="toolbar-btn">إزالة الصورة</button></div>
       <div class="stats"><div class="stat-card"><div><b id="nF">0</b><small>صاحب</small></div></div><div class="stat-card"><div><b id="nG">0</b><small>جروب</small></div></div><div class="stat-card"><div><b id="nT">0</b><small>ستريك نشط</small></div></div></div>
       <p class="muted">الستريك بيزيد يوم لما اتنين على الأقل في نفس المحادثة يبعتوا صورة في اليوم. لو يوم فات من غير كده، يرجع من الأول.</p>
       <button id="out" class="toolbar-btn">تسجيل الخروج</button>
+      </section>
+      <section id="settingsStreak" style="margin-top:22px"><div class="section-head"><h3>الستريك</h3><span class="muted">ملخص تواصلك اليومي</span></div>
+        <div class="hero"><b id="best">0</b>أعلى ستريك شغال عندك</div><div id="streaks"></div>
+      </section>
     </main>
+    <main class="content-panel" id="profilePage" hidden></main>
     
     <main class="content-panel social-shell" id="socialHome" hidden>
       <div class="welcome"><div><h2 id="socialHeading">مساحتكم الاجتماعية</h2><p>صور وقصص وموسيقى بينك وبين أصحابك فقط.</p></div><button id="newSocialPost">＋ مشاركة صورة</button></div>
-      <div class="social-tabs"><button data-social-tab="feed" class="active">لك ولأصحابك</button><button data-social-tab="stories">القصص</button><button data-social-tab="channels">القنوات</button></div>
+      <div class="social-tabs"><button data-social-tab="feed" class="active">المنشورات</button><button data-social-tab="stories">القصص</button></div>
       <div id="storyRail" class="story-rail"></div>
       <div id="socialComposer" class="composer" hidden>
         <b id="composerTitle">مشاركة صورة</b>
@@ -160,8 +159,6 @@ dialog::backdrop{background:#17152d88}
         <div class="row"><button id="publishPost">نشر في المنشورات</button><button id="publishStory" class="toolbar-btn">نشر كقصة 24 ساعة</button><button id="cancelSocial" class="toolbar-btn">إلغاء</button></div>
       </div>
       <div id="socialFeedList"></div>
-      <div id="channelArea" hidden></div>
-      <div id="storyArea" hidden></div>
     </main>
     <input id="socialImageInput" type="file" accept="image/*" capture="environment" hidden>
     <input id="socialAudioInput" type="file" accept="audio/*" hidden>
@@ -187,9 +184,10 @@ dialog::backdrop{background:#17152d88}
 </div>
 <input id="photo" type="file" accept="image/*" capture="environment" hidden>
 <input id="avatarFile" type="file" accept="image/*" hidden>
+<button id="floatingCamera" class="floating-camera" type="button" hidden aria-label="تصوير صورة جديدة">＋</button>
 <div id="toast" role="status" hidden></div>
 <dialog id="pick"><form method="dialog"><h3>اختار الأعضاء</h3><div id="friends"></div><button value="ok">تمام</button> <button value="">إلغاء</button></form></dialog>
-<dialog id="friendDialog"><form id="friendForm" method="dialog"><h3>إضافة صاحب جديد</h3><p class="dialog-copy">اكتب اسم صاحبك زي ما هو مسجل في خروجتنا، وهنبدأ محادثة بينكم.</p><input id="friendName" placeholder="اسم الصاحب" maxlength="15" autocomplete="off" required><div class="dialog-actions"><button id="confirmFriend" value="add">إضافة وفتح المحادثة</button><button class="toolbar-btn" value="cancel">إلغاء</button></div></form></dialog>
+<dialog id="friendDialog"><form id="friendForm" method="dialog"><h3>إضافة صاحب جديد</h3><p class="dialog-copy">اكتب اسم صاحبك زي ما هو مسجل في خروجتنا، وهنبدأ محادثة بينكم.</p><input id="friendName" placeholder="اسم الصاحب" maxlength="15" autocomplete="off" required><div class="dialog-actions"><button id="confirmFriend" value="add">إضافة وفتح المحادثة</button><button type="button" id="cancelFriend" class="toolbar-btn">إلغاء</button></div></form></dialog>
 <dialog id="groupDialog"><form id="groupForm" method="dialog"><h3>إنشاء جروب جديد</h3><p class="dialog-copy">اختار اسم بسيط للجروب، وبعدها حدد أصحابك.</p><input id="groupName" placeholder="اسم الجروب" maxlength="40" required><div class="dialog-actions"><button value="create">متابعة</button><button class="toolbar-btn" value="cancel">إلغاء</button></div></form></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -235,7 +233,7 @@ $('out').onclick = async () => { await auth.signOut(); location.reload(); };
 /* 3) تحميل البيانات لحظة بلحظة */
 function listen(path, fn){ const r = db.ref(path); r.on('value', s => fn(s.val() || {}), fail); refs.push(r); }
 auth.onAuthStateChanged(async u => {
-  $('auth').hidden = !!u; $('app').hidden = !u;
+  $('auth').hidden = !!u; $('app').hidden = !u; $('floatingCamera').hidden = !u;
   if(!u) return;
   uid = u.uid; const key = u.email.split('@')[0]; myName = unhex(key);
   $('me').textContent = myName;
@@ -243,7 +241,7 @@ auth.onAuthStateChanged(async u => {
   ensureProfile(uid);
   db.ref('profiles/' + uid).update({name:myName}).catch(fail);
   listen('contacts/' + uid, v => { friends = v; drawList(); });
-  drawList(); page('dashboard');
+  drawList(); page('chats');
   const seen = new Set();
   listen('userChats/' + uid, v => Object.keys(v).forEach(id => {
     if(seen.has(id)) return; seen.add(id);
@@ -258,7 +256,8 @@ async function addMembers(id, members){
   await Promise.all(Object.keys(members).map(m => db.ref(`userChats/${m}/${id}`).set(true)));
 }
 async function addFriendByName(){
-  const name = $('friendName').value.trim().toLowerCase();
+  const rawName = $('friendName').value.trim();
+  const name = rawName.toLowerCase();
   if(!name) return toast('اكتب اسم صاحبك الأول.');
   try{
     const other = (await db.ref('names/' + hex(name)).get()).val();
@@ -268,10 +267,11 @@ async function addFriendByName(){
     const id = 'p~' + [uid, other].sort().join('~');
     await addMembers(id, {[uid]:myName, [other]:name});
     $('friendDialog').close(); $('friendName').value=''; show(id);
-  }catch(e){ fail(e); }
+  }catch(e){ console.error('addFriendByName',e); toast(e && e.code==='PERMISSION_DENIED'?'صلاحيات قاعدة البيانات منعت إضافة الصاحب.':'تعذر إضافة الصاحب. راجع الاسم واتصالك وحاول تاني.'); }
 }
 $('add').onclick = () => { $('friendName').value=''; $('friendDialog').showModal(); $('friendName').focus(); };
-$('friendForm').addEventListener('submit', e=>{ if(e.submitter && e.submitter.value==='add'){ e.preventDefault(); addFriendByName(); } });
+$('friendForm').addEventListener('submit', e=>{ e.preventDefault(); addFriendByName(); });
+$('cancelFriend').onclick=()=>{$('friendDialog').close();$('friendName').value='';};
 function choose(done){
   if(!Object.keys(friends).length) return alert('ضيف صاحب الأول.');
   $('friends').replaceChildren(...Object.entries(friends).map(([id, n]) => {
@@ -337,28 +337,32 @@ function drawList(){
   paintAvatar($('sideAvatar'), profiles[uid], myName || 'ح');
   paintAvatar($('profileAvatar'), profiles[uid], myName || 'ح');
   $('profileHeroPhoto').src = (profiles[uid] && profiles[uid].photo) || 'icon180.png';
-  $('recentChats').replaceChildren(...(all.length ? all.slice(0,4).map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id), Object.keys(x.c.members||{}).find(id=>id!==uid))) : [el('div','لسه مفيش محادثات. أضف صاحب أو أنشئ جروب وابدأوا الكلام.','empty')]));
+  $('recentChats').replaceChildren(...(all.length ? all.map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id), Object.keys(x.c.members||{}).find(id=>id!==uid))) : [el('div','لسه مفيش محادثات. أضف صاحب وابدأوا الكلام.','empty')]));
   $('nG').textContent = all.filter(x => x.id[0] === 'g').length;
   $('nT').textContent = all.filter(x => x.s.n).length;
 }
 function page(name){
-  const pages = {dashboard:'dashboard',streak:'streakPage',me:'profilePage'};
-  $('dashboard').hidden = name !== 'dashboard';
-  $('streakPage').hidden = name !== 'streak';
-  $('profilePage').hidden = name !== 'me';
-  $('chatWorkspace').hidden = true;
-  const labels = {dashboard:['الرئيسية','ملخص نشاطك وكل جديد من أصحابك'],chats:['المحادثات','كل محادثاتك الخاصة والجماعية'],streak:['الستريك','تابع تواصلك اليومي مع أصحابك'],expenses:['تقسيم المصاريف','اختار محادثة وسجل مصاريف الخروجة'],me:['حسابي','بياناتك ونشاطك على خروجتنا']};
-  $('pageTitle').textContent = labels[name][0]; $('pageSub').textContent = labels[name][1];
-  document.querySelectorAll('.main-nav button').forEach(b => b.classList.toggle('active', b.dataset.page === name));
-  if(name === 'chats'){ $('dashboard').hidden = false; $('pageTitle').textContent='المحادثات'; $('pageSub').textContent='اختار محادثة من القائمة أو ابدأ واحدة جديدة'; }
-  if(name === 'expenses'){
-    const first = Object.keys(chats)[0];
-    if(first){ show(first); $('tab').click(); }
-    else toast('أضف صاحب أو أنشئ جروب الأول علشان تسجل المصاريف.');
+  const allPages=['dashboard','streakPage','profilePage','settingsPage','socialHome','chatWorkspace'];
+  allPages.forEach(id=>{const n=$(id);if(n)n.hidden=true;});
+  $('pageTitle').textContent='المحادثات'; $('pageSub').textContent='كل محادثاتك مع أصحابك';
+  document.querySelectorAll('.main-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  if(name==='chats'){
+    $('dashboard').hidden=false;
+    $('dashboard').querySelector('.welcome')?.remove();
+    $('dashboard').querySelector('.stats')?.remove();
+    $('dashboard').querySelector('.dashboard-note')?.remove();
+    $('dashboard').querySelector('.section-head').innerHTML='<h3>محادثاتك</h3><span class="muted">اضغط على صاحب لفتح الدردشة</span>';
+    $('recentChats').className='list-grid'; $('recentChats').style.display='grid';
+  } else if(name==='settings'){
+    $('settingsPage').hidden=false; $('pageTitle').textContent='الإعدادات'; $('pageSub').textContent='حسابك وصورتك والستريك';
+  } else if(name==='socialFeed'){
+    if(window.openKhorogetnaSocial) window.openKhorogetnaSocial('feed');
+  } else if(name==='socialStories'){
+    if(window.openKhorogetnaSocial) window.openKhorogetnaSocial('stories');
+  } else if(name==='expenses'){
+    const first=Object.keys(chats)[0]; if(first){show(first);$('tab').click();} else toast('أضف صاحب الأول علشان تسجل المصاريف.');
   }
 }
-document.querySelectorAll('.main-nav button').forEach(b => b.onclick = () => page(b.dataset.page));
-$('topAdd').onclick = $('add').onclick;
 $('seeChats').onclick = () => page('chats');
 
 /* صورة الحساب: تتزامن مع حسابك وتظهر عند أصحابك */
@@ -488,28 +492,29 @@ $('addExp').onclick = () => {
  const socialRef=(path)=>db.ref(path); const myAudience=()=>Object.keys(friends||{});
  function socialToast(t){ if(typeof toast==='function') toast(t); else alert(t); }
  function showSocial(tab='feed'){
-   ['dashboard','streakPage','profilePage','chatWorkspace'].forEach(id=>{if($s(id))$s(id).hidden=true;});
-   $s('socialHome').hidden=false; $s('pageTitle').textContent=tab==='stories'?'القصص':tab==='channels'?'القنوات':'المنشورات'; $s('pageSub').textContent='مساحة خاصة بينك وبين أصحابك';
-   document.querySelectorAll('.main-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='social'+tab[0].toUpperCase()+tab.slice(1)));
+   ['dashboard','streakPage','profilePage','settingsPage','chatWorkspace'].forEach(id=>{if($s(id))$s(id).hidden=true;});
+   $s('socialHome').hidden=false; $s('pageTitle').textContent=tab==='stories'?'القصص':'المنشورات'; $s('pageSub').textContent='مساحة خاصة بينك وبين أصحابك';
+   document.querySelectorAll('.main-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='socialFeed')); window.openKhorogetnaSocial=showSocial;
    setSocialTab(tab); loadSocial();
  }
  function setSocialTab(tab){
    document.querySelectorAll('[data-social-tab]').forEach(b=>b.classList.toggle('active',b.dataset.socialTab===tab));
-   $s('storyRail').hidden=tab==='channels'; $s('socialFeedList').hidden=tab!=='feed'; $s('channelArea').hidden=tab!=='channels'; $s('storyArea').hidden=tab!=='stories';
-   $s('socialHeading').textContent=tab==='feed'?'صور أصحابك':tab==='stories'?'قصصكم اليومية':'قنوات أصحابك';
-   if(tab==='channels') renderChannels(); if(tab==='stories') renderStories(); if(tab==='feed') renderFeed();
+   $s('storyRail').hidden=false; $s('socialFeedList').hidden=tab!=='feed';
+   $s('socialHeading').textContent=tab==='feed'?'منشورات أصحابك':'قصصكم اليومية'; $s('newSocialPost').textContent=tab==='stories'?'＋ إضافة قصة':'＋ مشاركة صورة'; $s('newSocialPost').onclick=()=>openComposer(tab==='stories'?'story':'post');
+   if(tab==='stories') renderStories(); if(tab==='feed') renderFeed();
  }
  function loadSocial(){
    socialListeners.forEach(([r,fn])=>r.off('value',fn)); socialListeners=[];
-   const listen=(path,key)=>{const r=socialRef(path);const fn=s=>{socialCache[key]=s.val()||{}; if(!$s('socialHome').hidden){renderFeed();renderStories();renderChannels();}};r.on('value',fn);socialListeners.push([r,fn]);};
-   listen('socialPosts','posts');listen('socialStories','stories');listen('channels','channels');
+   const listen=(path,key)=>{const r=socialRef(path);const fn=s=>{socialCache[key]=s.val()||{}; if(!$s('socialHome').hidden){renderFeed();renderStories();}};r.on('value',fn);socialListeners.push([r,fn]);};
+   listen('socialPosts','posts');listen('socialStories','stories');
  }
  function allowed(item){return item && (item.owner===uid || item.audience==='friends' || (item.audienceIds && item.audienceIds[uid]));}
  function visibleItems(obj){return Object.entries(obj||{}).filter(([,v])=>allowed(v)).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));}
  function avatarHTML(id,name){const p=profiles[id]||{};return p.photo?`<img class="av" style="object-fit:cover" src="${esc(p.photo)}" alt="">`:`<span class="av">${esc((name||'?').slice(0,1))}</span>`;}
  function audienceUI(){const host=$s('audienceList');host.replaceChildren(); const ids=myAudience(); if(!ids.length){host.textContent='أضف أصحابك أولاً لمشاركة الصور معهم.';return;} ids.forEach(id=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=id;c.checked=true;l.append(c,document.createTextNode(' '+(friends[id]||'صاحب')));host.append(l);});}
  function openComposer(mode){socialMode=mode;socialImage=null;socialAudio=null;$s('socialCaption').value='';$s('socialPhotoName').textContent='لم يتم اختيار صورة';$s('socialMusicName').textContent='بدون موسيقى';$s('composerTitle').textContent=mode==='story'?'قصة جديدة':'مشاركة صورة';$s('socialComposer').hidden=false;audienceUI();}
- $s('newSocialPost').onclick=()=>openComposer('post');$s('chooseSocialPhoto').onclick=()=>$s('socialImageInput').click();$s('chooseMusic').onclick=()=>$s('socialAudioInput').click();
+ $s('newSocialPost').onclick=()=>openComposer('post');$s('chooseSocialPhoto').onclick=()=>$s('socialImageInput').click();
+ $s('floatingCamera').onclick=()=>{showSocial('feed');openComposer('post');$s('socialImageInput').click();};$s('chooseMusic').onclick=()=>$s('socialAudioInput').click();
  $s('socialImageInput').onchange=e=>{socialImage=e.target.files[0]||null;$s('socialPhotoName').textContent=socialImage?.name||'لم يتم اختيار صورة';e.target.value='';};
  $s('socialAudioInput').onchange=e=>{socialAudio=e.target.files[0]||null;$s('socialMusicName').textContent=socialAudio?.name||'بدون موسيقى';e.target.value='';};
  $s('cancelSocial').onclick=()=>$s('socialComposer').hidden=true;
@@ -529,18 +534,16 @@ $('addExp').onclick = () => {
    }catch(err){console.error(err);socialToast('حصلت مشكلة أثناء الرفع. راجع اتصال Firebase Storage وقواعده.');}
  }
  $s('publishPost').onclick=()=>publish('post');$s('publishStory').onclick=()=>publish('story');
- function renderFeed(){const host=$s('socialFeedList');if(!host||$s('socialHome').hidden)return;host.replaceChildren();const items=visibleItems(socialCache.posts);if(!items.length){host.append(Object.assign(document.createElement('div'),{className:'social-empty',textContent:'لسه مفيش صور هنا. ابدأ أول مشاركة وخلّي أصحابك يشوفوها.'}));return;}items.forEach(([id,p])=>{const card=document.createElement('article');card.className='social-card';const head=document.createElement('div');head.className='social-card-head';head.innerHTML=avatarHTML(p.owner,p.ownerName)+`<div class="grow"><b>${esc(p.ownerName||'صاحبك')}</b><small class="muted">${new Date(p.createdAt).toLocaleString('ar')}</small></div>`;card.append(head);const img=document.createElement('img');img.className='social-photo';img.src=p.imageUrl;img.alt='صورة منشورة';card.append(img);if(p.caption){const cap=document.createElement('p');cap.className='social-caption';cap.textContent=p.caption;card.append(cap);}if(p.musicUrl){const box=document.createElement('div');box.className='music-player';box.innerHTML='<span>♫</span>';const a=document.createElement('audio');a.controls=true;a.src=p.musicUrl;box.append(a);card.append(box);}const actions=document.createElement('div');actions.className='social-actions';const like=document.createElement('button');like.textContent=(p.likes&&p.likes[uid])?'♥ أعجبني':'♡ إعجاب';like.onclick=()=>socialRef(`socialPosts/${id}/likes/${uid}`).set(!(p.likes&&p.likes[uid])||null);const channel=document.createElement('button');channel.textContent='عرض القناة';channel.onclick=()=>openChannel(p.owner,p.ownerName);actions.append(like,channel);if(p.owner===uid){const del=document.createElement('button');del.textContent='حذف';del.onclick=()=>{if(confirm('تحذف المشاركة؟'))socialRef(`socialPosts/${id}`).remove();};actions.append(del);}card.append(actions);host.append(card);});}
- function renderStories(){const rail=$s('storyRail'),area=$s('storyArea');if(!rail||$s('socialHome').hidden)return;rail.replaceChildren();const now=Date.now(),items=visibleItems(socialCache.stories).filter(([,v])=>v.expiresAt>now);if(!items.length){rail.append(Object.assign(document.createElement('div'),{className:'muted',textContent:'مفيش قصص جديدة. شارك أول قصة ليومك.'}));}items.forEach(([id,v])=>{const b=document.createElement('button');b.className='story-bubble';b.innerHTML=`<div class="story-ring"><img src="${esc(v.imageUrl)}"></div><small>${esc(v.ownerName||'صاحبك')}</small>`;b.onclick=()=>viewStory(id,v);rail.append(b);});area.replaceChildren();}
- function viewStory(id,v){$s('storyOwner').textContent=v.ownerName||'قصة';$s('storyImage').src=v.imageUrl;$s('storyText').textContent=v.caption||'';const m=$s('storyMusic');m.replaceChildren();if(v.musicUrl){const a=document.createElement('audio');a.controls=true;a.src=v.musicUrl;a.autoplay=false;m.append(a);} $s('storyDialog').showModal();}
+ function renderFeed(){const host=$s('socialFeedList');if(!host||$s('socialHome').hidden)return;host.replaceChildren();const items=visibleItems(socialCache.posts);if(!items.length){host.append(Object.assign(document.createElement('div'),{className:'social-empty',textContent:'لسه مفيش صور هنا. ابدأ أول مشاركة وخلّي أصحابك يشوفوها.'}));return;}items.forEach(([id,p])=>{const card=document.createElement('article');card.className='social-card';const head=document.createElement('div');head.className='social-card-head';head.innerHTML=avatarHTML(p.owner,p.ownerName)+`<div class="grow"><b>${esc(p.ownerName||'صاحبك')}</b><small class="muted">${new Date(p.createdAt).toLocaleString('ar')}</small></div>`;card.append(head);const img=document.createElement('img');img.className='social-photo';img.src=p.imageUrl;img.alt='صورة منشورة';card.append(img);if(p.caption){const cap=document.createElement('p');cap.className='social-caption';cap.textContent=p.caption;card.append(cap);}if(p.musicUrl){const box=document.createElement('div');box.className='music-player';box.innerHTML='<span>♫</span>';const a=document.createElement('audio');a.controls=true;a.src=p.musicUrl;box.append(a);card.append(box);}const actions=document.createElement('div');actions.className='social-actions';const like=document.createElement('button');like.textContent=(p.likes&&p.likes[uid])?'♥ أعجبني':'♡ إعجاب';like.onclick=()=>socialRef(`socialPosts/${id}/likes/${uid}`).set(!(p.likes&&p.likes[uid])||null);actions.append(like);if(p.owner===uid){const del=document.createElement('button');del.textContent='حذف';del.onclick=()=>{if(confirm('تحذف المشاركة؟'))socialRef(`socialPosts/${id}`).remove();};actions.append(del);}card.append(actions);host.append(card);});}
+ function renderStories(){const rail=$s('storyRail');if(!rail||$s('socialHome').hidden)return;rail.replaceChildren();const now=Date.now(),items=visibleItems(socialCache.stories).filter(([,v])=>v.expiresAt>now);if(!items.length){rail.append(Object.assign(document.createElement('div'),{className:'muted',textContent:'مفيش قصص جديدة. شارك أول قصة ليومك.'}));}items.forEach(([id,v])=>{const b=document.createElement('button');b.className='story-bubble';b.innerHTML=`<div class="story-ring"><img src="${esc(v.imageUrl)}"></div><small>${esc(v.ownerName||'صاحبك')}</small>`;b.onclick=()=>viewStory(id,v);rail.append(b);});}
+ function viewStory(id,v){$s('storyOwner').textContent=v.ownerName||'قصة';$s('storyImage').src=v.imageUrl;$s('storyText').textContent=v.caption||'';const m=$s('storyMusic');m.replaceChildren();if(v.musicUrl){const a=document.createElement('audio');a.controls=true;a.src=v.musicUrl;a.autoplay=false;m.append(a);} const dlg=$s('storyDialog'); if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal();}else dlg.setAttribute('open','');}
  $s('storyClose').onclick=()=>$s('storyDialog').close();
- function renderChannels(){const host=$s('channelArea');if(!host||$s('socialHome').hidden)return;host.replaceChildren();const ids=[uid,...myAudience()];ids.forEach(id=>{const name=id===uid?myName:friends[id];const posts=visibleItems(socialCache.posts).filter(([,p])=>p.owner===id);const box=document.createElement('section');box.className='social-card';const head=document.createElement('div');head.className='social-card-head';head.innerHTML=avatarHTML(id,name)+`<div class="grow"><b>${esc(name||'قناة')}</b><small class="muted">قناة الصور · ${posts.length} صورة</small></div>`;const open=document.createElement('button');open.className='toolbar-btn';open.textContent='فتح القناة';open.onclick=()=>openChannel(id,name);head.append(open);box.append(head);const grid=document.createElement('div');grid.className='channel-grid';posts.forEach(([pid,p])=>{const im=document.createElement('img');im.src=p.imageUrl;im.alt='صورة في القناة';im.onclick=()=>{setSocialTab('feed');};grid.append(im);});if(!posts.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='القناة لسه مستنية أول صورة.';box.append(empty);}else box.append(grid);host.append(box);});}
- function openChannel(id,name){setSocialTab('channels');$s('channelArea').replaceChildren();const head=document.createElement('div');head.className='section-head';head.innerHTML=`<h3>${esc(name||'القناة')}</h3><span class="muted">صور ${esc(name||'صاحبك')}</span>`;$s('channelArea').append(head);if(id===uid){const b=document.createElement('button');b.textContent='＋ أضف صورة للقناة';b.onclick=()=>openComposer('post');$s('channelArea').append(b);}const grid=document.createElement('div');grid.className='channel-grid';visibleItems(socialCache.posts).filter(([,p])=>p.owner===id).forEach(([pid,p])=>{const img=document.createElement('img');img.src=p.imageUrl;img.onclick=()=>viewStory(pid,p);grid.append(img);});$s('channelArea').append(grid);}
  document.querySelectorAll('[data-social-tab]').forEach(b=>b.onclick=()=>setSocialTab(b.dataset.socialTab));
  // intercept social navigation and top action
- document.querySelectorAll('.main-nav button[data-page^="social"]').forEach(b=>b.addEventListener('click',e=>{e.stopImmediatePropagation();showSocial(b.dataset.page==='socialStories'?'stories':b.dataset.page==='socialChannels'?'channels':'feed');},true));
- $s('topAdd').onclick=()=>{showSocial('feed');openComposer('post');};
+ document.querySelectorAll('.main-nav button[data-page="socialFeed"]').forEach(b=>b.addEventListener('click',e=>{e.stopImmediatePropagation();showSocial('feed');},true));
+ $s('topAdd').onclick=()=>document.getElementById('add').click();
  // Ensure friend profiles are available when contact list updates
- const oldDraw=window.drawList; if(typeof oldDraw==='function')setInterval(()=>{if(!$s('socialHome').hidden){renderFeed();renderStories();renderChannels();}},5000);
+ const oldDraw=window.drawList; if(typeof oldDraw==='function')setInterval(()=>{if(!$s('socialHome').hidden){renderFeed();renderStories();}},5000);
 })();
 
 </script>
