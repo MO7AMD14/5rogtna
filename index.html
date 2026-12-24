@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="icon45.png"><link rel="apple-touch-icon" sizes="180x180" href="icon180.png">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Lalezar&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070b18;--card:#0f1730;--ink:#eaf0ff;--mute:#8d9bc4;--main:#2f6bff;--soft:#17244a;--fire:#ff6a2b;--sun:#ffd23f;--line:#1e2b55;color-scheme:dark}
+:root{--bg:#070b18;--card:#0f1730;--ink:#eaf0ff;--mute:#8d9bc4;--main:#2f6bff;--soft:#17244a;--fire:#14b8a6;--sun:#ffd23f;--line:#1e2b55;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;height:100dvh;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
 h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;margin:.2rem 0}
@@ -69,6 +69,11 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
 #shot{width:4.2rem;height:4.2rem;border-radius:50%;background:#fff;border:5px solid var(--main);margin:auto}
 #box{border:1px solid var(--main);box-shadow:0 0 30px #2f6bff55;text-align:center}#box input{width:100%}
 .av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}#myAv .av{width:7rem;height:7rem;font-size:3rem;margin:auto}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}.mine{background:var(--soft);color:var(--ink)}
+#money>.row:first-child{display:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.tile{padding:0;aspect-ratio:9/14;overflow:hidden;border-radius:12px;background:var(--soft)}.tile img{width:100%;height:100%;object-fit:cover}
+.top{text-align:center;margin-bottom:.8rem}.top .av{width:6rem;height:6rem;font-size:2.6rem;margin:auto}
+nav button{font-size:.62rem}
 </style>
 </head>
 <body>
@@ -90,21 +95,21 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
       <div class="row"><button id="newChat">جهة اتصال جديدة</button><button id="group" class="ghost">جروب جديد</button></div>
       <input id="q" placeholder="ابحث في المحادثات" style="width:100%;margin-bottom:.6rem"><div id="chats"></div>
     </div>
-    <div class="view" id="vPosts" hidden><h2>المنشورات</h2><div id="posts"></div></div>
-    <div class="view" id="vFriends" hidden><h2>الأصدقاء</h2><div class="hero"><b id="best">0</b>أعلى ستريك شغال 🔥</div><button id="add">إضافة صديق</button><div id="people"></div></div>
+    <div class="view" id="vPosts" hidden><div id="posts"></div></div>
+    <div class="view" id="vOut" hidden><h2>خروجاتي</h2><button id="newOuting">خروجة جديدة</button><div id="outs"></div><h2>جروباتي</h2><div id="grps"></div></div>
+    <div class="view" id="vFriends" hidden><h2>الأصدقاء</h2><div class="hero"><b id="best">0</b>أعلى ستريك شغال ✦</div><button id="add">إضافة صديق</button><div id="people"></div></div>
     <div class="view" id="vMe" hidden>
       <button id="acct" class="item"></button>
       <div class="stats"><div><b id="nF">0</b>صاحب</div><div><b id="nG">0</b>جروب</div><div><b id="nT">0</b>ستريك</div></div>
       <p>الستريك بيزيد يوم لما اتنين على الأقل في نفس المحادثة يبعتوا صورة في اليوم. لو يوم فات من غير كده، يرجع من الأول.</p>
       <div class="item"><span class="grow">المظهر</span><button id="theme" class="ghost">فاتح / داكن</button></div>
       <div class="item"><span class="grow">صوت الإشعارات</span><input id="sound" type="checkbox" checked></div>
-      <div class="item"><input id="newPass" type="password" placeholder="باسورد جديد" class="grow"><button id="savePass">تغيير</button></div>
-      <button id="out" class="ghost">تسجيل الخروج</button>
+            <button id="out" class="ghost">تسجيل الخروج</button>
     </div>
-    <nav><button data-v="vChats" class="on"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11 7.4L4 21l1.6-5A8 8 0 1 1 21 12z"/></svg>المحادثات</button><button data-v="vPosts"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 15l5-5 11 10M15 8h.01"/></svg>المنشورات</button><button id="make"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إنشاء</button><button data-v="vFriends"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c2.5.6 4 2.5 4 6"/></svg>الأصدقاء</button><button data-v="vMe"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>الإعدادات</button></nav>
+    <nav><button data-v="vChats" class="on"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11 7.4L4 21l1.6-5A8 8 0 1 1 21 12z"/></svg>المحادثات</button><button data-v="vPosts"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 15l5-5 11 10M15 8h.01"/></svg>المنشورات</button><button data-v="vOut"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>خروجاتي</button><button id="make"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إنشاء</button><button data-v="vFriends"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c2.5.6 4 2.5 4 6"/></svg>الأصدقاء</button><button data-v="vMe"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>الإعدادات</button></nav>
   </aside>
   <section>
-    <header class="row"><button id="back">رجوع</button><b id="title">اختار محادثة</b><button id="invite" hidden>+ عضو</button><button id="tab" hidden>الحساب</button></header>
+    <header class="row"><button id="back">رجوع</button><span id="hav"></span><b id="title">اختار محادثة</b><button id="gset" class="ghost" hidden>تعديل</button><button id="invite" hidden>+ عضو</button><button id="tab" hidden>المصاريف</button></header>
     <div class="scroll" id="msgs"></div>
     <div class="scroll" id="money" hidden>
       <div class="row"><select id="trips"></select><button id="newTrip">خروجة جديدة</button></div>
@@ -132,7 +137,12 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
 <dialog id="camBox"><video id="video" autoplay playsinline muted></video><div class="row"><button id="flip" class="ghost">قلب</button><button id="shot" aria-label="التقاط"></button><button id="camFile" class="ghost">ملف</button><button id="camNo" class="ghost">إغلاق</button></div></dialog>
 <dialog id="talk"><h3>التعليقات</h3><div id="said"></div><div class="row"><input id="say" placeholder="اكتب تعليق" maxlength="300"><button id="sayBtn">علّق</button></div><div class="row"><button id="like">❤️ 0</button><button id="talkNo" class="ghost">إغلاق</button></div></dialog>
 <dialog id="acc"><div id="myAv"></div><h2 id="me"></h2><button id="chPic">تغيير الصورة</button><input id="picFile" type="file" accept="image/*" hidden>
-<div class="row"><input id="myPass" type="password" readonly aria-label="الباسورد"><button id="eye" class="ghost">إظهار</button></div><button id="accNo" class="ghost">إغلاق</button></dialog>
+<div class="row"><input id="myPass" type="password" readonly aria-label="الباسورد"><button id="eye" class="ghost">إظهار</button></div><div class="item"><input id="newPass" type="password" placeholder="تغيير الباسورد (اكتب الجديد)" class="grow"><button id="savePass">تغيير</button></div>
+<button id="accNo" class="ghost">إغلاق</button></dialog>
+<dialog id="prof"><div id="pHead" class="top"></div><div id="pGrid" class="grid"></div><div class="row"><button id="pChat">كلّمه</button><button id="pDel" class="ghost">إزالة</button><button id="pNo" class="ghost">إغلاق</button></div></dialog>
+<dialog id="one"><div id="oneBody"></div><button id="oneNo" class="ghost">إغلاق</button></dialog>
+<dialog id="outBox"><h3>خروجة جديدة</h3><input id="oName" placeholder="اسم الخروجة" maxlength="40"><label>صورة الجروب (اختياري)<input id="oPic" type="file" accept="image/*"></label><div>مين جاي؟</div><div id="oWho"></div><div class="row"><button id="oGo">اعمل الخروجة</button><button id="oNo" class="ghost">إلغاء</button></div></dialog>
+<dialog id="gBox"><h3>تعديل الجروب</h3><button id="gName">تغيير الاسم</button> <label>تغيير الصورة<input id="gPic" type="file" accept="image/*"></label><button id="gNo" class="ghost">إغلاق</button></dialog>
 <dialog id="box"><p id="bm"></p><input id="bi"><div class="row"><button id="bok">تمام</button><button id="bno" class="ghost">إلغاء</button></div></dialog>
 <input id="media" type="file" accept="image/*" hidden>
 <input id="photo" type="file" accept="image/*" capture="environment" hidden>
@@ -237,8 +247,7 @@ function drawPeople(){
     ...Object.entries(sent).map(([o, n]) => line(n + ' (مستني)', btn('إلغاء الطلب', () => drop(o, uid), 'ghost'))),
     ...Object.entries(friends).map(([o, n]) => {
       const st = streak(chats['p~' + [uid, o].sort().join('~')] || {}), row = el('div', '', 'fr');
-      row.append(item(n, st.done ? 'ستريك النهاردة اتعمل ✅' : st.mine ? 'مستني رده ⏳' : 'دوس وافتح المحادثة', st.n, () => privateChat(o), photos[o]),
-        btn('إزالة', async () => await ask('تشيل ' + n + '؟') && up({[`friendships/${uid}/${o}`]:null, [`friendships/${o}/${uid}`]:null}), 'ghost'));
+      row.append(item(n, st.done ? 'ستريك النهاردة اتعمل ✅' : st.mine ? 'مستني رده ⏳' : 'دوس تشوف حسابه', st.n, () => openProfile(o), photos[o]));
       return row;
     }));
 }
@@ -314,13 +323,22 @@ function card(id, p){
   d.append(i, el('p', p.text || ''));
   if((p.audio || '').startsWith('data:audio/')){ const a = el('audio'); a.controls = true; a.src = p.audio; d.append(a); }
   d.append(el('small', new Date(p.at).toLocaleString('ar')), el('br'), btn('❤️ والتعليقات', () => openTalk(id)));
-  if(p.from === uid) d.append(btn('حذف', () => { up(Object.fromEntries([uid, ...(p.to || '').split(',').filter(Boolean)].map(v => [`feed/${v}/${id}`, null]))); }, 'ghost'));
+  if(p.from === uid) d.append(btn('حذف', () => { up(Object.fromEntries([uid, ...(p.to || '').split(',').filter(Boolean)].map(v => [`feed/${v}/${id}`, null]))); $('one').close(); }, 'ghost'));
   else d.append(btn('رد خاص', () => privateChat(p.from), 'ghost'));
   return d;
 }
+function tile([id, p]){
+  const b = el('button', '', 'tile'), i = el('img'); i.alt = p.text || 'منشور';
+  if((p.img || '').startsWith('data:image/')) i.src = p.img;
+  b.append(i); b.onclick = () => { $('oneBody').replaceChildren(card(id, p)); $('one').showModal(); }; return b;
+}
+const postsOf = id => Object.entries(feed).filter(x => x[1].from === id).sort((a, b) => b[1].at - a[1].at);
+const head = (name, pic, n) => [av(name, pic), el('h2', name), el('small', n + ' منشور')];
 function drawFeed(){
-  const all = Object.entries(feed).filter(([, p]) => p.from === uid || friends[p.from]).sort((a, b) => b[1].at - a[1].at);
-  $('posts').replaceChildren(...(all.length ? all.map(x => card(...x)) : [el('div', 'لسه مفيش منشورات. دوس «إنشاء» وانشر أول صورة.', 'empty')]));
+  const mine = postsOf(uid), others = Object.entries(feed).filter(([, p]) => friends[p.from]).sort((a, b) => b[1].at - a[1].at);
+  const top = el('div', '', 'top'), g1 = el('div', '', 'grid'), g2 = el('div', '', 'grid');
+  top.append(...head(myName || '', photos[uid], mine.length)); g1.append(...mine.map(tile)); g2.append(...others.map(tile));
+  $('posts').replaceChildren(top, g1, ...(others.length ? [el('h3', 'من أصحابك'), g2] : []));
 }
 function choose(done){
   if(!Object.keys(friends).length) return alert('ضيف صاحب الأول.');
@@ -360,19 +378,20 @@ function streak(c){
 function item(name, sub, n, click, pic){
   const b = el('button', '', 'item'), mid = el('div', '', 'grow');
   mid.append(el('b', name), el('small', sub));
-  b.append(av(name, pic), mid, el('span', n ? n + ' 🔥' : '', 'fire')); b.onclick = click; return b;
+  b.append(av(name, pic), mid, el('span', n ? n + ' ✦' : '', 'fire')); b.onclick = click; return b;
 }
 const preview = m => !m ? 'ابدأ الكلام' : m.img ? '📷 صورة' : m.audio ? '🎤 رسالة صوتية' : m.text;
 function drawList(){
   const all = Object.entries(chats).filter(([id, c]) => title(c).includes($('q').value.trim())).filter(([id, c]) => id[0] === 'g' || Object.keys(c.members || {}).some(m => friends[m])).map(([id, c]) => ({id, c, s:streak(c), last:Object.values(c.msgs || {}).pop()}))
     .sort((a, b) => (b.last?.at || 0) - (a.last?.at || 0));
   const none = () => el('div', 'لسه مفيش محادثات. دوس «محادثة جديدة».', 'empty');
-  $('chats').replaceChildren(...(all.length ? all.map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id), x.id[0] === 'p' ? photos[x.id.split('~').slice(1).find(i => i !== uid)] : null)) : [none()]));
+  $('chats').replaceChildren(...(all.length ? all.map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id), chatPic(x.id, x.c))) : [none()]));
   const top = [...all].sort((a, b) => b.s.n - a.s.n)[0];
   $('best').textContent = top && top.s.n ? `${top.s.n} مع ${title(top.c)}` : '0';
   $('nF').textContent = Object.keys(friends).length;
   $('nG').textContent = all.filter(x => x.id[0] === 'g').length;
   $('nT').textContent = all.filter(x => x.s.n).length;
+  drawOutings();
   drawPeople();
 }
 $('q').oninput = () => drawList();
@@ -394,19 +413,21 @@ $('photo').onchange = async () => {
     cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
     await db.ref(`chats/${id}/msgs`).push({img:cv.toDataURL('image/jpeg', .65), from:uid, at:Date.now()});
     const s = streak(chats[id]);
-    toast(s.done ? `🔥 عملت ستريك النهاردة مع ${title(chats[id])}: ${s.n} يوم` : `📷 صورتك وصلت، مستني ${title(chats[id])} يصوّر`);
+    toast(s.done ? `✦ عملت ستريك النهاردة مع ${title(chats[id])}: ${s.n} يوم` : `📷 صورتك وصلت، مستني ${title(chats[id])} يصوّر`);
   }catch(e){ fail(e); }
 };
 
-function show(id){ document.querySelector('[data-v=vChats]').click(); open = id; trip = ''; $('app').className = 'open'; $('bar').hidden = false; $('tab').hidden = false; $('msgs').hidden = false; $('money').hidden = true; $('tab').textContent = 'الحساب'; draw(); }
+function show(id){ $('one').close(); $('prof').close(); document.querySelector('[data-v=vChats]').click(); open = id; trip = ''; $('app').className = 'open'; $('bar').hidden = false; $('tab').hidden = false; $('msgs').hidden = false; $('money').hidden = true; $('tab').textContent = 'المصاريف'; draw(); }
 $('back').onclick = () => $('app').className = '';
 $('tab').onclick = () => {
-  const m = $('money').hidden; $('money').hidden = !m; $('msgs').hidden = m; $('bar').hidden = m; $('tab').textContent = m ? 'الرسائل' : 'الحساب';
+  const m = $('money').hidden; $('money').hidden = !m; $('msgs').hidden = m; $('bar').hidden = m; $('tab').textContent = m ? 'الرسائل' : 'المصاريف';
 };
 let shown = '';
 function draw(){
   const c = chats[open]; if(!c) return;
-  $('title').textContent = title(c); $('invite').hidden = open[0] !== 'g';
+  $('title').textContent = title(c); const boss = !c.owner || c.owner === uid;
+  $('invite').hidden = open[0] !== 'g' || !boss; $('gset').hidden = open[0] !== 'g' || c.owner !== uid; $('tab').hidden = open[0] !== 'g';
+  $('hav').replaceChildren(av(title(c), chatPic(open, c)));
   const list = Object.entries(c.msgs || {}), stamp = open + list.length;
   if(stamp !== shown){                      // ما نعيدش رسم الرسائل عشان الصوت ما يقطعش
     shown = stamp;
@@ -448,7 +469,7 @@ $('mic').onclick = async () => {
 const money = c => (c / 100).toLocaleString('en') + ' ر.ق';
 function drawMoney(c){
   const trips = c.trips || {}, members = c.members || {};
-  if(!trips[trip]) trip = Object.keys(trips).pop() || '';
+  if(!trips[trip]) trip = Object.keys(trips).pop() || 'main';
   $('trips').replaceChildren(...Object.entries(trips).map(([id, t]) => { const o = el('option', t.title); o.value = id; return o; }));
   $('trips').value = trip; $('expForm').hidden = !trip;
   const sig = open + Object.keys(members).join();
@@ -593,7 +614,7 @@ const logOut = $('out').onclick;
 $('out').onclick = () => { tab(''); return logOut(); };
 $('acct').onclick = () => {
   const p = tab(); $('myPass').type = 'password'; $('eye').textContent = 'إظهار';
-  $('myPass').value = p || ''; $('myPass').placeholder = 'سجّل خروج وادخل تاني عشان يظهر'; $('acc').showModal();
+  $('myPass').value = p || ''; $('myPass').parentElement.hidden = !p; $('acc').showModal();
 };
 $('eye').onclick = () => { const hide = $('myPass').type === 'text'; $('myPass').type = hide ? 'password' : 'text'; $('eye').textContent = hide ? 'إظهار' : 'إخفاء'; };
 $('accNo').onclick = () => $('acc').close();
@@ -607,6 +628,56 @@ $('picFile').onchange = async () => {
   }catch(e){ fail(e); }
 };
 $('savePass').addEventListener('click', () => { const v = $('newPass').value; if(v.length >= 6) setTimeout(() => { if(!$('newPass').value) tab(v); }, 3000); });
+
+/* 13) حساب الصاحب */
+function openProfile(o){
+  const list = postsOf(o);
+  $('pHead').replaceChildren(...head(friends[o], photos[o], list.length)); $('pGrid').replaceChildren(...list.map(tile));
+  $('pChat').onclick = () => privateChat(o);
+  $('pDel').onclick = async () => { if(await ask('تشيل ' + friends[o] + '؟')){ $('prof').close(); up({[`friendships/${uid}/${o}`]:null, [`friendships/${o}/${uid}`]:null}); } };
+  $('prof').showModal();
+}
+$('pNo').onclick = () => $('prof').close();
+$('oneNo').onclick = () => $('one').close();
+
+/* 14) الخروجات: كل خروجة جروب، واللي عملها هو المشرف */
+function chatPic(id, c){ return id[0] === 'p' ? photos[id.split('~').slice(1).find(i => i !== uid)] : c.photo; }
+function drawOutings(){
+  const groups = Object.entries(chats).filter(x => x[0][0] === 'g');
+  const fill = (box, list, empty) => $(box).replaceChildren(...(list.length ? list.map(([id, c]) => item(title(c), Object.values(c.members || {}).join('، '), 0, () => show(id), c.photo)) : [el('div', empty, 'empty')]));
+  fill('outs', groups.filter(x => x[1].owner), 'لسه مفيش خروجات.'); fill('grps', groups.filter(x => !x[1].owner), 'لسه مفيش جروبات.');
+}
+async function square(file){
+  const img = await createImageBitmap(file), side = Math.min(img.width, img.height), c = el('canvas'); c.width = c.height = 200;
+  c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 200, 200);
+  return c.toDataURL('image/jpeg', .8);
+}
+$('newOuting').onclick = () => {
+  $('oName').value = $('oPic').value = '';
+  $('oWho').replaceChildren(...Object.entries(friends).map(([o, n]) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.value = o; c.dataset.name = n; l.append(c, n, ' '); return l; }));
+  $('outBox').showModal();
+};
+$('oNo').onclick = () => $('outBox').close();
+$('oGo').onclick = async () => {
+  const name = $('oName').value.trim(), who = [...$('oWho').querySelectorAll(':checked')];
+  if(!name || !who.length) return alert('اكتب اسم الخروجة واختار مين جاي.');
+  $('oGo').disabled = true;
+  try{
+    const id = 'g' + db.ref('chats').push().key, members = {[uid]:myName};
+    who.forEach(c => members[c.value] = c.dataset.name);
+    await db.ref(`chats/${id}/members`).set(members);
+    await db.ref(`chats/${id}/owner`).set(uid);
+    await db.ref(`chats/${id}/title`).set(name);
+    if($('oPic').files[0]) await db.ref(`chats/${id}/photo`).set(await square($('oPic').files[0]));
+    await Promise.all(Object.keys(members).map(m => db.ref(`userChats/${m}/${id}`).set(true)));
+    $('outBox').close(); show(id);
+  }catch(e){ fail(e); }
+  $('oGo').disabled = false;
+};
+$('gset').onclick = () => { $('gPic').value = ''; $('gBox').showModal(); };
+$('gNo').onclick = () => $('gBox').close();
+$('gName').onclick = async () => { const t = ((await ask('الاسم الجديد', {input:true})) || '').trim(); if(t) db.ref(`chats/${open}/title`).set(t.slice(0, 40)).catch(fail); };
+$('gPic').onchange = async () => { const f = $('gPic').files[0]; if(f) try{ await db.ref(`chats/${open}/photo`).set(await square(f)); $('gBox').close(); }catch(e){ fail(e); } };
 </script>
 </body>
 </html>
