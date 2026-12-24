@@ -68,6 +68,7 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
 #video{width:100%;max-height:60vh;border-radius:18px;background:#000}
 #shot{width:4.2rem;height:4.2rem;border-radius:50%;background:#fff;border:5px solid var(--main);margin:auto}
 #box{border:1px solid var(--main);box-shadow:0 0 30px #2f6bff55;text-align:center}#box input{width:100%}
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}#myAv .av{width:7rem;height:7rem;font-size:3rem;margin:auto}
 </style>
 </head>
 <body>
@@ -92,7 +93,7 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
     <div class="view" id="vPosts" hidden><h2>المنشورات</h2><div id="posts"></div></div>
     <div class="view" id="vFriends" hidden><h2>الأصدقاء</h2><div class="hero"><b id="best">0</b>أعلى ستريك شغال 🔥</div><button id="add">إضافة صديق</button><div id="people"></div></div>
     <div class="view" id="vMe" hidden>
-      <h2 id="me"></h2>
+      <button id="acct" class="item"></button>
       <div class="stats"><div><b id="nF">0</b>صاحب</div><div><b id="nG">0</b>جروب</div><div><b id="nT">0</b>ستريك</div></div>
       <p>الستريك بيزيد يوم لما اتنين على الأقل في نفس المحادثة يبعتوا صورة في اليوم. لو يوم فات من غير كده، يرجع من الأول.</p>
       <div class="item"><span class="grow">المظهر</span><button id="theme" class="ghost">فاتح / داكن</button></div>
@@ -130,6 +131,8 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
 <div id="step2" hidden><h3>مين يشوفها؟</h3><div id="aud"></div><div class="row"><button id="pub">نشر</button><button id="prevStep" class="ghost">رجوع</button></div></div></dialog>
 <dialog id="camBox"><video id="video" autoplay playsinline muted></video><div class="row"><button id="flip" class="ghost">قلب</button><button id="shot" aria-label="التقاط"></button><button id="camFile" class="ghost">ملف</button><button id="camNo" class="ghost">إغلاق</button></div></dialog>
 <dialog id="talk"><h3>التعليقات</h3><div id="said"></div><div class="row"><input id="say" placeholder="اكتب تعليق" maxlength="300"><button id="sayBtn">علّق</button></div><div class="row"><button id="like">❤️ 0</button><button id="talkNo" class="ghost">إغلاق</button></div></dialog>
+<dialog id="acc"><div id="myAv"></div><h2 id="me"></h2><button id="chPic">تغيير الصورة</button><input id="picFile" type="file" accept="image/*" hidden>
+<div class="row"><input id="myPass" type="password" readonly aria-label="الباسورد"><button id="eye" class="ghost">إظهار</button></div><button id="accNo" class="ghost">إغلاق</button></dialog>
 <dialog id="box"><p id="bm"></p><input id="bi"><div class="row"><button id="bok">تمام</button><button id="bno" class="ghost">إلغاء</button></div></dialog>
 <input id="media" type="file" accept="image/*" hidden>
 <input id="photo" type="file" accept="image/*" capture="environment" hidden>
@@ -228,12 +231,13 @@ async function accept(o, name){
 }
 function line(name, ...buttons){ const d = el('div', '', 'item'); d.append(el('b', name, 'grow'), ...buttons); return d; }
 function drawPeople(){
+  [uid, ...Object.keys(friends), ...Object.keys(incoming)].forEach(watch); showMine();
   $('people').replaceChildren(
-    ...Object.entries(incoming).map(([o, n]) => line(n + ' (طلب وارد)', btn('قبول', () => accept(o, n)), btn('رفض', () => drop(uid, o), 'ghost'))),
+    ...Object.entries(incoming).map(([o, n]) => line(n + ' (طلب وارد)', av(n, photos[o]), btn('قبول', () => accept(o, n)), btn('رفض', () => drop(uid, o), 'ghost'))),
     ...Object.entries(sent).map(([o, n]) => line(n + ' (مستني)', btn('إلغاء الطلب', () => drop(o, uid), 'ghost'))),
     ...Object.entries(friends).map(([o, n]) => {
       const st = streak(chats['p~' + [uid, o].sort().join('~')] || {}), row = el('div', '', 'fr');
-      row.append(item(n, st.done ? 'ستريك النهاردة اتعمل ✅' : st.mine ? 'مستني رده ⏳' : 'دوس وافتح المحادثة', st.n, () => privateChat(o)),
+      row.append(item(n, st.done ? 'ستريك النهاردة اتعمل ✅' : st.mine ? 'مستني رده ⏳' : 'دوس وافتح المحادثة', st.n, () => privateChat(o), photos[o]),
         btn('إزالة', async () => await ask('تشيل ' + n + '؟') && up({[`friendships/${uid}/${o}`]:null, [`friendships/${o}/${uid}`]:null}), 'ghost'));
       return row;
     }));
@@ -305,7 +309,7 @@ $('pub').onclick = async () => {
   $('pub').disabled = false;
 };
 function card(id, p){
-  const d = el('div', '', 'post'), i = el('img'); d.append(el('b', p.name));
+  const d = el('div', '', 'post'), i = el('img'); d.append(av(p.name, photos[p.from]), el('b', p.name));
   if((p.img || '').startsWith('data:image/')) i.src = p.img;
   d.append(i, el('p', p.text || ''));
   if((p.audio || '').startsWith('data:audio/')){ const a = el('audio'); a.controls = true; a.src = p.audio; d.append(a); }
@@ -353,17 +357,17 @@ function streak(c){
   let n = 0; while(full(d)){ n++; d.setDate(d.getDate() - 1); }
   return {n, mine, done};
 }
-function item(name, sub, n, click){
+function item(name, sub, n, click, pic){
   const b = el('button', '', 'item'), mid = el('div', '', 'grow');
   mid.append(el('b', name), el('small', sub));
-  b.append(el('span', name[0], 'av'), mid, el('span', n ? n + ' 🔥' : '', 'fire')); b.onclick = click; return b;
+  b.append(av(name, pic), mid, el('span', n ? n + ' 🔥' : '', 'fire')); b.onclick = click; return b;
 }
 const preview = m => !m ? 'ابدأ الكلام' : m.img ? '📷 صورة' : m.audio ? '🎤 رسالة صوتية' : m.text;
 function drawList(){
   const all = Object.entries(chats).filter(([id, c]) => title(c).includes($('q').value.trim())).filter(([id, c]) => id[0] === 'g' || Object.keys(c.members || {}).some(m => friends[m])).map(([id, c]) => ({id, c, s:streak(c), last:Object.values(c.msgs || {}).pop()}))
     .sort((a, b) => (b.last?.at || 0) - (a.last?.at || 0));
   const none = () => el('div', 'لسه مفيش محادثات. دوس «محادثة جديدة».', 'empty');
-  $('chats').replaceChildren(...(all.length ? all.map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id))) : [none()]));
+  $('chats').replaceChildren(...(all.length ? all.map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id), x.id[0] === 'p' ? photos[x.id.split('~').slice(1).find(i => i !== uid)] : null)) : [none()]));
   const top = [...all].sort((a, b) => b.s.n - a.s.n)[0];
   $('best').textContent = top && top.s.n ? `${top.s.n} مع ${title(top.c)}` : '0';
   $('nF').textContent = Object.keys(friends).length;
@@ -565,6 +569,44 @@ $('savePass').onclick = async () => {
   try{ await auth.currentUser.updatePassword($('newPass').value); $('newPass').value = ''; alert('الباسورد اتغيّر.'); }
   catch(e){ e.code === 'auth/requires-recent-login' ? alert('سجّل خروج وادخل تاني، وبعدين غيّره.') : fail(e); }
 };
+
+/* 12) صورة الحساب */
+var photos = {}, watched = {};
+function av(name, pic){
+  const a = el('span', '', 'av');
+  if((pic || '').startsWith('data:image/')){ const i = el('img'); i.src = pic; i.alt = ''; a.append(i); } else a.textContent = (name || '؟')[0];
+  return a;
+}
+function watch(id){
+  if(!id || watched[id]) return; watched[id] = true;
+  db.ref(`profiles/${id}/photo`).on('value', v => { photos[id] = v.val(); drawList(); drawFeed(); }, () => delete watched[id]);
+}
+function showMine(){
+  if(!myName) return;
+  const g = el('div', '', 'grow'); g.append(el('b', myName), el('small', 'دوس تشوف حسابك'));
+  $('acct').replaceChildren(av(myName, photos[uid]), g); $('myAv').replaceChildren(av(myName, photos[uid]));
+}
+const tab = (v) => { try{ if(v === undefined) return sessionStorage.getItem('pw'); sessionStorage.setItem('pw', v); }catch(e){} };
+const goSign = $('go').onclick;
+$('go').onclick = () => { tab($('pass').value); return goSign(); };
+const logOut = $('out').onclick;
+$('out').onclick = () => { tab(''); return logOut(); };
+$('acct').onclick = () => {
+  const p = tab(); $('myPass').type = 'password'; $('eye').textContent = 'إظهار';
+  $('myPass').value = p || ''; $('myPass').placeholder = 'سجّل خروج وادخل تاني عشان يظهر'; $('acc').showModal();
+};
+$('eye').onclick = () => { const hide = $('myPass').type === 'text'; $('myPass').type = hide ? 'password' : 'text'; $('eye').textContent = hide ? 'إظهار' : 'إخفاء'; };
+$('accNo').onclick = () => $('acc').close();
+$('chPic').onclick = () => $('picFile').click();
+$('picFile').onchange = async () => {
+  const f = $('picFile').files[0]; $('picFile').value = ''; if(!f) return;
+  try{
+    const img = await createImageBitmap(f), side = Math.min(img.width, img.height), c = el('canvas'); c.width = c.height = 200;
+    c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 200, 200);
+    await db.ref(`profiles/${uid}/photo`).set(c.toDataURL('image/jpeg', .8));
+  }catch(e){ fail(e); }
+};
+$('savePass').addEventListener('click', () => { const v = $('newPass').value; if(v.length >= 6) setTimeout(() => { if(!$('newPass').value) tab(v); }, 3000); });
 </script>
 </body>
 </html>
