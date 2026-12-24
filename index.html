@@ -63,6 +63,11 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
 .tools{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}.tools button{padding:.35rem .6rem}
 @media (min-width:701px){#app{max-width:none}aside{width:28rem;flex-direction:row}.view{min-width:0}nav{order:-1;flex-direction:column;width:6rem;border-top:0;border-inline-end:1px solid var(--line);justify-content:center;gap:.6rem}nav button{flex:none;padding:.8rem 0}
 .wide aside{width:100%}.wide section{display:none}.wide .view>*{max-width:36rem;margin-inline:auto}section .scroll{padding:1rem 8%}}
+@media (min-width:701px){#app:not(.open) section{display:none}#app:not(.open) aside{width:100%}.open aside{width:26rem}#back{display:block}#app:not(.open) #vChats{padding:1.2rem 3rem}}
+:root.light{--bg:#f3f6ff;--card:#fff;--ink:#101a36;--mute:#66729a;--soft:#e5ecff;--line:#d8e0f5;color-scheme:light}
+#video{width:100%;max-height:60vh;border-radius:18px;background:#000}
+#shot{width:4.2rem;height:4.2rem;border-radius:50%;background:#fff;border:5px solid var(--main);margin:auto}
+#box{border:1px solid var(--main);box-shadow:0 0 30px #2f6bff55;text-align:center}#box input{width:100%}
 </style>
 </head>
 <body>
@@ -81,7 +86,7 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
   <aside>
     <div class="view" id="vChats">
       <h2>المحادثات</h2>
-      <div class="row"><button id="newChat">محادثة جديدة</button><button id="group" class="ghost">جروب جديد</button></div>
+      <div class="row"><button id="newChat">جهة اتصال جديدة</button><button id="group" class="ghost">جروب جديد</button></div>
       <input id="q" placeholder="ابحث في المحادثات" style="width:100%;margin-bottom:.6rem"><div id="chats"></div>
     </div>
     <div class="view" id="vPosts" hidden><h2>المنشورات</h2><div id="posts"></div></div>
@@ -90,6 +95,9 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
       <h2 id="me"></h2>
       <div class="stats"><div><b id="nF">0</b>صاحب</div><div><b id="nG">0</b>جروب</div><div><b id="nT">0</b>ستريك</div></div>
       <p>الستريك بيزيد يوم لما اتنين على الأقل في نفس المحادثة يبعتوا صورة في اليوم. لو يوم فات من غير كده، يرجع من الأول.</p>
+      <div class="item"><span class="grow">المظهر</span><button id="theme" class="ghost">فاتح / داكن</button></div>
+      <div class="item"><span class="grow">صوت الإشعارات</span><input id="sound" type="checkbox" checked></div>
+      <div class="item"><input id="newPass" type="password" placeholder="باسورد جديد" class="grow"><button id="savePass">تغيير</button></div>
       <button id="out" class="ghost">تسجيل الخروج</button>
     </div>
     <nav><button data-v="vChats" class="on"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11 7.4L4 21l1.6-5A8 8 0 1 1 21 12z"/></svg>المحادثات</button><button data-v="vPosts"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 15l5-5 11 10M15 8h.01"/></svg>المنشورات</button><button id="make"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إنشاء</button><button data-v="vFriends"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c2.5.6 4 2.5 4 6"/></svg>الأصدقاء</button><button data-v="vMe"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>الإعدادات</button></nav>
@@ -111,15 +119,18 @@ nav{align-items:stretch}#make svg{width:2.2rem;height:2.2rem;padding:.35rem;bord
   </section>
 </div>
 <dialog id="ask"><h3>إضافة صديق</h3><input id="who" placeholder="اسم المستخدم" maxlength="15"><div class="row"><button id="req">إرسال الطلب</button><button id="no" class="ghost">إلغاء</button></div></dialog>
-<dialog id="compose"><h3>إنشاء منشور</h3>
+<dialog id="compose"><h3>إنشاء منشور</h3><div id="step1">
 <div class="row"><button id="shoot">الكاميرا</button><button id="pickImg" class="ghost">من المكتبة</button></div>
 <div id="editor" hidden><canvas id="cv"></canvas>
 <div class="tools" id="stickers"></div>
 <div class="row"><input id="txt" placeholder="اكتب على الصورة"><button id="addTxt">أضف</button><input id="color" type="color" value="#ffffff" style="flex:0 0 3rem;padding:.1rem;height:2.5rem"></div>
 <div class="tools"><button id="big" class="ghost">تكبير</button><button id="small" class="ghost">تصغير</button><button id="del" class="ghost">مسح المحدد</button><select id="filter"><option value="none">بدون فلتر</option><option value="grayscale(1)">أبيض وأسود</option><option value="sepia(.6)">قديم</option><option value="saturate(1.8)">ألوان قوية</option></select></div></div>
 <input id="cap" placeholder="عنوان المنشور" maxlength="80" style="width:100%">
-<label>صوت (اختياري)<input id="snd" type="file" accept="audio/*"></label><div>مين يشوفها؟</div><div id="aud"></div>
-<div class="row"><button id="pub">نشر</button><button id="shut" class="ghost">إلغاء</button></div></dialog>
+<label>صوت (اختياري)<input id="snd" type="file" accept="audio/*"></label><div class="row"><button id="done">تم</button><button id="shut" class="ghost">إلغاء</button></div></div>
+<div id="step2" hidden><h3>مين يشوفها؟</h3><div id="aud"></div><div class="row"><button id="pub">نشر</button><button id="prevStep" class="ghost">رجوع</button></div></div></dialog>
+<dialog id="camBox"><video id="video" autoplay playsinline muted></video><div class="row"><button id="flip" class="ghost">قلب</button><button id="shot" aria-label="التقاط"></button><button id="camFile" class="ghost">ملف</button><button id="camNo" class="ghost">إغلاق</button></div></dialog>
+<dialog id="talk"><h3>التعليقات</h3><div id="said"></div><div class="row"><input id="say" placeholder="اكتب تعليق" maxlength="300"><button id="sayBtn">علّق</button></div><div class="row"><button id="like">❤️ 0</button><button id="talkNo" class="ghost">إغلاق</button></div></dialog>
+<dialog id="box"><p id="bm"></p><input id="bi"><div class="row"><button id="bok">تمام</button><button id="bno" class="ghost">إلغاء</button></div></dialog>
 <input id="media" type="file" accept="image/*" hidden>
 <input id="photo" type="file" accept="image/*" capture="environment" hidden>
 <div id="toast" role="status" hidden></div>
@@ -179,7 +190,7 @@ auth.onAuthStateChanged(async u => {
   const seen = new Set();
   listen('userChats/' + uid, v => Object.keys(v).forEach(id => {
     if(seen.has(id)) return; seen.add(id);
-    listen('chats/' + id, c => { chats[id] = c; drawList(); if(open === id) draw(); });
+    listen('chats/' + id, c => { chats[id] = c; notify(id); drawList(); if(open === id) draw(); });
   }));
 });
 
@@ -223,7 +234,7 @@ function drawPeople(){
     ...Object.entries(friends).map(([o, n]) => {
       const st = streak(chats['p~' + [uid, o].sort().join('~')] || {}), row = el('div', '', 'fr');
       row.append(item(n, st.done ? 'ستريك النهاردة اتعمل ✅' : st.mine ? 'مستني رده ⏳' : 'دوس وافتح المحادثة', st.n, () => privateChat(o)),
-        btn('إزالة', () => confirm('تشيل ' + n + '؟') && up({[`friendships/${uid}/${o}`]:null, [`friendships/${o}/${uid}`]:null}), 'ghost'));
+        btn('إزالة', async () => await ask('تشيل ' + n + '؟') && up({[`friendships/${uid}/${o}`]:null, [`friendships/${o}/${uid}`]:null}), 'ghost'));
       return row;
     }));
 }
@@ -298,7 +309,7 @@ function card(id, p){
   if((p.img || '').startsWith('data:image/')) i.src = p.img;
   d.append(i, el('p', p.text || ''));
   if((p.audio || '').startsWith('data:audio/')){ const a = el('audio'); a.controls = true; a.src = p.audio; d.append(a); }
-  d.append(el('small', new Date(p.at).toLocaleString('ar')));
+  d.append(el('small', new Date(p.at).toLocaleString('ar')), el('br'), btn('❤️ والتعليقات', () => openTalk(id)));
   if(p.from === uid) d.append(btn('حذف', () => { up(Object.fromEntries([uid, ...(p.to || '').split(',').filter(Boolean)].map(v => [`feed/${v}/${id}`, null]))); }, 'ghost'));
   else d.append(btn('رد خاص', () => privateChat(p.from), 'ghost'));
   return d;
@@ -319,8 +330,8 @@ function choose(done){
   };
   $('pick').showModal();
 }
-$('group').onclick = () => {
-  const name = (prompt('اسم الجروب') || '').trim();
+$('group').onclick = async () => {
+  const name = ((await ask('اسم الجروب', {input:true})) || '').trim();
   if(name) choose(async m => {
     const id = 'g' + db.ref('chats').push().key;
     await db.ref(`chats/${id}/members`).set({...m, [uid]:myName});
@@ -353,7 +364,8 @@ function drawList(){
     .sort((a, b) => (b.last?.at || 0) - (a.last?.at || 0));
   const none = () => el('div', 'لسه مفيش محادثات. دوس «محادثة جديدة».', 'empty');
   $('chats').replaceChildren(...(all.length ? all.map(x => item(title(x.c), preview(x.last), x.s.n, () => show(x.id))) : [none()]));
-  $('best').textContent = Math.max(0, ...all.map(x => x.s.n)) + ' 🔥';
+  const top = [...all].sort((a, b) => b.s.n - a.s.n)[0];
+  $('best').textContent = top && top.s.n ? `${top.s.n} مع ${title(top.c)}` : '0';
   $('nF').textContent = Object.keys(friends).length;
   $('nG').textContent = all.filter(x => x.id[0] === 'g').length;
   $('nT').textContent = all.filter(x => x.s.n).length;
@@ -455,8 +467,8 @@ function drawMoney(c){
   $('result').replaceChildren(...list.map(e => el('p', `${e.what}: ${money(e.cents)} (دفعها ${members[e.payer]})`)), ...pays.map(p => el('div', p, 'pay')));
 }
 $('trips').onchange = e => { trip = e.target.value; drawMoney(chats[open]); };
-$('newTrip').onclick = () => {
-  const t = (prompt('اسم الخروجة') || '').trim(); if(!t) return;
+$('newTrip').onclick = async () => {
+  const t = ((await ask('اسم الخروجة', {input:true})) || '').trim(); if(!t) return;
   const r = db.ref(`chats/${open}/trips`).push(); trip = r.key; r.set({title:t.slice(0, 40)}).catch(fail);
 };
 $('addExp').onclick = () => {
@@ -464,6 +476,94 @@ $('addExp').onclick = () => {
   if(!(cents > 0) || !ids.length) return alert('اكتب المبلغ واختار المشتركين.');
   db.ref(`chats/${open}/trips/${trip}/expenses`).push({what:$('what').value.trim() || 'مصروف', cents, payer:$('payer').value, among:Object.fromEntries(ids.map(i => [i, true]))}).catch(fail);
   $('what').value = $('amount').value = '';
+};
+
+/* 8) رسائل الموقع بدل رسائل المتصفح */
+function ask(msg, {input = false, cancel = true} = {}){
+  if($('box').open) $('box').close();
+  $('bm').textContent = msg; $('bi').value = ''; $('bi').hidden = !input; $('bno').hidden = !cancel; $('box').showModal();
+  return new Promise(ok => {
+    const end = v => { $('box').close(); ok(v); };
+    $('bok').onclick = () => end(input ? $('bi').value : true);
+    $('bno').onclick = () => end(null);
+    $('box').oncancel = () => ok(null);
+  });
+}
+window.alert = m => ask(m, {cancel:false});
+const started = Date.now(), told = {};
+function beep(){
+  if(!$('sound').checked) return;
+  try{ const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); g.gain.value = .05; o.frequency.value = 880; o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .15); o.onended = () => a.close(); }catch(e){}
+}
+function notify(id){
+  const m = Object.values(chats[id].msgs || {}).pop();
+  if(!m || m.from === uid || m.at < started || told[id] === m.at) return;
+  told[id] = m.at;
+  if(open !== id || !$('app').classList.contains('open')){ toast(`${title(chats[id])}: ${preview(m)}`); beep(); }
+}
+
+/* 9) الكاميرا جوه الموقع */
+let stream = null, facing = 'environment';
+const stopCam = () => { stream?.getTracks().forEach(t => t.stop()); stream = null; };
+async function openCam(){
+  stopCam(); if(!$('camBox').open) $('camBox').showModal();
+  try{
+    const got = await navigator.mediaDevices.getUserMedia({video:{facingMode:facing}});
+    if(!$('camBox').open) return got.getTracks().forEach(t => t.stop());
+    stopCam(); stream = got; $('video').srcObject = got;
+  }catch(e){ $('camBox').close(); alert('مش قادر أفتح الكاميرا. اسمح بيها أو اختار من الملفات.'); }
+}
+$('camBox').onclose = stopCam;
+$('camNo').onclick = () => $('camBox').close();
+$('flip').onclick = () => { facing = facing === 'user' ? 'environment' : 'user'; openCam(); };
+async function loadImage(src){
+  base = await createImageBitmap(src); layers = []; sel = null;
+  const k = Math.min(1, 720 / Math.max(base.width, base.height));
+  $('cv').width = base.width * k; $('cv').height = base.height * k; $('editor').hidden = false; paint();
+}
+$('shot').onclick = async () => {
+  if(!$('video').videoWidth) return;
+  const c = el('canvas'); c.width = $('video').videoWidth; c.height = $('video').videoHeight; c.getContext('2d').drawImage($('video'), 0, 0);
+  await loadImage(c); $('camBox').close();
+};
+const pickFile = () => { $('media').removeAttribute('capture'); $('media').click(); };
+$('media').onchange = () => { const f = $('media').files[0]; $('media').value = ''; if(f) loadImage(f).catch(fail); };
+$('camFile').onclick = () => { $('camBox').close(); pickFile(); };
+$('shoot').onclick = openCam;
+const startPost = $('make').onclick;
+$('make').onclick = () => {
+  startPost(); $('step1').hidden = false; $('step2').hidden = true;
+  matchMedia('(pointer: coarse)').matches ? openCam() : pickFile();
+};
+$('done').onclick = () => { if(!base) return alert('صوّر أو اختار صورة الأول.'); $('step1').hidden = true; $('step2').hidden = false; };
+$('prevStep').onclick = () => { $('step1').hidden = false; $('step2').hidden = true; };
+
+/* 10) التعليقات والإعجابات */
+let talk = null, all = {};
+function openTalk(id){
+  talk = db.ref('comments/' + id); $('said').replaceChildren(); $('talk').showModal();
+  talk.on('value', s => {
+    all = s.val() || {};
+    const list = Object.values(all);
+    $('said').replaceChildren(...list.filter(c => c.text).map(c => el('p', c.name + ': ' + c.text)));
+    $('like').textContent = '❤️ ' + list.filter(c => c.like).length;
+  }, fail);
+}
+$('talk').onclose = () => talk?.off();
+$('talkNo').onclick = () => $('talk').close();
+$('sayBtn').onclick = () => { const t = $('say').value.trim(); if(t){ talk.push({from:uid, name:myName, text:t}).catch(fail); $('say').value = ''; } };
+$('like').onclick = () => talk.child('like_' + uid).set(all['like_' + uid] ? null : {from:uid, name:myName, like:true}).catch(fail);
+
+/* 11) الإعدادات */
+const keep = (k, v) => { try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){} };
+document.documentElement.classList.toggle('light', keep('light') === '1');
+$('sound').checked = keep('mute') !== '1';
+$('theme').onclick = () => keep('light', document.documentElement.classList.toggle('light') ? '1' : '0');
+$('sound').onchange = () => keep('mute', $('sound').checked ? '0' : '1');
+$('savePass').onclick = async () => {
+  if($('newPass').value.length < 6) return alert('الباسورد 6 حروف على الأقل.');
+  try{ await auth.currentUser.updatePassword($('newPass').value); $('newPass').value = ''; alert('الباسورد اتغيّر.'); }
+  catch(e){ e.code === 'auth/requires-recent-login' ? alert('سجّل خروج وادخل تاني، وبعدين غيّره.') : fail(e); }
 };
 </script>
 </body>
