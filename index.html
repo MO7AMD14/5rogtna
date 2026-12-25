@@ -147,7 +147,7 @@ section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padd
     <nav><button data-v="vChats" class="on"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11 7.4L4 21l1.6-5A8 8 0 1 1 21 12z"/></svg>المحادثات</button><button data-v="vPosts"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 15l5-5 11 10M15 8h.01"/></svg>المنشورات</button><button data-v="vOut"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>خروجاتي</button><button id="make"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إنشاء</button><button data-v="vFriends"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c2.5.6 4 2.5 4 6"/></svg>الأصدقاء</button><button data-v="vMe"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>الإعدادات</button></nav>
   </aside>
   <section>
-    <header class="row"><button id="back">رجوع</button><span id="hav"></span><b id="title">اختار محادثة</b><button id="planBtn" class="ghost" hidden>الخطة</button><button id="gset" class="ghost" hidden>تعديل</button><button id="invite" hidden>+ عضو</button><button id="tab" hidden>المصاريف</button></header>
+    <header class="row"><button id="back">رجوع</button><span id="hav"></span><b id="title">اختار محادثة</b><button id="planBtn" class="ghost" hidden>الموعد</button><button id="gset" class="ghost" hidden>تعديل</button><button id="invite" hidden>+ عضو</button><button id="tab" hidden>المصاريف</button></header>
     <div class="scroll" id="msgs"></div>
     <div class="scroll" id="money" hidden>
       <div class="row"><select id="trips"></select><button id="newTrip">خروجة جديدة</button></div>
@@ -156,7 +156,7 @@ section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padd
         <label>مين دفع؟<select id="payer"></select></label><div>مين مشترك؟</div><div class="chips" id="share"></div><button id="addExp">سجّل المصروف</button></div>
       <h3>مين يحوّل لمين</h3><div id="result"></div><h3>سجل المصاريف</h3><div id="log"></div>
     </div>
-    <div class="row" id="bar" hidden><input id="text" placeholder="اكتب رسالة" maxlength="1000"><button id="cam" class="ghost" aria-label="صوّر"><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button><button id="send">إرسال</button><button id="mic" aria-label="تسجيل صوت"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+    <div class="row" id="bar" hidden><button id="pollBtn" class="ghost" aria-label="تصويت" hidden><svg viewBox="0 0 24 24"><path d="M6 3h13v18H6zM6 7H4M6 12H4M6 17H4M10 8h5M10 12h5M10 16h3"/></svg></button><input id="text" placeholder="اكتب رسالة" maxlength="1000"><button id="cam" class="ghost" aria-label="صوّر"><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button><button id="send">إرسال</button><button id="mic" aria-label="تسجيل صوت"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
   </section>
 </div>
 <dialog id="ask"><h3>إضافة صديق</h3><input id="who" placeholder="اسم المستخدم" maxlength="15"><div class="row"><button id="req">إرسال الطلب</button><button id="no" class="ghost">إلغاء</button></div></dialog>
@@ -179,8 +179,9 @@ section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padd
 <dialog id="outBox"><h3>خروجة جديدة</h3><input id="oName" placeholder="اسم الخروجة" maxlength="40"><label>صورة الجروب (اختياري)<input id="oWhen" type="datetime-local" aria-label="اليوم والساعة" required><input id="oWhere" placeholder="المكان" maxlength="60"><input id="oPic" type="file" accept="image/*"></label><div>مين جاي؟</div><div id="oWho"></div><div class="row"><button id="oGo">اعمل الخروجة</button><button id="oNo" class="ghost">إلغاء</button></div></dialog>
 <dialog id="gBox"><h3>الإعدادات</h3><div id="gAdmin"><button id="gName">تغيير الاسم</button> <label>تغيير الصورة<input id="gPic" type="file" accept="image/*"></label></div><h3>الأعضاء</h3><div id="gList"></div><div class="row"><button id="gKill">حذف للجميع</button><button id="gLeave">مغادرة</button><button id="gNo" class="ghost">إغلاق</button></div></dialog>
 <dialog id="plan"><h3 id="planName"></h3><div id="planEdit"><input id="when" type="datetime-local"><input id="where" placeholder="المكان" maxlength="60"><button id="savePlan">حفظ الموعد</button></div>
-<div id="rsvp"></div><div class="acts"><button id="yes">جاي ✓</button><button id="nope" class="ghost">مش جاي</button></div><h3>التصويت</h3><div id="planPolls"></div>
-<input id="pq" placeholder="السؤال: نروح فين؟" maxlength="80"><input id="po" placeholder="الاختيارات، بينها فاصلة" maxlength="200"><div class="acts"><button id="addPoll">اعمل تصويت</button><button id="planNo" class="ghost">إغلاق</button></div></dialog>
+<div id="rsvp"></div><div class="acts"><button id="yes">جاي ✓</button><button id="nope" class="ghost">مش جاي</button></div><div class="acts"><button id="planNo" class="ghost">إغلاق</button></div></dialog>
+<dialog id="pollBox"><h3>تصويت جديد</h3><input id="pq" placeholder="اكتب السؤال" maxlength="80" style="width:100%"><div id="answers"></div><button id="moreAns" class="ghost">+ إجابة كمان</button>
+<p><label><input id="multi" type="checkbox"> يقدر يختار أكتر من إجابة</label></p><div class="row"><button id="addPoll">اعمل التصويت</button><button id="pollNo" class="ghost">إلغاء</button></div></dialog>
 <dialog id="box"><p id="bm"></p><input id="bi"><div class="row"><button id="bok">تمام</button><button id="bno" class="ghost">إلغاء</button></div></dialog>
 <input id="media" type="file" accept="image/*" hidden>
 <input id="photo" type="file" accept="image/*" capture="environment" hidden>
@@ -478,12 +479,13 @@ function draw(){
   const c = chats[open]; if(!c) return;
   $('title').textContent = title(c); const boss = !c.owner || c.owner === uid;
   $('invite').hidden = open[0] !== 'g' || !boss; $('gset').hidden = open[0] !== 'g'; $('tab').hidden = !isOuting(open, c);
-  $('planBtn').hidden = !isOuting(open, c);
+  $('pollBtn').hidden = open[0] !== 'g'; $('planBtn').hidden = !isOuting(open, c);
   $('hav').replaceChildren(av(title(c), chatPic(open, c)));
-  const list = Object.entries(c.msgs || {}), stamp = open + list.map(x => x[0]).join();
+  const list = [...Object.entries(c.msgs || {}), ...Object.entries(c.polls || {}).map(([k, p]) => [k, {poll:p, at:p.at || 0}])].sort((a, b) => a[1].at - b[1].at), stamp = open + list.map(x => x[0]).join() + JSON.stringify(c.votes || {});
   if(stamp !== shown){                      // ما نعيدش رسم الرسائل عشان الصوت ما يقطعش
     shown = stamp;
     $('msgs').replaceChildren(...list.map(([key, m]) => {
+      if(m.poll) return pollCard(open, c, key, m.poll);
       const d = el('div', '', 'msg' + (m.from === uid ? ' mine' : ''));
       d.append(el('small', ((c.members || {})[m.from] || '') + ' ' + new Date(m.at).toLocaleTimeString('ar', {hour:'numeric', minute:'2-digit'})));
       if(m.img && m.img.startsWith('data:image/')){ const p = el('img'); p.src = m.img; p.alt = 'صورة'; d.append(p); } else
@@ -538,11 +540,18 @@ function drawMoney(c){
     among.forEach(p => bal[p] = (bal[p] || 0) - part - (rest-- > 0 ? 1 : 0));
   });
   const get = Object.entries(bal).filter(x => x[1] > 0), pays = [];
-  Object.entries(bal).filter(x => x[1] < 0).forEach(([from, v]) => { let due = -v; for(const g of get){ const m = Math.min(due, g[1]); if(m > 0){ pays.push(`${who(from)} يحوّل لـ ${who(g[0])}: ${money(m)}`); due -= m; g[1] -= m; } } });
-  const total = list.reduce((n, [, e]) => n + e.cents, 0), paid = list.reduce((n, [, e]) => n + (e.payer === uid ? e.cents : 0), 0), mine = bal[uid] || 0;
+  Object.entries(bal).filter(x => x[1] < 0).forEach(([from, v]) => { let due = -v; for(const g of get){ const m = Math.min(due, g[1]); if(m > 0){ pays.push({from, to:g[0], m}); due -= m; g[1] -= m; } } });
+  const real = list.filter(([, e]) => !e.settle), total = real.reduce((n, [, e]) => n + e.cents, 0), paid = real.reduce((n, [, e]) => n + (e.payer === uid ? e.cents : 0), 0), mine = bal[uid] || 0;
   $('sum').replaceChildren(...[['الإجمالي', total], ['إنت دفعت', paid], [mine < 0 ? 'عليك' : 'ليك', Math.abs(mine)]].map(([t, v]) => { const d = el('div', t); d.append(el('b', money(v))); return d; }));
-  $('result').replaceChildren(...(pays.length ? pays.map(p => el('div', p, 'pay')) : [el('div', 'كله خالص ✓', 'empty')]));
-  $('log').replaceChildren(...(list.length ? list.reverse().map(([, e]) => { const d = el('div', '', 'item'), t = el('div', '', 'grow'); t.append(el('b', e.what), el('small', `دفعها ${who(e.payer)} • على ${Object.keys(e.among).length}`)); d.append(t, el('b', money(e.cents))); return d; }) : [el('div', 'لسه مفيش مصاريف.', 'empty')]));
+  const chat = open, tid = trip;
+  $('result').replaceChildren(...(pays.length ? pays.map(x => {
+    const d = el('div', `${who(x.from)} يحوّل لـ ${who(x.to)}: ${money(x.m)}`, 'pay');
+    if(x.to === uid) d.append(' ', btn('استلمت ✓', async () => {
+      if(await ask(`استلمت ${money(x.m)} من ${who(x.from)}؟`)) db.ref(`chats/${chat}/trips/${tid}/expenses`).push({what:'سداد', settle:true, cents:x.m, payer:x.from, among:{[x.to]:true}}).catch(fail);
+    }));
+    return d;
+  }) : [el('div', 'كله خالص ✓', 'empty')]));
+  $('log').replaceChildren(...(list.length ? list.reverse().map(([, e]) => { const d = el('div', '', 'item'), t = el('div', '', 'grow'); t.append(el('b', e.what), el('small', e.settle ? `${who(e.payer)} دفع لـ ${who(Object.keys(e.among)[0])}` : `دفعها ${who(e.payer)} • على ${Object.keys(e.among).length}`)); d.append(t, el('b', money(e.cents))); return d; }) : [el('div', 'لسه مفيش مصاريف.', 'empty')]));
 }
 $('trips').onchange = e => { trip = e.target.value; drawMoney(chats[open]); };
 $('newTrip').onclick = async () => {
@@ -705,7 +714,7 @@ function outCard(id, c){
   text.append(el('small', Object.keys(c.members || {}).length + ' أعضاء'));
   row.append(av(title(c), c.photo), text);
   acts.append(btn('المحادثة', () => show(id)));
-  if(isOuting(id, c)) acts.append(btn('الخطة والتصويت', () => openPlan(id), 'ghost'), btn('المصاريف', () => { show(id); $('tab').click(); }, 'ghost'));
+  if(isOuting(id, c)) acts.append(btn('المكان والموعد', () => openPlan(id), 'ghost'), btn('المصاريف', () => { show(id); $('tab').click(); }, 'ghost'));
   d.append(row, acts); return d;
 }
 function drawOutings(){
@@ -756,9 +765,11 @@ $('gPic').onchange = async () => { const f = $('gPic').files[0]; if(f) try{ awai
 /* 15) المواعيد والتصويت والمصاريف والإشعارات */
 let planId = null;
 function pollCard(id, c, pid, p){
-  const d = el('div', '', 'card'), acts = el('div', '', 'acts'), votes = (c.votes || {})[pid] || {};
-  Object.values(p.opts || {}).forEach((o, i) => acts.append(btn(`${o} (${Object.values(votes).filter(v => v === i).length})`, () => db.ref(`chats/${id}/votes/${pid}/${uid}`).set(i).catch(fail), votes[uid] === i ? '' : 'ghost')));
-  d.append(el('b', p.q), el('br'), el('small', title(c)), acts); return d;
+  const d = el('div', '', 'card'), acts = el('div', '', 'acts'), votes = (c.votes || {})[pid] || {}, v = votes[uid];
+  const has = (x, i) => p.multi ? (x >> i & 1) === 1 : x === i;
+  Object.values(p.opts || {}).forEach((o, i) => acts.append(btn(`${has(v, i) ? '✓ ' : ''}${o} (${Object.values(votes).filter(x => has(x, i)).length})`,
+    () => db.ref(`chats/${id}/votes/${pid}/${uid}`).set(p.multi ? (v || 0) ^ (1 << i) : i).catch(fail), has(v, i) ? '' : 'ghost')));
+  d.append(el('b', p.q), el('br'), el('small', p.multi ? 'تقدر تختار أكتر من إجابة' : 'اختار إجابة واحدة'), acts); return d;
 }
 const pollsOf = (id, c) => Object.entries(c.polls || {}).map(([pid, p]) => pollCard(id, c, pid, p));
 function myDebts(c){
@@ -775,8 +786,8 @@ function myDebts(c){
 const fillBox = (box, list, empty) => $(box).replaceChildren(...(list.length ? list : [el('div', empty, 'empty')]));
 function renderExtra(){
   const groups = groupList();
-  fillBox('dates', groups.filter(x => x[1].plan?.when).sort((a, b) => a[1].plan.when.localeCompare(b[1].plan.when)).map(x => outCard(...x)), 'لسه مفيش مواعيد. افتح خروجة ودوس «الخطة».');
-  fillBox('polls', groups.flatMap(x => pollsOf(...x)), 'لسه مفيش تصويتات.');
+  fillBox('dates', groups.filter(x => x[1].plan?.when).sort((a, b) => a[1].plan.when.localeCompare(b[1].plan.when)).map(x => outCard(...x)), 'لسه مفيش مواعيد. افتح خروجة ودوس «المكان والموعد».');
+  fillBox('polls', groups.flatMap(x => pollsOf(...x)), 'لسه مفيش تصويتات. اعملها من زرار الدفتر جوه أي جروب.');
   let get = 0, pay = 0; const lines = [];
   groups.forEach(([id, c]) => myDebts(c).forEach(x => {
     const mine = x.from === uid; mine ? pay += x.m : get += x.m;
@@ -799,7 +810,7 @@ function drawPlan(){
   const names = v => Object.entries(c.rsvp || {}).filter(x => x[1] === v).map(x => c.members[x[0]]).join('، ') || 'محدش';
   $('planName').textContent = title(c);
   $('rsvp').replaceChildren(el('p', `📅 ${whenText(c)} 📍 ${c.plan?.where || ''}`), el('p', 'جايين: ' + names(true)), el('p', 'مش جايين: ' + names(false)));
-  $('planPolls').replaceChildren(...pollsOf(planId, c));
+  
 }
 function openPlan(id){
   planId = id; const c = chats[id] || {};
@@ -812,11 +823,6 @@ $('plan').onclose = () => planId = null;
 $('savePlan').onclick = () => db.ref(`chats/${planId}/plan`).set({when:$('when').value, where:$('where').value.trim()}).then(() => toast('الموعد اتحفظ'), fail);
 $('yes').onclick = () => db.ref(`chats/${planId}/rsvp/${uid}`).set(true).catch(fail);
 $('nope').onclick = () => db.ref(`chats/${planId}/rsvp/${uid}`).set(false).catch(fail);
-$('addPoll').onclick = () => {
-  const q = $('pq').value.trim(), opts = $('po').value.split(/[,،]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
-  if(!q || opts.length < 2) return alert('اكتب السؤال واختيارين على الأقل.');
-  db.ref(`chats/${planId}/polls`).push({q, opts, by:uid}).catch(fail); $('pq').value = $('po').value = '';
-};
 $('topMe').onclick = () => $('acct').click();
 
 /* 16) تنبيه لو قاعدة البيانات مش واصلة */
@@ -887,6 +893,17 @@ $('gLeave').onclick = async () => {
   const id = open;
   if(!await ask('تغادر؟')) return;
   try{ $('gBox').close(); await db.ref(`userChats/${uid}/${id}`).remove(); await db.ref(`chats/${id}/members/${uid}`).remove(); }catch(e){ fail(e); }
+};
+
+/* 18) نافذة التصويت */
+function answer(){ const i = el('input'); i.placeholder = 'إجابة'; i.maxLength = 40; i.style.cssText = 'width:100%;margin-top:.4rem'; $('answers').append(i); }
+$('pollBtn').onclick = () => { $('pq').value = ''; $('multi').checked = false; $('answers').replaceChildren(); answer(); answer(); $('pollBox').showModal(); };
+$('moreAns').onclick = () => { if($('answers').children.length < 6) answer(); };
+$('pollNo').onclick = () => $('pollBox').close();
+$('addPoll').onclick = () => {
+  const q = $('pq').value.trim(), opts = [...$('answers').children].map(i => i.value.trim()).filter(Boolean);
+  if(!q || opts.length < 2) return alert('اكتب السؤال وإجابتين على الأقل.');
+  db.ref(`chats/${open}/polls`).push({q, opts, by:uid, multi:$('multi').checked, at:Date.now()}).catch(fail); $('pollBox').close();
 };
 </script>
 </body>
