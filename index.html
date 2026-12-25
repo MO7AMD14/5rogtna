@@ -42,7 +42,7 @@ header{background:var(--main);color:#fff}header b{flex:1}
 .msg small{display:block;opacity:.7;font-size:.75rem}.msg img{max-width:100%;border-radius:12px;display:block}audio{max-width:100%}
 .pay{background:var(--sun);color:#2c2000;border-radius:14px;padding:.6rem;margin:.4rem 0;font-weight:700}
 .empty{text-align:center;color:var(--mute);padding:2rem 1rem}
-#toast{position:fixed;inset:1rem 1rem auto;margin:auto;max-width:22rem;background:var(--fire);color:#fff;border-radius:16px;padding:.8rem;text-align:center;font-weight:700;z-index:9}
+#toast{pointer-events:none;position:fixed;inset:1rem 1rem auto;margin:auto;max-width:22rem;background:var(--fire);color:#fff;border-radius:16px;padding:.8rem;text-align:center;font-weight:700;z-index:9}
 dialog{background:var(--card);color:var(--ink);border:0;border-radius:20px;min-width:16rem}
 #back{display:none}
 @media (max-width:700px){aside{width:100%}section{display:none}.open aside{display:none}.open section{display:flex}#back{display:block}}
@@ -106,6 +106,7 @@ section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padd
 .av,.tile,#make svg{filter:drop-shadow(0 0 6px #06b6d488)}
 .mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:.7rem;text-align:center}.mstats div{background:var(--card);border:1px solid #2f7bff66;border-radius:16px;padding:.5rem;box-shadow:0 0 14px #2f7bff44;font-size:.75rem}.mstats b{display:block;font-size:1rem}
 #expForm input,#expForm select{width:100%;margin-bottom:.5rem}.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .7rem}.chips label{border:1px solid var(--line);border-radius:99px;padding:.25rem .7rem}.chips input{width:auto!important;margin:0 0 0 .3rem}
+.del{background:none!important;box-shadow:none!important;color:inherit;opacity:.6;font-size:.7rem;padding:0}
 </style>
 </head>
 <body>
@@ -113,7 +114,7 @@ section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padd
   <div class="box">
     <img src="icon180.png" alt="خروجتنا"><h1>خروجتنا</h1>
     <h3 id="authTitle">أهلًا بيك تاني</h3>
-    <input id="user" placeholder="الاسم" maxlength="15" autocomplete="username">
+    <input id="user" placeholder="اسم أو رقم (أو الاتنين)" maxlength="15" autocomplete="username">
     <input id="pass" type="password" placeholder="الباسورد (6 على الأقل)">
     <input id="pass2" type="password" placeholder="أكد الباسورد" hidden>
     <button id="go">دخول</button>
@@ -175,8 +176,8 @@ section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padd
 <button id="accNo" class="ghost">إغلاق</button></dialog>
 <dialog id="prof"><div id="pHead" class="top"></div><div id="pGrid" class="grid"></div><div class="row"><button id="pChat">كلّمه</button><button id="pDel" class="ghost">إزالة</button><button id="pNo" class="ghost">إغلاق</button></div></dialog>
 <dialog id="one"><div id="oneBody"></div><button id="oneNo" class="ghost">إغلاق</button></dialog>
-<dialog id="outBox"><h3>خروجة جديدة</h3><input id="oName" placeholder="اسم الخروجة" maxlength="40"><label>صورة الجروب (اختياري)<input id="oPic" type="file" accept="image/*"></label><div>مين جاي؟</div><div id="oWho"></div><div class="row"><button id="oGo">اعمل الخروجة</button><button id="oNo" class="ghost">إلغاء</button></div></dialog>
-<dialog id="gBox"><h3>تعديل الجروب</h3><button id="gName">تغيير الاسم</button> <label>تغيير الصورة<input id="gPic" type="file" accept="image/*"></label><h3>الأعضاء</h3><div id="gList"></div><button id="gNo" class="ghost">إغلاق</button></dialog>
+<dialog id="outBox"><h3>خروجة جديدة</h3><input id="oName" placeholder="اسم الخروجة" maxlength="40"><label>صورة الجروب (اختياري)<input id="oWhen" type="datetime-local" aria-label="اليوم والساعة" required><input id="oWhere" placeholder="المكان" maxlength="60"><input id="oPic" type="file" accept="image/*"></label><div>مين جاي؟</div><div id="oWho"></div><div class="row"><button id="oGo">اعمل الخروجة</button><button id="oNo" class="ghost">إلغاء</button></div></dialog>
+<dialog id="gBox"><h3>الإعدادات</h3><div id="gAdmin"><button id="gName">تغيير الاسم</button> <label>تغيير الصورة<input id="gPic" type="file" accept="image/*"></label></div><h3>الأعضاء</h3><div id="gList"></div><div class="row"><button id="gKill">حذف للجميع</button><button id="gLeave">مغادرة</button><button id="gNo" class="ghost">إغلاق</button></div></dialog>
 <dialog id="plan"><h3 id="planName"></h3><div id="planEdit"><input id="when" type="datetime-local"><input id="where" placeholder="المكان" maxlength="60"><button id="savePlan">حفظ الموعد</button></div>
 <div id="rsvp"></div><div class="acts"><button id="yes">جاي ✓</button><button id="nope" class="ghost">مش جاي</button></div><h3>التصويت</h3><div id="planPolls"></div>
 <input id="pq" placeholder="السؤال: نروح فين؟" maxlength="80"><input id="po" placeholder="الاختيارات، بينها فاصلة" maxlength="200"><div class="acts"><button id="addPoll">اعمل تصويت</button><button id="planNo" class="ghost">إغلاق</button></div></dialog>
@@ -242,9 +243,12 @@ auth.onAuthStateChanged(async u => {
   listen('feed/' + uid, v => { feed = v; drawFeed(); });
   drawList();
   const seen = new Set();
-  listen('userChats/' + uid, v => Object.keys(v).forEach(id => {
+  const gone = id => { db.ref('chats/' + id).off(); delete chats[id]; seen.delete(id); if(open === id){ open = null; $('app').className = ''; } drawList(); };
+  let first = true;
+  listen('invites/' + uid, v => { if(!first && Object.keys(v).some(k => !invites[k])){ toast('جالك دعوة جديدة، شوف الإشعارات'); beep(); } first = false; invites = v; renderExtra(); });
+  listen('userChats/' + uid, v => [...seen].filter(id => !v[id]).forEach(gone) || Object.keys(v).forEach(id => {
     if(seen.has(id)) return; seen.add(id);
-    db.ref('chats/' + id).on('value', v => { chats[id] = v.val() || {}; notify(id); drawList(); if(open === id) draw(); },
+    db.ref('chats/' + id).on('value', v => { if(!v.val()) return gone(id); chats[id] = v.val(); notify(id); drawList(); if(open === id) draw(); },
       () => { delete chats[id]; seen.delete(id); if(open === id){ open = null; $('app').className = ''; } drawList(); });
   }));
 });
@@ -289,7 +293,7 @@ function drawPeople(){
     ...Object.entries(sent).map(([o, n]) => line(n + ' (مستني)', btn('إلغاء الطلب', () => drop(o, uid), 'ghost'))),
     ...Object.entries(friends).map(([o, n]) => {
       const st = streak(chats['p~' + [uid, o].sort().join('~')] || {}), row = el('div', '', 'fr');
-      row.append(item(n, st.done ? 'ستريك النهاردة اتعمل ✅' : st.mine ? 'مستني رده ⏳' : 'دوس تشوف حسابه', st.n, () => openProfile(o), photos[o]));
+      row.append(item(n, st.done ? 'ستريك النهاردة اتعمل ✅' : st.mine ? 'مستني رده ⏳' : 'دوس تشوف حسابه', st.n, () => openProfile(o), photos[o]), btn('إزالة', async () => { if(await ask('تشيل ' + n + '؟')) up({[`friendships/${uid}/${o}`]:null, [`friendships/${o}/${uid}`]:null}); }, 'ghost'));
       return row;
     }));
 }
@@ -403,20 +407,12 @@ function choose(done, skip = {}){
 }
 $('group').onclick = async () => {
   const name = ((await ask('اسم الجروب', {input:true})) || '').trim();
-  if(name) choose(async m => {
-    const id = 'g' + db.ref('chats').push().key;
-    await db.ref(`chats/${id}/members`).set({...m, [uid]:myName});
-    await db.ref(`chats/${id}/owner`).set(uid);
-    await db.ref(`chats/${id}/group`).set(true);
-    await db.ref(`chats/${id}/title`).set(name.slice(0, 40));
-    await Promise.all([uid, ...Object.keys(m)].map(x => db.ref(`userChats/${x}/${id}`).set(true)));
-    show(id);
-  });
+  if(name) choose(async m => show(await makeChat(name.slice(0, 40), m, {group:true})));
 };
 $('invite').onclick = () => {
-  const id = open, now = chats[id].members;
-  if(Object.keys(friends).every(f => now[f])) return alert('كل أصحابك موجودين في الجروب.');
-  choose(m => addMembers(id, m), now);
+  const id = open, c = chats[id], taken = {...c.members, ...c.invited};
+  if(Object.keys(friends).every(f => taken[f])) return alert('كل أصحابك موجودين أو اتبعتلهم دعوة.');
+  choose(m => invite(id, m).then(() => toast('الدعوة اتبعتت')), taken);
 };
 
 /* 5) رسم الشات */
@@ -481,18 +477,19 @@ let shown = '';
 function draw(){
   const c = chats[open]; if(!c) return;
   $('title').textContent = title(c); const boss = !c.owner || c.owner === uid;
-  $('invite').hidden = open[0] !== 'g' || !boss; $('gset').hidden = open[0] !== 'g' || c.owner !== uid; $('tab').hidden = open[0] !== 'g';
-  $('planBtn').hidden = open[0] !== 'g';
+  $('invite').hidden = open[0] !== 'g' || !boss; $('gset').hidden = open[0] !== 'g'; $('tab').hidden = !isOuting(open, c);
+  $('planBtn').hidden = !isOuting(open, c);
   $('hav').replaceChildren(av(title(c), chatPic(open, c)));
-  const list = Object.entries(c.msgs || {}), stamp = open + list.length;
+  const list = Object.entries(c.msgs || {}), stamp = open + list.map(x => x[0]).join();
   if(stamp !== shown){                      // ما نعيدش رسم الرسائل عشان الصوت ما يقطعش
     shown = stamp;
-    $('msgs').replaceChildren(...list.map(([, m]) => {
+    $('msgs').replaceChildren(...list.map(([key, m]) => {
       const d = el('div', '', 'msg' + (m.from === uid ? ' mine' : ''));
       d.append(el('small', ((c.members || {})[m.from] || '') + ' ' + new Date(m.at).toLocaleTimeString('ar', {hour:'numeric', minute:'2-digit'})));
       if(m.img && m.img.startsWith('data:image/')){ const p = el('img'); p.src = m.img; p.alt = 'صورة'; d.append(p); } else
       if(m.audio && m.audio.startsWith('data:audio/')){ const a = el('audio'); a.controls = true; a.src = m.audio; d.append(a); }
       else d.append(el('div', m.text || ''));
+      if(m.from === uid){ const chat = open; d.append(btn('مسح', async () => { if(await ask('تمسح رسالتك؟')) db.ref(`chats/${chat}/msgs/${key}`).remove().catch(fail); }, 'del')); }
       return d;
     }));
     $('msgs').scrollTop = $('msgs').scrollHeight;
@@ -703,14 +700,17 @@ const going = c => Object.values(c.rsvp || {}).filter(Boolean).length;
 const whenText = c => c.plan?.when ? new Date(c.plan.when).toLocaleString('ar', {weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit'}) : 'لسه من غير موعد';
 function outCard(id, c){
   const d = el('div', '', 'card'), row = el('div', '', 'fr'), text = el('div', '', 'grow'), acts = el('div', '', 'acts');
-  text.append(el('b', title(c)), el('small', `📅 ${whenText(c)}`), el('small', `📍 ${c.plan?.where || 'المكان لسه'} • ${Object.keys(c.members || {}).length} أعضاء • ${going(c)} جايين`));
+  text.append(el('b', title(c)));
+  if(isOuting(id, c)) text.append(el('small', `📅 ${whenText(c)}`), el('small', `📍 ${c.plan?.where || 'المكان لسه'} • ${going(c)} جايين`));
+  text.append(el('small', Object.keys(c.members || {}).length + ' أعضاء'));
   row.append(av(title(c), c.photo), text);
-  acts.append(btn('المحادثة', () => show(id)), btn('الخطة والتصويت', () => openPlan(id), 'ghost'), btn('المصاريف', () => { show(id); $('tab').click(); }, 'ghost'));
+  acts.append(btn('المحادثة', () => show(id)));
+  if(isOuting(id, c)) acts.append(btn('الخطة والتصويت', () => openPlan(id), 'ghost'), btn('المصاريف', () => { show(id); $('tab').click(); }, 'ghost'));
   d.append(row, acts); return d;
 }
 function drawOutings(){
   const fill = (box, list, empty) => $(box).replaceChildren(...(list.length ? list.map(x => outCard(...x)) : [el('div', empty, 'empty')]));
-  fill('outs', groupList().filter(x => x[1].owner && !x[1].group), 'لسه مفيش خروجات.'); fill('grps', groupList().filter(x => !x[1].owner || x[1].group), 'لسه مفيش جروبات.');
+  fill('outs', groupList().filter(x => isOuting(...x)), 'لسه مفيش خروجات.'); fill('grps', groupList().filter(x => !isOuting(...x)), 'لسه مفيش جروبات.');
   renderExtra();
 }
 async function square(file){
@@ -719,37 +719,34 @@ async function square(file){
   return c.toDataURL('image/jpeg', .8);
 }
 $('newOuting').onclick = () => {
-  $('oName').value = $('oPic').value = '';
+  $('oName').value = $('oPic').value = $('oWhen').value = $('oWhere').value = '';
   $('oWho').replaceChildren(...Object.entries(friends).map(([o, n]) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.value = o; c.dataset.name = n; l.append(c, n, ' '); return l; }));
   $('outBox').showModal();
 };
 $('oNo').onclick = () => $('outBox').close();
 $('oGo').onclick = async () => {
-  const name = $('oName').value.trim(), who = [...$('oWho').querySelectorAll(':checked')];
-  if(!name || !who.length) return alert('اكتب اسم الخروجة واختار مين جاي.');
+  const name = $('oName').value.trim(), when = $('oWhen').value, who = [...$('oWho').querySelectorAll(':checked')];
+  if(!name || !when || !who.length) return alert('اكتب اسم الخروجة، وحدد اليوم والساعة، واختار مين جاي.');
   $('oGo').disabled = true;
   try{
-    const id = 'g' + db.ref('chats').push().key, members = {[uid]:myName};
-    who.forEach(c => members[c.value] = c.dataset.name);
-    await db.ref(`chats/${id}/members`).set(members);
-    await db.ref(`chats/${id}/owner`).set(uid);
-    await db.ref(`chats/${id}/title`).set(name);
-    if($('oPic').files[0]) await db.ref(`chats/${id}/photo`).set(await square($('oPic').files[0]));
-    await Promise.all(Object.keys(members).map(m => db.ref(`userChats/${m}/${id}`).set(true)));
+    const photo = $('oPic').files[0] ? await square($('oPic').files[0]) : null;
+    const id = await makeChat(name, Object.fromEntries(who.map(c => [c.value, c.dataset.name])), {plan:{when, where:$('oWhere').value.trim()}, photo});
     $('outBox').close(); show(id);
   }catch(e){ fail(e); }
   $('oGo').disabled = false;
 };
 function drawMembers(){
-  const id = open;
-  $('gList').replaceChildren(...Object.entries(chats[id].members).map(([m, n]) => {
-    const d = el('div', '', 'item'); d.append(av(n, photos[m]), el('span', m === uid ? n + ' (المشرف)' : n, 'grow'));
-    if(m !== uid) d.append(btn('حذف', async () => {
-      if(!await ask('تحذف ' + n + ' من الجروب؟')) return;
+  const id = open, c = chats[id], boss = c.owner === uid;
+  $('gAdmin').hidden = $('gKill').hidden = !boss; $('gLeave').hidden = boss;
+  const rows = Object.entries(c.members).map(([m, n]) => {
+    const d = el('div', '', 'item'); d.append(av(n, photos[m]), el('span', m === c.owner ? n + ' (المشرف)' : n, 'grow'));
+    if(boss && m !== uid) d.append(btn('حذف', async () => {
+      if(!await ask('تحذف ' + n + '؟')) return;
       try{ await db.ref(`userChats/${m}/${id}`).remove(); await db.ref(`chats/${id}/members/${m}`).remove(); drawMembers(); }catch(e){ fail(e); }
     }, 'ghost'));
     return d;
-  }));
+  });
+  $('gList').replaceChildren(...rows, ...Object.values(c.invited || {}).map(n => el('small', `${n}: مستني يقبل الدعوة `)));
 }
 $('gset').onclick = () => { $('gPic').value = ''; drawMembers(); $('gBox').showModal(); };
 $('gNo').onclick = () => $('gBox').close();
@@ -788,7 +785,7 @@ function renderExtra(){
   const sum = el('div', `ليك ${money(get)} • عليك ${money(pay)}`, 'cover'); $('cash').replaceChildren(sum, ...lines);
   const notes = [
     ...Object.values(incoming).map(n => item(n, 'بعتلك طلب صداقة', 0, () => document.querySelector('[data-v=vFriends]').click())),
-    ...groups.filter(x => x[1].owner && x[1].owner !== uid).map(([id, c]) => item(title(c), `${c.members[c.owner]} ضافك في خروجة`, 0, () => show(id), c.photo)),
+    ...inviteCards(), ...outingNotes(),
     ...postsOf(uid).flatMap(([id, p]) => talkList(id).filter(x => x.from !== uid).map(x => item(x.name, x.like ? 'عجبه منشورك ❤️' : 'علّق: ' + x.text, 0, () => { $('oneBody').replaceChildren(card(id, p)); $('one').showModal(); })))
   ];
   fillBox('notes', notes, 'مفيش إشعارات.');
@@ -826,6 +823,71 @@ $('topMe').onclick = () => $('acct').click();
 let linked = false;
 db.ref('.info/connected').on('value', v => { if(v.val() === true){ linked = true; if($('warn')) $('warn').hidden = true; } });
 setTimeout(() => { if(!linked && uid) banner('مش قادر أوصل لقاعدة البيانات. قارن databaseURL في الكود بالرابط اللي في Firebase.'); }, 12000);
+
+/* 17) الدعوات وحذف ومغادرة الجروب */
+var invites = {};
+const isOuting = (id, c) => id[0] === 'g' && !!c.owner && !c.group;
+async function invite(id, picks){
+  const c = (await db.ref('chats/' + id).get()).val();
+  for(const [m, n] of Object.entries(picks)){
+    await db.ref(`chats/${id}/invited/${m}`).set(n);
+    await db.ref(`invites/${m}/${id}`).set({from:uid, fromName:myName, title:c.title, outing:!c.group, when:c.plan?.when || '', place:c.plan?.where || '', people:Object.values(c.members).join('، '), at:Date.now()});
+  }
+}
+async function makeChat(name, picks, {group = false, plan = null, photo = null}){
+  const id = 'g' + db.ref('chats').push().key, at = k => db.ref(`chats/${id}/${k}`);
+  await at('members').set({[uid]:myName}); await at('owner').set(uid);
+  if(group) await at('group').set(true);
+  await at('title').set(name);
+  if(plan){ await at('plan').set(plan); await at('rsvp/' + uid).set(true); }
+  if(photo) await at('photo').set(photo);
+  await db.ref(`userChats/${uid}/${id}`).set(true);
+  await invite(id, picks);
+  return id;
+}
+async function join(id){
+  try{
+    await db.ref(`chats/${id}/members/${uid}`).set(myName);
+    await db.ref(`userChats/${uid}/${id}`).set(true);
+    await db.ref(`chats/${id}/invited/${uid}`).remove();
+    await db.ref(`invites/${uid}/${id}`).remove(); show(id);
+  }catch(e){ alert('الدعوة دي ما بقتش شغالة.'); db.ref(`invites/${uid}/${id}`).remove(); }
+}
+async function refuse(id){
+  try{ await db.ref(`invites/${uid}/${id}`).remove(); }catch(e){ fail(e); }
+}
+function inviteCards(){
+  return Object.entries(invites).map(([id, v]) => {
+    const d = el('div', '', 'card'), acts = el('div', '', 'acts'), late = v.when && new Date(v.when) < new Date();
+    d.append(el('b', `${v.fromName} عزمك على ${v.outing ? 'خروجة' : 'جروب'} «${v.title}»`));
+    if(v.outing) d.append(el('p', `📅 ${new Date(v.when).toLocaleString('ar')} 📍 ${v.place || 'المكان لسه'}`));
+    d.append(el('small', 'الموجودين: ' + v.people));
+    if(late) d.append(el('p', 'معاد الخروجة فات وإنت لسه ما دخلتش.'));
+    acts.append(btn('قبول', () => join(id)), btn('رفض', () => refuse(id), 'ghost')); d.append(acts); return d;
+  });
+}
+function outingNotes(){
+  return groupList().filter(([id, c]) => isOuting(id, c) && c.plan?.when).map(([id, c]) => {
+    const late = new Date(c.plan.when) < new Date();
+    return item(title(c), late ? 'تنبيه: معاد الخروجة دي فات' : `إنت في خروجة، ${whenText(c)} في ${c.plan.where || 'مكان لسه'}`, 0, () => { show(id); openPlan(id); }, c.photo);
+  });
+}
+$('gKill').onclick = async () => {
+  const id = open, c = chats[id];
+  if(!await ask('تحذف «' + c.title + '» من عند الكل؟ مفيش رجوع.')) return;
+  try{
+    $('gBox').close();
+    for(const m of Object.keys(c.invited || {})) await db.ref(`invites/${m}/${id}`).remove();
+    for(const m of Object.keys(c.members)) if(m !== uid) await db.ref(`userChats/${m}/${id}`).remove();
+    await db.ref(`userChats/${uid}/${id}`).remove();
+    await db.ref('chats/' + id).remove();
+  }catch(e){ fail(e); }
+};
+$('gLeave').onclick = async () => {
+  const id = open;
+  if(!await ask('تغادر؟')) return;
+  try{ $('gBox').close(); await db.ref(`userChats/${uid}/${id}`).remove(); await db.ref(`chats/${id}/members/${uid}`).remove(); }catch(e){ fail(e); }
+};
 </script>
 </body>
 </html>
