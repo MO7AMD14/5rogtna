@@ -82,6 +82,27 @@ nav button{font-size:.62rem}
 .cover{background:linear-gradient(135deg,#2f6bff,#14b8a6);color:#fff;border-radius:22px;padding:1rem;text-align:center;margin-bottom:.7rem}
 .acts{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}.acts button{padding:.35rem .7rem;font-size:.85rem}
 .tile{position:relative}.tile span{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#000d);color:#fff;font-size:.72rem;padding:1rem .3rem .25rem}
+/* الشكل الجديد */
+:root{--bg:#0b0720;--card:#161033;--ink:#f4f0ff;--mute:#a99fd6;--main:#8b5cf6;--soft:#261b52;--line:#362873;--fire:#22d3ee}
+:root.light{--bg:#f7f4ff;--card:#fff;--ink:#1d1440;--mute:#6f649c;--soft:#ede7ff;--line:#ded3fb}
+body{background:radial-gradient(circle at 10% 0,#8b5cf633,transparent 45%),radial-gradient(circle at 90% 100%,#ec489933,transparent 45%),var(--bg)}
+button:not(.ghost,.item,.link,.tile,.circle,nav button,#top button){background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 4px 16px #8b5cf655;transition:transform .15s,box-shadow .15s}
+button:not(.tile):hover{transform:translateY(-2px);filter:brightness(1.1)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#8b5cf6;box-shadow:0 0 0 3px #8b5cf644}
+.item,.card{box-shadow:0 0 0 1px #8b5cf622,0 8px 24px #0003}.item:hover,.card:hover{box-shadow:0 0 20px #8b5cf677}
+.av{background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 0 0 2px var(--card),0 0 12px #ec489988}
+#auth{background:radial-gradient(circle at 20% 20%,#ec4899,transparent 50%),radial-gradient(circle at 80% 80%,#22d3ee,transparent 50%),#2a0f6b}
+.box{box-shadow:0 0 50px #ec489966}
+.cover{background:linear-gradient(135deg,#7c3aed,#db2777 60%,#f59e0b);box-shadow:0 0 30px #db277766}.cover .newpost{background:#fff;color:#6d28d9;margin-top:.6rem}
+nav button.on{color:#c4b5fd;text-shadow:0 0 10px #8b5cf6;box-shadow:inset 0 0 18px #8b5cf644}:root.light nav button.on{color:#6d28d9}
+#make svg{background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 0 14px #ec4899,0 0 30px #8b5cf6;animation:none}
+#top>b{color:#c4b5fd;text-shadow:0 0 14px #8b5cf6}:root.light #top>b{color:#6d28d9}
+#msgs{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%238b5cf6' stroke-opacity='.22' stroke-width='2'><path d='M30 52s14-12 14-22a14 14 0 0 0-28 0c0 10 14 22 14 22z'/><circle cx='30' cy='30' r='4'/><path d='M95 90h40a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-24l-14 11v-11h-2a8 8 0 0 1-8-8V98a8 8 0 0 1 8-8z'/><path d='M112 20l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM40 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/></svg>"),radial-gradient(circle at 80% 10%,#8b5cf633,transparent 50%),radial-gradient(circle at 10% 90%,#ec489933,transparent 50%),var(--bg)}
+.msg{box-shadow:0 4px 14px #0003}.mine{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:0;box-shadow:0 0 16px #8b5cf666}
+.tile{box-shadow:0 0 14px #8b5cf655;border:1px solid #8b5cf666}
+#prof{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;background:var(--bg)}#prof>*{max-width:36rem;margin-inline:auto}
+#prof .top{padding:1.2rem;border-radius:22px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff}
+section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padding:.35rem .55rem;font-size:.75rem;white-space:nowrap}section header .av{width:2.2rem;height:2.2rem;font-size:1rem}#title{min-width:4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -361,14 +382,11 @@ function tile([id, p]){
 const postsOf = id => Object.entries(feed).filter(x => x[1].from === id).sort((a, b) => b[1].at - a[1].at);
 const head = (name, pic, n) => [av(name, pic), el('h2', name), el('small', n + ' منشور')];
 function drawFeed(){
-  const mine = postsOf(uid), all = Object.entries(feed).filter(([, p]) => p.from === uid || friends[p.from]).sort((a, b) => b[1].at - a[1].at);
-  const list = all.filter(([, p]) => pf === 'all' || (pf === 'me') === (p.from === uid));
-  const top = el('div', '', 'cover top'), grid = el('div', '', 'grid'), bar = el('div', '', 'acts');
-  top.append(...head(myName || '', photos[uid], mine.length), el('div', `${Object.keys(friends).length} صاحب • ${mine.reduce((n, [id]) => n + talkList(id).filter(c => c.like).length, 0)} إعجاب`));
-  [['all', 'الكل'], ['me', 'منشوراتي'], ['friends', 'أصحابي']].forEach(([k, t]) => bar.append(btn(t, () => { pf = k; drawFeed(); }, pf === k ? '' : 'ghost')));
-  bar.append(btn('+ منشور جديد', () => $('make').click()));
-  grid.append(...list.map(tile));
-  $('posts').replaceChildren(top, bar, el('br'), list.length ? grid : el('div', 'لسه مفيش منشورات هنا.', 'empty'));
+  const mine = postsOf(uid), top = el('div', '', 'cover top'), grid = el('div', '', 'grid');
+  const likes = mine.reduce((n, [id]) => n + talkList(id).filter(c => c.like).length, 0);
+  top.append(...head(myName || '', photos[uid], mine.length), el('div', `${Object.keys(friends).length} صاحب • ${likes} إعجاب`), btn('+ منشور جديد', () => $('make').click(), 'newpost'));
+  grid.append(...mine.map(tile));
+  $('posts').replaceChildren(top, mine.length ? grid : el('div', 'لسه ما نشرتش حاجة. أول صورة مستنياك.', 'empty'));
 }
 function choose(done){
   if(!Object.keys(friends).length) return alert('ضيف صاحب الأول.');
