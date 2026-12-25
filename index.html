@@ -86,7 +86,7 @@ nav button{font-size:.62rem}
 :root{--bg:#050a16;--card:#0c1528;--ink:#eef5ff;--mute:#8fa3c4;--main:#2f7bff;--soft:#14233f;--line:#1d3157;--fire:#22d3ee}
 :root.light{--bg:#f2f7ff;--card:#fff;--ink:#0c1a33;--mute:#5b6b8a;--soft:#e3edff;--line:#d3e0f7}
 body{background:radial-gradient(circle at 10% 0,#2f7bff33,transparent 45%),radial-gradient(circle at 90% 100%,#06b6d433,transparent 45%),var(--bg)}
-button:not(.ghost,.item,.link,.tile,.circle,nav button,#top button){background:linear-gradient(135deg,#2f7bff,#06b6d4);box-shadow:0 4px 16px #2f7bff55;transition:transform .15s,box-shadow .15s}
+button:not(.ghost,.item,.who,.link,.tile,.circle,nav button,#top button){background:linear-gradient(135deg,#2f7bff,#06b6d4);box-shadow:0 4px 16px #2f7bff55;transition:transform .15s,box-shadow .15s}
 button:not(.tile):hover{transform:translateY(-2px);filter:brightness(1.1)}
 input:focus,select:focus,textarea:focus{outline:0;border-color:#2f7bff;box-shadow:0 0 0 3px #2f7bff44}
 .item,.card{box-shadow:0 0 0 1px #2f7bff22,0 8px 24px #0003}.item:hover,.card:hover{box-shadow:0 0 20px #2f7bff77}
@@ -107,6 +107,11 @@ section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padd
 .mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:.7rem;text-align:center}.mstats div{background:var(--card);border:1px solid #2f7bff66;border-radius:16px;padding:.5rem;box-shadow:0 0 14px #2f7bff44;font-size:.75rem}.mstats b{display:block;font-size:1rem}
 #expForm input,#expForm select{width:100%;margin-bottom:.5rem}.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .7rem}.chips label{border:1px solid var(--line);border-radius:99px;padding:.25rem .7rem}.chips input{width:auto!important;margin:0 0 0 .3rem}
 .del{background:none!important;box-shadow:none!important;color:inherit;opacity:.6;font-size:.7rem;padding:0}
+#tab{margin-inline-start:auto}
+.who{display:flex;gap:.7rem;align-items:center;width:100%;text-align:start;background:var(--card);color:var(--ink);border:1px solid #22d3ee88;border-radius:20px;padding:.7rem;margin-bottom:.5rem;box-shadow:0 0 18px #06b6d455}
+.who.owe{border-color:#fb7185;box-shadow:0 0 18px #f43f5e55}.who.off{opacity:.45;box-shadow:none}
+.good{color:#34d399}.bad{color:#fb7185}.card.ok{border-color:#34d399;box-shadow:0 0 16px #10b98166}.card.due{border-color:#fb7185;box-shadow:0 0 16px #f43f5e66}
+#ride{display:flex;justify-content:center;gap:.5rem;margin:1rem 0;padding:.8rem;border-radius:18px;background:#000;color:#fff;text-decoration:none;font-weight:700;border:1px solid #22d3ee;box-shadow:0 0 20px #06b6d477}
 </style>
 </head>
 <body>
@@ -147,14 +152,15 @@ section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padd
     <nav><button data-v="vChats" class="on"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11 7.4L4 21l1.6-5A8 8 0 1 1 21 12z"/></svg>المحادثات</button><button data-v="vPosts"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 15l5-5 11 10M15 8h.01"/></svg>المنشورات</button><button data-v="vOut"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>خروجاتي</button><button id="make"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إنشاء</button><button data-v="vFriends"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c2.5.6 4 2.5 4 6"/></svg>الأصدقاء</button><button data-v="vMe"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>الإعدادات</button></nav>
   </aside>
   <section>
-    <header class="row"><button id="back">رجوع</button><span id="hav"></span><b id="title">اختار محادثة</b><button id="planBtn" class="ghost" hidden>الموعد</button><button id="gset" class="ghost" hidden>تعديل</button><button id="invite" hidden>+ عضو</button><button id="tab" hidden>المصاريف</button></header>
+    <header class="row"><button id="back">رجوع</button><span id="hav"></span><b id="title">اختار محادثة</b><button id="planBtn" class="ghost" hidden>الموعد</button><button id="gset" class="ghost" hidden>تعديل</button><button id="invite" hidden>+ عضو</button><button id="tab" hidden>السجل</button></header>
     <div class="scroll" id="msgs"></div>
     <div class="scroll" id="money" hidden>
       <div class="row"><select id="trips"></select><button id="newTrip">خروجة جديدة</button></div>
+      <div id="ledger"></div>
       <div id="sum" class="mstats"></div>
       <div id="expForm" class="card"><h3>مصروف جديد</h3><input id="what" placeholder="على إيه؟" maxlength="30"><input id="amount" type="number" placeholder="المبلغ بالريال">
         <label>مين دفع؟<select id="payer"></select></label><div>مين مشترك؟</div><div class="chips" id="share"></div><button id="addExp">سجّل المصروف</button></div>
-      <h3>مين يحوّل لمين</h3><div id="result"></div><h3>سجل المصاريف</h3><div id="log"></div>
+      <h3>مين يحوّل لمين</h3><div id="result"></div><h3>سجل المصاريف</h3><div id="log"></div><a id="ride" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 16v3M19 16v3M3 16v-4l2-6h14l2 6v4zM3 12h18M7 14h1M16 14h1"/></svg> عايز توصيلة؟ اطلب Uber</a>
     </div>
     <div class="row" id="bar" hidden><button id="pollBtn" class="ghost" aria-label="تصويت" hidden><svg viewBox="0 0 24 24"><path d="M6 3h13v18H6zM6 7H4M6 12H4M6 17H4M10 8h5M10 12h5M10 16h3"/></svg></button><input id="text" placeholder="اكتب رسالة" maxlength="1000"><button id="cam" class="ghost" aria-label="صوّر"><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button><button id="send">إرسال</button><button id="mic" aria-label="تسجيل صوت"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
   </section>
@@ -182,6 +188,9 @@ section header{flex-wrap:wrap;padding:.4rem;gap:.3rem}section header button{padd
 <div id="rsvp"></div><div class="acts"><button id="yes">جاي ✓</button><button id="nope" class="ghost">مش جاي</button></div><div class="acts"><button id="planNo" class="ghost">إغلاق</button></div></dialog>
 <dialog id="pollBox"><h3>تصويت جديد</h3><input id="pq" placeholder="اكتب السؤال" maxlength="80" style="width:100%"><div id="answers"></div><button id="moreAns" class="ghost">+ إجابة كمان</button>
 <p><label><input id="multi" type="checkbox"> يقدر يختار أكتر من إجابة</label></p><div class="row"><button id="addPoll">اعمل التصويت</button><button id="pollNo" class="ghost">إلغاء</button></div></dialog>
+<dialog id="person"><div id="pWho" class="top"></div><select id="pType"><option value="paid">هو دفع</option><option value="owes">هو عليه</option></select>
+<input id="pAmt" type="number" placeholder="المبلغ" style="width:100%"><select id="pWhat"><option>أكل</option><option>أوبر</option><option>مواصلات</option><option>تاني</option></select>
+<label id="pToRow">لمين؟<select id="pTo"></select></label><div class="row"><button id="pDone">تم</button><button id="pHere" class="ghost"></button><button id="pCancel" class="ghost">إلغاء</button></div></dialog>
 <dialog id="box"><p id="bm"></p><input id="bi"><div class="row"><button id="bok">تمام</button><button id="bno" class="ghost">إلغاء</button></div></dialog>
 <input id="media" type="file" accept="image/*" hidden>
 <input id="photo" type="file" accept="image/*" capture="environment" hidden>
@@ -246,10 +255,11 @@ auth.onAuthStateChanged(async u => {
   const seen = new Set();
   const gone = id => { db.ref('chats/' + id).off(); delete chats[id]; seen.delete(id); if(open === id){ open = null; $('app').className = ''; } drawList(); };
   let first = true;
+  recall();
   listen('invites/' + uid, v => { if(!first && Object.keys(v).some(k => !invites[k])){ toast('جالك دعوة جديدة، شوف الإشعارات'); beep(); } first = false; invites = v; renderExtra(); });
   listen('userChats/' + uid, v => [...seen].filter(id => !v[id]).forEach(gone) || Object.keys(v).forEach(id => {
     if(seen.has(id)) return; seen.add(id);
-    db.ref('chats/' + id).on('value', v => { if(!v.val()) return gone(id); chats[id] = v.val(); notify(id); drawList(); if(open === id) draw(); },
+    db.ref('chats/' + id).on('value', v => { if(!v.val()) return gone(id); chats[id] = v.val(); remember(); balNotify(id); notify(id); drawList(); if(open === id) draw(); },
       () => { delete chats[id]; seen.delete(id); if(open === id){ open = null; $('app').className = ''; } drawList(); });
   }));
 });
@@ -469,10 +479,10 @@ $('photo').onchange = async () => {
   }catch(e){ fail(e); }
 };
 
-function show(id){ $('one').close(); $('prof').close(); document.querySelector('[data-v=vChats]').click(); open = id; trip = ''; $('app').className = 'open'; $('bar').hidden = false; $('tab').hidden = false; $('msgs').hidden = false; $('money').hidden = true; $('tab').textContent = 'المصاريف'; draw(); }
+function show(id){ $('one').close(); $('prof').close(); document.querySelector('[data-v=vChats]').click(); open = id; trip = ''; $('app').className = 'open'; $('bar').hidden = false; $('tab').hidden = false; $('msgs').hidden = false; $('money').hidden = true; $('tab').textContent = 'السجل'; draw(); }
 $('back').onclick = () => $('app').className = '';
 $('tab').onclick = () => {
-  const m = $('money').hidden; $('money').hidden = !m; $('msgs').hidden = m; $('bar').hidden = m; $('tab').textContent = m ? 'الرسائل' : 'المصاريف';
+  const m = $('money').hidden; $('money').hidden = !m; $('msgs').hidden = m; $('bar').hidden = m; $('tab').textContent = m ? 'الرسائل' : 'السجل';
 };
 let shown = '';
 function draw(){
@@ -527,11 +537,11 @@ function drawMoney(c){
   if(!trips[trip]) trip = Object.keys(trips).pop() || 'main';
   $('trips').replaceChildren(...Object.entries(trips).map(([id, t]) => { const o = el('option', t.title); o.value = id; return o; }));
   $('trips').value = trip; $('expForm').hidden = !trip;
-  const sig = open + Object.keys(members).join();
+  const away = c.absent || {}, sig = open + Object.keys(members).join() + Object.keys(away).join();
   if($('payer').dataset.sig !== sig){
     $('payer').dataset.sig = sig;
     $('payer').replaceChildren(...Object.entries(members).map(([id, n]) => { const o = el('option', n); o.value = id; return o; }));
-    $('share').replaceChildren(...Object.entries(members).map(([id, n]) => { const l = el('label'), x = el('input'); x.type = 'checkbox'; x.value = id; x.checked = true; l.append(x, n); return l; }));
+    $('share').replaceChildren(...Object.entries(members).map(([id, n]) => { const l = el('label'), x = el('input'); x.type = 'checkbox'; x.value = id; x.checked = !away[id]; l.append(x, n); return l; }));
   }
   const list = Object.entries((trips[trip] || {}).expenses || {}), bal = {}, who = id => members[id] || 'عضو سابق';
   list.forEach(([, e]) => {
@@ -542,6 +552,7 @@ function drawMoney(c){
   const get = Object.entries(bal).filter(x => x[1] > 0), pays = [];
   Object.entries(bal).filter(x => x[1] < 0).forEach(([from, v]) => { let due = -v; for(const g of get){ const m = Math.min(due, g[1]); if(m > 0){ pays.push({from, to:g[0], m}); due -= m; g[1] -= m; } } });
   const real = list.filter(([, e]) => !e.settle), total = real.reduce((n, [, e]) => n + e.cents, 0), paid = real.reduce((n, [, e]) => n + (e.payer === uid ? e.cents : 0), 0), mine = bal[uid] || 0;
+  drawLedger(c, bal);
   $('sum').replaceChildren(...[['الإجمالي', total], ['إنت دفعت', paid], [mine < 0 ? 'عليك' : 'ليك', Math.abs(mine)]].map(([t, v]) => { const d = el('div', t); d.append(el('b', money(v))); return d; }));
   const chat = open, tid = trip;
   $('result').replaceChildren(...(pays.length ? pays.map(x => {
@@ -714,7 +725,7 @@ function outCard(id, c){
   text.append(el('small', Object.keys(c.members || {}).length + ' أعضاء'));
   row.append(av(title(c), c.photo), text);
   acts.append(btn('المحادثة', () => show(id)));
-  if(isOuting(id, c)) acts.append(btn('المكان والموعد', () => openPlan(id), 'ghost'), btn('المصاريف', () => { show(id); $('tab').click(); }, 'ghost'));
+  if(isOuting(id, c)) acts.append(btn('المكان والموعد', () => openPlan(id), 'ghost'), btn('السجل', () => { show(id); $('tab').click(); }, 'ghost'));
   d.append(row, acts); return d;
 }
 function drawOutings(){
@@ -796,7 +807,7 @@ function renderExtra(){
   const sum = el('div', `ليك ${money(get)} • عليك ${money(pay)}`, 'cover'); $('cash').replaceChildren(sum, ...lines);
   const notes = [
     ...Object.values(incoming).map(n => item(n, 'بعتلك طلب صداقة', 0, () => document.querySelector('[data-v=vFriends]').click())),
-    ...inviteCards(), ...outingNotes(),
+    ...inviteCards(), ...balanceCards(), ...outingNotes(),
     ...postsOf(uid).flatMap(([id, p]) => talkList(id).filter(x => x.from !== uid).map(x => item(x.name, x.like ? 'عجبه منشورك ❤️' : 'علّق: ' + x.text, 0, () => { $('oneBody').replaceChildren(card(id, p)); $('one').showModal(); })))
   ];
   fillBox('notes', notes, 'مفيش إشعارات.');
@@ -905,6 +916,72 @@ $('addPoll').onclick = () => {
   if(!q || opts.length < 2) return alert('اكتب السؤال وإجابتين على الأقل.');
   db.ref(`chats/${open}/polls`).push({q, opts, by:uid, multi:$('multi').checked, at:Date.now()}).catch(fail); $('pollBox').close();
 };
+
+/* 19) سجل الخروجة */
+function drawLedger(c, bal){
+  const id = open, away = c.absent || {};
+  $('ride').href = 'https://m.uber.com/ul/?action=setPickup&pickup=my_location' + (c.plan?.where ? '&dropoff[formatted_address]=' + encodeURIComponent(c.plan.where) : '');
+  $('ledger').replaceChildren(...Object.entries(c.members || {}).map(([m, n]) => {
+    const v = bal[m] || 0, b = el('button', '', 'who' + (away[m] ? ' off' : v < 0 ? ' owe' : '')), t = el('div', '', 'grow');
+    t.append(el('b', n), el('small', away[m] ? 'مش موجود' : 'موجود'));
+    b.append(av(n, photos[m]), t, el('b', v < 0 ? `عليه ${money(-v)}` : v > 0 ? `ليه ${money(v)}` : 'خالص ✓', v < 0 ? 'bad' : 'good'));
+    b.onclick = () => openPerson(id, m); return b;
+  }));
+}
+function openPerson(id, m){
+  const c = chats[id], n = c.members[m], away = !!(c.absent || {})[m];
+  $('pWho').replaceChildren(av(n, photos[m]), el('h3', n)); $('pAmt').value = ''; $('pType').value = 'paid'; $('pToRow').hidden = true;
+  $('pTo').replaceChildren(...Object.entries(c.members).filter(x => x[0] !== m).map(([k, v]) => { const o = el('option', v); o.value = k; return o; }));
+  $('pHere').textContent = away ? 'رجّعه موجود' : 'مش موجود';
+  $('pDone').onclick = () => {
+    const cents = Math.round($('pAmt').value * 100), paid = $('pType').value === 'paid';
+    if(!(cents > 0) || (!paid && !$('pTo').value)) return alert('اكتب المبلغ.');
+    const here = Object.fromEntries(Object.keys(c.members).filter(k => !(c.absent || {})[k]).map(k => [k, true]));
+    db.ref(`chats/${id}/trips/main/expenses`).push({what:$('pWhat').value, cents, payer:paid ? m : $('pTo').value, among:paid ? here : {[m]:true}}).catch(fail);
+    $('person').close(); toast('اتسجل، وكل واحد هيوصله حسابه');
+  };
+  $('pHere').onclick = async () => {
+    $('person').close();
+    try{
+      if(!away && c.owner === uid && m !== uid){
+        if(!await ask(`${n} مش موجود؟ هيطلع من الخروجة. لو عليه أو ليه فلوس صفّوها الأول.`)) return;
+        await db.ref(`userChats/${m}/${id}`).remove(); await db.ref(`chats/${id}/members/${m}`).remove();
+      } else await db.ref(`chats/${id}/absent/${m}`).set(away ? null : true);
+    }catch(e){ fail(e); }
+  };
+  $('person').showModal();
+}
+$('pType').onchange = () => $('pToRow').hidden = $('pType').value === 'paid';
+$('pCancel').onclick = () => $('person').close();
+
+/* رسالة لكل واحد: أخضر لو مفيش عليه، وأحمر لو عليه */
+const myDue = c => myDebts(c).reduce((n, x) => n + (x.from === uid ? x.m : 0), 0);
+const hasMoney = c => !!Object.keys(c.trips?.main?.expenses || {}).length;
+function balanceCards(){
+  return groupList().filter(([id, c]) => isOuting(id, c) && hasMoney(c)).map(([id, c]) => {
+    const due = myDue(c), d = el('div', '', 'card ' + (due ? 'due' : 'ok'));
+    d.append(el('b', title(c)), el('p', due ? `⚠ عليك ${money(due)}` : '✓ مفيش عليك حاجة', due ? 'bad' : 'good'), btn('افتح السجل', () => { show(id); $('tab').click(); }, 'ghost'));
+    return d;
+  });
+}
+const lastDue = {};
+function balNotify(id){
+  const c = chats[id]; if(!isOuting(id, c) || !hasMoney(c)) return;
+  const due = myDue(c), before = lastDue[id]; lastDue[id] = due;
+  if(before === undefined || before === due) return;
+  toast(due ? `⚠ ${title(c)}: عليك ${money(due)}` : `✓ ${title(c)}: مفيش عليك حاجة`); $('toast').style.background = due ? '#e11d48' : '#059669'; beep();
+}
+
+/* 20) السجل من غير نت */
+function remember(){
+  keep('ledger_' + uid, JSON.stringify(Object.fromEntries(Object.entries(chats).filter(([id, c]) => isOuting(id, c))
+    .map(([id, c]) => [id, {title:c.title, owner:c.owner, members:c.members, trips:c.trips || {}, absent:c.absent || {}, plan:c.plan || {}}]))));
+}
+function recall(){
+  if(navigator.onLine) return;
+  try{ Object.assign(chats, JSON.parse(keep('ledger_' + uid) || '{}')); drawList(); toast('من غير نت: السجل المحفوظ متاح'); }catch(e){}
+}
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
